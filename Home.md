@@ -11,10 +11,10 @@ can be produced, see http://f1000.com/posters/browse/summary/1094053
 
 
 | About deepTools         | The Tools          | Technical Documentation     | Example Workflows               | Galaxy             |
-|-------------------------|--------------------|----------------------------|------------------------|------------------------|
+|:-------------------------:|:--------------------:|:----------------------------:|:------------------------:|------------------------:|
 | [[/images/start_howWeUse.png]] | [[/images/start_tools.png]] | [[/images/start_technicalDocu.png]] | [[/images/start_examples.png]] |[[/images/start_Galaxy.png]] |
-|: [[About deepTools|How-we-use-deepTools]] :|: [[Tools Overview|Tools-details]]       :|: [[Technical Documentation|Technical-documentation]] :|: [[Example Workflows|Example-workflows ]] :|: [[Galaxy introduction|Galaxy]] :|
-|: Introducing deepTools - why we built it and what it does :|: Detailed information about the individual tools :|: Information on technical requirements and how to install deepTools :|: Step-by-step protocols of typical deepTools applications (for Galaxy and command line usage) :|: General introduction into Galaxy (not deepTools specific) :|
+|  [[About deepTools|How-we-use-deepTools]] | [[Tools Overview|Tools-details]] | [[Technical Documentation|Technical-documentation]] |  [[Example Workflows|Example-workflows ]]  |   [[Galaxy introduction|Galaxy]]  |
+|  Introducing deepTools - why we built it and what it does  |  Detailed information about the individual tools  |  Information on technical requirements and how to install deepTools  |  Step-by-step protocols of typical deepTools applications (for Galaxy and command line usage)  |  General introduction into Galaxy (not deepTools specific)  |
 
 ## Need help?
 
