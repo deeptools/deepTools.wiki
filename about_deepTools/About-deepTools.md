@@ -1,4 +1,4 @@
-[**HOME**](Home) > [**About deepTools**](How-we-use-deepTools)
+[**HOME**](Home) > [**About deepTools**]About-deepTools)
 
 * [Overview](#overview)
 * [How we use deepTools](#howWe)
