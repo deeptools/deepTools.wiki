@@ -7,7 +7,7 @@ deepTools overview <a name="overview"></a>
 ---------------------
 deepTools consists of a set of modules that can be used independently to work with mapped reads. We have subdivided such tasks into *quality controls*, *normalizations* and *visualizations*.
 
-Here's a concise summary of the tools - if you would like more detailed information about the individual tools and example figures, follow the links in the table or check out our general description of [how we use deepTools](#weUse)
+Here's a concise summary of the tools - if you would like more detailed information about the individual tools and example figures, follow the links in the table or check out our general description of [how we use deepTools](#howWe)
 
 | tool | type | input files | main output file(s) | application |
 |------|------|-------------|---------------------|-------------|
