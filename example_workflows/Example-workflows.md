@@ -16,7 +16,7 @@ A collection of issues we have encountered over the time. Feel free to contribut
 
 ###### [Go to deepTools Galaxy](https://deeptools.ie-freiburg.mpg.de)
 
-###### [Go to the general Galaxy help page](https://github.com/fidelram/deepTools/blob/master/manual/GalaxyHelp.md)
+###### [Go to the deepTools Galaxy help page](Galaxy)
 
 #### [[General deepTools-related questions|General-deepTools-FAQs]]
 * [How does deepTools handle data from paired-end sequencing?](General-deepTools-FAQs#wiki-PE)
