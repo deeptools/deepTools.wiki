@@ -1,4 +1,4 @@
-[**HOME**](Home) > [**FAQs**](FAQ)
+[**HOME**](Home) > [**About deepTools**](About-deepTools)
 
-- [General deepTools questions](General-deepTools-FAQs)
-- [Galaxy-related questions](Galaxy-related-FAQs)
+- [Overview](About-deepTools#wiki-overview)
+- [How we use deepTools](About-deepTools#wiki-howWe)
