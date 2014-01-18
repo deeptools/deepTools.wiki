@@ -2,19 +2,28 @@
 
 deepTools is a suite of user-friendly tools for the visualization, quality control and normalization of data from high-throughput DNA sequencing experiments.
 
-deepTools contains useful modules to process the mapped
-reads data to create coverage files in standard bedGraph and bigWig file formats. By doing so, deepTools allows the creation of normalized coverage files or the comparison between two files (for example, treatment and control). Finally, using such normalized and standardized files, multiple visualizations can be created to identify enrichments with functional annotations of the genome. For a gallery of images that
-can be produced, see http://f1000.com/posters/browse/summary/1094053
+deepTools offers multiple methods for data visualization that immensely aid hypothesis generation and data interpretation. It also offers all the tools needed to create coverage files in standard bedGraph and bigWig file formats allowing various normalization procedures and comparison between two files (for example, treatment and control). For a gallery of images that can be produced, see http://f1000.com/posters/browse/summary/1094053
+
+This wiki accompanies the code of deepTools that is continuously being developed and hosted here at github.
 
 ## Quick navigation
 
-| About deepTools         | The Tools          | Technical Documentation     | Example Workflows               | Galaxy             |
+| About deepTools         | The Tools          |   Example Workflows   |    Technical Documentation            |    Galaxy           |
 |:--------------------:|:--------------------:|:------------------------:|:-------------------:|:------------------------:|
-| [[/images/start_howWeUse.png]] | [[/images/start_tools.png]] | [[/images/start_technicalDocu.png]] | [[/images/start_examples.png]] |[[/images/start_Galaxy.png]] |
-|  [[About deepTools|About-deepTools]] | [[Tools Overview|Tools-details]] | [[Technical Documentation|Technical-documentation]] |  [[Example Workflows|Example-workflows ]]  |   [[Galaxy introduction|Galaxy]]  |
-|  Introducing deepTools - why we built it and what it does  |  Detailed information about the individual tools  |  Information on technical requirements and how to install deepTools  |  Step-by-step protocols of typical deepTools applications (for Galaxy and command line usage)  |  General introduction into Galaxy (not deepTools specific)  |
+| [[/images/start_howWeUse.png]] | [[/images/start_tools.png]] | [[/images/start_examples.png]] | [[/images/start_technicalDocu.png]] |[[/images/start_Galaxy.png]] |
+|  [[About deepTools|About-deepTools]] | [[Tools Overview|Tools-details]] | [[Example Workflows|Example-workflows ]] |  [[Technical Documentation|Technical-documentation]]  |   [[Galaxy introduction|Galaxy]]  |
+|  Introducing deepTools - why we built it and what it does  |  Detailed information about the individual tools  | Step-by-step protocols of typical deepTools applications (for Galaxy and command line usage)  |   Information on technical requirements and how to install deepTools |  General introduction into deepTools Galaxy  |
 
-## Need help?
+## How to get started?
+If you are starting out with HTS data analysis, we recommend to get familiar with deepTools and the concepts of HTS data analysis that we are incorporating (--> [[About deepTools|About-deepTools]], [[Tools Overview|Tools-details]]). 
+
+To get an idea of the analyses that can be performed using deepTools, please see the [[exemplary workflows|Example-workflows ]] and visit our public web server: [http://deeptools.ie-freiburg.mpg.de](http://deeptools.ie-freiburg.mpg.de).
+
+If you already know that deepTools is exactly what you have been looking for, the information about the [[Installation|Technical-documentation]] is probably for you.
+
+## Need help with troubleshooting?
 
 * check our [[FAQ|FAQ]]
 * get in touch: deeptools@googlegroups.com
+
+[[/images/logo_mpi-ie.jpg]]
