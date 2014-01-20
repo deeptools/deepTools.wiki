@@ -30,9 +30,9 @@ For each "recipe" here, you will find the screenshot of the tool and the input p
 
 There are many more ways in which you can use [deepTools Galaxy][] than those described here, so be creative once you're comfortable with using them. For detailed explanations of what the tools do, follow the links.
 
-###__All recipes assume that you have uploaded your files into a Galaxy instance with a deepTools installation, e.g. [deepTools Galaxy][].__
+> All recipes assume that you have uploaded your files into a Galaxy instance with a deepTools installation, e.g. [deepTools Galaxy][].
 
-_If you would like to try out the protocols with __sample data__, go to [deepTools Galaxy][] --> "Shared Data" --> "Data Libraries" --> "Sample Data". Use one file from each folder. E.g., import 1 BAM file from the folder "mapped reads", 1 bigwig file from the folder "normalized read coverages", and the .bed file "Human RefSeq genes" from the folder "annotation data" into your current Galaxy history. For testing our protocols via the command line, you can download the sample files to your computer by clicking on the triangle right next to the file name._ 
+> If you would like to try out the protocols with __sample data__, go to [deepTools Galaxy][]  &rarr; "Shared Data"  &rarr; "Data Libraries"  &rarr; "Sample Data". Use one file from each folder. E.g., import 1 BAM file from the folder "mapped reads", 1 bigwig file from the folder "normalized read coverages", and the .bed file "Human RefSeq genes" from the folder "annotation data" into your current Galaxy history. For testing our protocols via the command line, you can download the sample files to your computer by clicking on the triangle right next to the file name.
 
 ___________________________________
 
@@ -54,7 +54,6 @@ ___________________________________
     * you can compare as many samples as you want - the more you put at the same time, the longer the computation takes
 
 * output: heatmap of correlations - the closer two samples are to each other, the more similar their read coverages
-
 
 ![GalHow_bamCorrelate](https://raw.github.com/fidelram/deepTools/master/examples/GalHow_bamCorrelate.png "deepTools Galaxy screenshot of bamCorrelate usage and output")
 
