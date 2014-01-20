@@ -1,8 +1,8 @@
-[**HOME**](Home) > [**FAQs**](FAQ) > [Galaxy-related FAQs]
+[**HOME**](Home) > [**FAQs**](FAQ) > [Galaxy-related FAQs](Galaxy-related-FAQs)
 
 Galaxy-related questions
 --------------------------------------------------
-While these are FAQs with raising issues that are somewhat specific to Galaxy, make sure to check the [[general FAQ section|General-deepTools-FAQs]], too.
+Make sure to check the [[general FAQ section|General-deepTools-FAQs]], too.
 
 * [I've reached my quota - what can I do to save some space?](#quota)
 * [Copying from one history to another doesn't work for me - the data set simply doesn't show up in the target history!](#refresh)
@@ -12,14 +12,14 @@ While these are FAQs with raising issues that are somewhat specific to Galaxy, m
 * [What is the best way to integrate the deepTools results with other downstream analyses (outside of Galaxy)?](#integrate)
 * [How can I determine basic parameters of a BAM file?](#BAMparams)
 
-###### [Go to deepTools Galaxy](https://deeptools.ie-freiburg.mpg.de)
 
 ###### [[Go to the general Galaxy help page|Galaxy]]
-
+______________________________________________
 
 #### I've reached my quota - what can I do to save some space? <a name="quota"></a>
 1. make sure that all the data sets you deleted are __permanently__ eliminated from our disks: go to the history option button and select "Purge deleted data sets", then hit the "refresh" button on top of your history panel
 2. download all data sets for which you've completed the analysis, then remove the data sets (click on the "x" and then make sure they're purged (see above)
+______________________________________________
 
 #### Copying from one history to another doesn't work for me - the data set simply doesn't show up in the target history!<a name="refresh"></a>
 Once you've copied a data set from one history to another, check two things:
@@ -27,7 +27,7 @@ Once you've copied a data set from one history to another, check two things:
 * hit the refresh button
 
 ![GalHow_clustHM03](https://raw.github.com/fidelram/deepTools/master/examples/Gal_historyReload.png "Galaxy history refresh button")
-
+______________________________________________
 
 #### How can I use a published workflow?<a name="workflow"></a>
 You __must register__ if you want to use the workflows within [deepTools Galaxy][]. ("User" &rarr; "Register" - all you have to supply is an email address)
@@ -39,12 +39,14 @@ You can find workflows that are public or specifically shared with you by anothe
 A green box should appear, there you select "start using this workflow" which should lead you to your own workflow menu (that you can always access via the top menu "Workflow"). Here, you should now see a workflow labeled "imported: ....". If you want to use the workflow right away, click on the triangle and select "Run". The workflow should now be available within the Galaxy main data frame and should be waiting for your input.
 
 ![GalHow_wf02](https://raw.github.com/fidelram/deepTools/master/examples/GalHow_wf02.png "Finding published workflows")
+______________________________________________
 
 #### I would like to use one of your workflows - not in the deepTools Galaxy, but in the local Galaxy instance provided by my institute. Is that possible? <a name="workflow2"></a>
 
 Yes, it is possible. The only requirement is that your local Galaxy has a recent installation of deepTools.
 
 Go to the workflows, click on the ones you're interested in and go to "Download". This will save the workflows into .ga files on your computer. Now go to your local Galaxy installation and login. Go to the workflow menu and select "import workflow" (top right hand corner of the page). Click on "Browse" and select the saved workflow. If you have the same tool versions installed in your local Galaxy, these workflows should work right away.
+______________________________________________
 
 #### How can I have a look at the continuous read coverages from bigWig files? Which Genome Browser do you recommend? <a name="browser"></a>
 There are 2 popular Genome Browsers to visualize continuous data: [UCSC](http://genome.ucsc.edu/cgi-bin/hgGateway?redirect=manual&source=genome-euro.ucsc.edu "UCSC Genome Browser") and [IGV](http://www.broadinstitute.org/igv/ "IGV Genome Browser").
@@ -81,10 +83,10 @@ UCSC has large amounts of public data that you can display which you can find by
 * **chromosome naming**: UCSC expects chromosome names to be indicated in the format "chr"Number, e.g. chr1. If you mapped your reads to a non-UCSC-standard genome, chances are that chromosomes are labeled just with their number. bigWig files generated from these BAM files will not be recognized by UCSC, i.e. you will see the data set name, but no signal.
 * **no upload of bigWig files from your hard drive**: to minimize the computational strains, UCSC relies on streaming bigWig files (i.e. there's no need to load the entire file at once, the browser will always just load the data for the specific region a user is looking at).
 
+______________________________________________
 #### What's the best way to integrate the deepTools results with other downstream analyses (outside of Galaxy) <a name="integrate"></a>
 * you can save all the data tables underlying every image produced by deepTools, i.e. if you would like to plot the average profiles in a different way, you could download the corresponding data (after ticking the profiler option at "advanced output options") and import them into R, Excel, GraphPadPrism etc.
-
-
+______________________________________________
 #### How can I determine basic parameters of a BAM file, such as the number of reads, read length, duplication rate and average DNA fragment length? <a name="BAMparams"></a>
 
 Eventhough [MACS][] is meant to do peak calling for you, it also outputs a number of useful information such as those listed above.
@@ -96,15 +98,15 @@ Simply run MACS on the BAM file that you would like to gain the information for 
 * d = distance = average DNA fragment size
 
 --------------------------------------------
-[bamCorrelate]: https://github.com/fidelram/deepTools/blob/master/manual/QC.md
-[bamFingerprint]: https://github.com/fidelram/deepTools/blob/master/manual/QC.md
-[computeGCBias]: https://github.com/fidelram/deepTools/blob/master/manual/QC.md
-[bamCoverage]: https://github.com/fidelram/deepTools/blob/master/manual/normalizations.md
-[bamCompare]: https://github.com/fidelram/deepTools/blob/master/manual/normalizations.md
-[correctGCbias]: https://github.com/fidelram/deepTools/blob/master/manual/normalizations.md
-[computeMatrix]: https://github.com/fidelram/deepTools/blob/master/manual/visualizations.md
-[heatmapper]: https://github.com/fidelram/deepTools/blob/master/manual/visualizations.md
-[profiler]: https://github.com/fidelram/deepTools/blob/master/manual/visualizations.md
+[bamCorrelate]: https://github.com/fidelram/deepTools/wiki/QC
+[bamFingerprint]: https://github.com/fidelram/deepTools/wiki/QC
+[computeGCBias]: https://github.com/fidelram/deepTools/wiki/QC
+[bamCoverage]: https://github.com/fidelram/deepTools/wiki/Normalizations
+[bamCompare]: https://github.com/fidelram/deepTools/wiki/Normalizations
+[correctGCbias]: https://github.com/fidelram/deepTools/wiki/Normalizations
+[computeMatrix]: https://github.com/fidelram/deepTools/wiki/Visualizations
+[heatmapper]: https://github.com/fidelram/deepTools/wiki/Visualizations
+[profiler]: https://github.com/fidelram/deepTools/wiki/Visualizations
 [MACS]: http://www.ncbi.nlm.nih.gov/pubmed/22936215 "How to use MACS, Nature Protocols"
 [CCAT]: http://www.ncbi.nlm.nih.gov/pubmed/20371496 "CCAT original publication"
 [SICER]: http://bioinformatics.oxfordjournals.org/content/25/15/1952.full "SICER original publication"

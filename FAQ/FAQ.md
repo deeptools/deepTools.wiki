@@ -3,20 +3,7 @@
 Frequently asked questions
 ===========================
 
-A collection of issues we have encountered over the time. Feel free to contribute your questions, most notably via deeptools@googlegroups.com
-
-#### [[Galaxy-related questions|Galaxy-related-FAQs]]
-* [I've reached my quota - what can I do to save some space?](Galaxy-related-FAQs#wiki-quota)
-* [Copying from one history to another doesn't work for me - the data set simply doesn't show up in the target history!](Galaxy-related-FAQs#wiki-refresh)
-* [How can I use a published workflow within deepTools Galaxy?](Galaxy-related-FAQs#wiki-workflow)
-* [I would like to use one of your workflows - not in the deepTools Galaxy, but in the local Galaxy instance provided by my institute. Is that possible?](Galaxy-related-FAQs#wiki-workflow2)
-* [How can I have a look at the continuous read coverages from bigWig files? Which Genome Browser do you recommend?](Galaxy-related-FAQs#wiki-browser)
-* [What is the best way to integrate the deepTools results with other downstream analyses (outside of Galaxy)?](Galaxy-related-FAQs#wiki-integrate)
-* [How can I determine basic parameters of a BAM file?](Galaxy-related-FAQs#wiki-BAMparams)
-
-###### [Go to deepTools Galaxy](https://deeptools.ie-freiburg.mpg.de)
-
-###### [Go to the general Galaxy help page](https://github.com/fidelram/deepTools/blob/master/manual/GalaxyHelp.md)
+Here, we are collecting issues we have encountered over the time. Feel free to contribute your questions via deeptools@googlegroups.com
 
 #### [[General deepTools-related questions|General-deepTools-FAQs]]
 * [How does deepTools handle data from paired-end sequencing?](General-deepTools-FAQs#wiki-PE)
@@ -32,7 +19,17 @@ A collection of issues we have encountered over the time. Feel free to contribut
 * [How do I calculate the effective genome size for an organism that's not in your list?](General-deepTools-FAQs#wiki-effGenomeSize)
 * [Where can I download the 2bit genome files required for computeGCbias?](General-deepTools-FAQs#wiki-2bit)
 
+#### [[Galaxy-related questions|Galaxy-related-FAQs]]
+* [I've reached my quota - what can I do to save some space?](Galaxy-related-FAQs#wiki-quota)
+* [Copying from one history to another doesn't work for me - the data set simply doesn't show up in the target history!](Galaxy-related-FAQs#wiki-refresh)
+* [How can I use a published workflow within deepTools Galaxy?](Galaxy-related-FAQs#wiki-workflow)
+* [I would like to use one of your workflows - not in the deepTools Galaxy, but in the local Galaxy instance provided by my institute. Is that possible?](Galaxy-related-FAQs#wiki-workflow2)
+* [How can I have a look at the continuous read coverages from bigWig files? Which Genome Browser do you recommend?](Galaxy-related-FAQs#wiki-browser)
+* [What is the best way to integrate the deepTools results with other downstream analyses (outside of Galaxy)?](Galaxy-related-FAQs#wiki-integrate)
+* [How can I determine basic parameters of a BAM file?](Galaxy-related-FAQs#wiki-BAMparams)
 
-###### For more information on the individual tools, see the [[detailed descriptions|Tool-details]]
+###### [Go to the general Galaxy help page](Galaxy)
+
+###### For more information on the individual tools, see the [[detailed descriptions|Tools-details]]
 
  

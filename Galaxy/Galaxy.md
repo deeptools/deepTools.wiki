@@ -282,6 +282,16 @@ This tool is developed by the [Bioinformatics Facility](http://www1.ie-freiburg.
 [BioMart]: http://www.biomart.org/ "Biomart web site"
 [deepTools Galaxy]: http://deeptools.ie-freiburg.mpg.de/ "deepTools Galaxy at the Max-Planck-Institute of Immunobiology and Epigenetics"
 
+[bamCorrelate]: https://github.com/fidelram/deepTools/wiki/QC
+[bamFingerprint]: https://github.com/fidelram/deepTools/wiki/QC
+[computeGCBias]: https://github.com/fidelram/deepTools/wiki/QC
+[bamCoverage]: https://github.com/fidelram/deepTools/wiki/Normalizations
+[bamCompare]: https://github.com/fidelram/deepTools/wiki/Normalizations
+[correctGCbias]: https://github.com/fidelram/deepTools/wiki/Normalizations
+[computeMatrix]: https://github.com/fidelram/deepTools/wiki/Visualizations.md
+[heatmapper]: https://github.com/fidelram/deepTools/wiki/Visualizations.md
+[profiler]: https://github.com/fidelram/deepTools/wiki/Visualizations.md
+
 [MACS]: http://www.ncbi.nlm.nih.gov/pubmed/22936215 "How to use MACS, Nature Protocols"
 [CCAT]: http://www.ncbi.nlm.nih.gov/pubmed/20371496 "CCAT original publication"
 [SICER]: http://bioinformatics.oxfordjournals.org/content/25/15/1952.full "SICER original publication"
@@ -292,11 +302,3 @@ This tool is developed by the [Bioinformatics Facility](http://www1.ie-freiburg.
 [bedGraph]: https://docs.google.com/document/d/1Iv9QnuRYWCtV_UCi4xoXxEfmSZYQNyYJPNsFHnvv9C0/edit?usp=sharing "text file that contains genomic intervals and corresponding scores, e.g. average read numbers per 50 bp"
 [FASTQ]: https://docs.google.com/document/d/1Iv9QnuRYWCtV_UCi4xoXxEfmSZYQNyYJPNsFHnvv9C0/edit?usp=sharing "text file of raw reads (almost straight out of the sequencer)"
 
-[bamCorrelate]: https://github.com/fidelram/deepTools/blob/master/manual/QC.md
-[bamFingerprint]: https://github.com/fidelram/deepTools/blob/master/manual/QC.md
-[computeGCBias]: https://github.com/fidelram/deepTools/blob/master/manual/QC.md
-[bamCoverage]: https://github.com/fidelram/deepTools/blob/master/manual/normalizations.md
-[bamCompare]: https://github.com/fidelram/deepTools/blob/master/manual/normalizations.md
-[computeMatrix]: https://github.com/fidelram/deepTools/blob/master/manual/visualizations.md
-[heatmapper]: https://github.com/fidelram/deepTools/blob/master/manual/visualizations.md
-[profiler]: https://github.com/fidelram/deepTools/blob/master/manual/visualizations.md

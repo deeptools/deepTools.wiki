@@ -1,38 +1,191 @@
 [**HOME**](Home) > [**FAQs**](FAQ)
 
-Frequently asked questions
-===========================
+#### [How can I do...? Some exemplary protocols](#HowTo)
 
-A collection of issues we have encountered over the time. Feel free to contribute your questions, most notably via deeptools@googlegroups.com
+* [I have downloaded/received a BAM file - how do I generate a file I can look at in a Genome Browser?](#FASTQ2IGV)
 
-#### [[Galaxy-related questions|Galaxy-related-FAQs]]
-* [I've reached my quota - what can I do to save some space?](Galaxy-related-FAQs#wiki-quota)
-* [Copying from one history to another doesn't work for me - the data set simply doesn't show up in the target history!](Galaxy-related-FAQs#wiki-refresh)
-* [How can I use a published workflow within deepTools Galaxy?](Galaxy-related-FAQs#wiki-workflow)
-* [I would like to use one of your workflows - not in the deepTools Galaxy, but in the local Galaxy instance provided by my institute. Is that possible?](Galaxy-related-FAQs#wiki-workflow2)
-* [How can I have a look at the continuous read coverages from bigWig files? Which Genome Browser do you recommend?](Galaxy-related-FAQs#wiki-browser)
-* [What is the best way to integrate the deepTools results with other downstream analyses (outside of Galaxy)?](Galaxy-related-FAQs#wiki-integrate)
-* [How can I determine basic parameters of a BAM file?](Galaxy-related-FAQs#wiki-BAMparams)
+* [How can I assess the reproducibility of my sequencing replicates?](#repCorr)
 
-###### [Go to deepTools Galaxy](https://deeptools.ie-freiburg.mpg.de)
+* [How do I know whether my sample is GC biased? And if yes, how do I correct for it?](#GC)
+
+* [How do I get an input-normalized ChIP-seq coverage file?](#InputNorm)
+
+* [How can I compare the ChIP strength for different ChIP experiments?](#fprint)
+
+* [How do I get a (clustered) heatmap of sequencing-depth-normalized read coverages around the transcription start site of all genes?](#HM)
+
+* [How can I compare the average signal for X- and autosomal genes for 2 or more different sequencing experiments](#multiprofiler)
+
 
 ###### [Go to the deepTools Galaxy help page](Galaxy)
 
-#### [[General deepTools-related questions|General-deepTools-FAQs]]
-* [How does deepTools handle data from paired-end sequencing?](General-deepTools-FAQs#wiki-PE)
-* [I just want to try out a tool, how can I optimize the computation time?](General-deepTools-FAQs#wiki-compTime)
-* [Does it speed up the computation if I limit bamCorrelate to one chromosome, but keep the same numbers and sizes of sampling bins?](General-deepTools-FAQs#wiki-bamCorrelateLimit)
-* [When should I exclude regions from computeGCbias?](General-deepTools-FAQs#wiki-excludeGC)
+___________________________________
 
-###### Heatmapper
-* [How can I increase the resolution of the heatmap?](General-deepTools-FAQs#wiki-hmresolution)
-* [How can I change the automatic labels of the clusters in a kmeans clustered heatmap?](General-deepTools-FAQs#wiki-hmlabels)
+How can I do...? <a name="HowTo"></a>
+--------------------------------------------------
 
-###### External data
-* [How do I calculate the effective genome size for an organism that's not in your list?](General-deepTools-FAQs#wiki-effGenomeSize)
-* [Where can I download the 2bit genome files required for computeGCbias?](General-deepTools-FAQs#wiki-2bit)
+This section is meant to give you quick guidance to specific tasks you may want to perform. We're using screenshots from Galaxy here, if you're using the command-line version, you can easily follow the given examples by typing the program name and the help option (e.g. /deepTools/bin/bamCoverage --help) which will show you all the parameters and options, most of them named very similarly to those in Galaxy.
+
+For each "recipe" here, you will find the screenshot of the tool and the input parameters on the left hand side (we marked non-default, _user-specified entries_) and screenshots of the output on the right hand side. Do let us know if you spot things that are missing, should be explained better or are plain confusing!
+
+There are many more ways in which you can use [deepTools Galaxy][] than those described here, so be creative once you're comfortable with using them. For detailed explanations of what the tools do, follow the links.
+
+###__All recipes assume that you have uploaded your files into a Galaxy instance with a deepTools installation, e.g. [deepTools Galaxy][].__
+
+_If you would like to try out the protocols with __sample data__, go to [deepTools Galaxy][] --> "Shared Data" --> "Data Libraries" --> "Sample Data". Use one file from each folder. E.g., import 1 BAM file from the folder "mapped reads", 1 bigwig file from the folder "normalized read coverages", and the .bed file "Human RefSeq genes" from the folder "annotation data" into your current Galaxy history. For testing our protocols via the command line, you can download the sample files to your computer by clicking on the triangle right next to the file name._ 
+
+___________________________________
+
+#### I have downloaded/received a [BAM][] file - how do I generate a file I can look at in a Genome Browser?<a name="FASTQ2IGV"></a>
+
+* tool: [bamCoverage][]
+* input: your BAM file
+
+Note: BAM files can also be viewed in Genome Browsers, however, they're large and tend to freeze the applications. Generating bigWig files of read coverages will help you a lot in this regard. In addition, if you have more than one sample you'd like to look at, it is helpful to normalize all of them to 1x sequencing depth.
+
+![GalHow_bamCoverage](https://raw.github.com/fidelram/deepTools/master/examples/GalHow_bamCoverage.png "deepTools Galaxy screenshot of bamCoverage usage and output")
+
+___________________________________
+
+#### How can I assess the reproducibility of my sequencing replicates?<a name="repCorr"></a>
+
+* tool: [bamCorrelate][]
+* input: BAM files
+    * you can compare as many samples as you want - the more you put at the same time, the longer the computation takes
+
+* output: heatmap of correlations - the closer two samples are to each other, the more similar their read coverages
 
 
-###### For more information on the individual tools, see the [[detailed descriptions|Tool-details]]
+![GalHow_bamCorrelate](https://raw.github.com/fidelram/deepTools/master/examples/GalHow_bamCorrelate.png "deepTools Galaxy screenshot of bamCorrelate usage and output")
 
- 
+___________________________________
+
+#### How do I know whether my sample is GC biased? And if yes, how do I correct for it?<a name="GC"></a>
+
+* you need a BAM file of your sample in question
+* use the tool [computeGCbias][] on that BAM file (default settings, just make sure your reference genome and genome size are matching)
+
+![GalHow_computeGC](https://raw.github.com/fidelram/deepTools/master/examples/GalHow_computeGCbias.png "deepTools Galaxy screenshot of computeGCbias")
+
+* have a look at the image that is produced and compare it to the examples [here](https://github.com/fidelram/deepTools/blob/master/manual/QC.md#computeGCbias)
+* if your sample shows an almost linear increase in exp/obs coverage (on the log scale of the lower plot), then you should consider correcting the GC bias - _if_ you think that the biological interpretation of this data would otherwise be compromised (e.g. by comparing it to another sample that does not have an inherent GC bias)
+
+    + the GC bias can be corrected with the tool [correctGCbias][] using the second output of the computeGCbias tool that you had to run anyway
+
+    + CAUTION!! correctGCbias will add reads to otherwise depleted regions (typically GC-poor regions), that means that you should __not__ remove duplicates in any downstream analyses based on the GC-corrected BAM file (we therefore recommend to remove duplicates before doing the correction so that only those duplicate reads are kept that were produced by the GC correction procedure)
+
+![GalHow_correctGC](https://raw.github.com/fidelram/deepTools/master/examples/GalHow_correctGCbias.png "deepTools Galaxy screenshot of correctGCbias usage and output")
+
+___________________________________
+#### How do I get an input-normalized ChIP-seq coverage file?<a name="InputNorm"></a>
+
+* input: you need two BAM files, one for the input, one for the ChIP-seq experiment
+* tool: [bamCompare][] with ChIP = treatment, input = control sample
+
+![GalHow_bamCompare](https://raw.github.com/fidelram/deepTools/master/examples/GalHow_bamCompare.png "deepTools Galaxy screenshot of bamCompare usage and output")
+
+___________________________________
+
+#### How can I compare the ChIP strength for different ChIP experiments?<a name="fprint"></a>
+
+* tool: [bamFingerprint][]
+* input: as many BAM files as you'd like to compare. Make sure you get all the labels right!
+
+![GalHow_Fingerprint](https://raw.github.com/fidelram/deepTools/master/examples/GalHow_bamFingerprint.png "deepTools Galaxy screenshot of bamFingerprint")
+___________________________________
+
+#### How do I get a (clustered) heatmap of sequencing-depth-normalized read coverages around the transcription start site of all genes?<a name="HM"></a>
+
+* tools: [computeMatrix][], then [heatmapper][]
+* inputs:
+    * 1 bigWig file of normalized read coverages (e.g. the result of bamCoverage or bamCompare)
+    * 1 BED or INTERVAL file of genes, e.g. obtained through Galaxy via "Get Data" &rarr; "UCSC main table browser" &rarr; group: "Genes and Gene Predictions" &rarr; (e.g.) "RefSeqGenes" &rarr; send to Galaxy (see screenshots below)
+
+![GalHow_clustHM01](https://raw.github.com/fidelram/deepTools/master/examples/GalHow_clustHM01.png "deepTools Galaxy screenshot of how to get a list of genes from UCSC")
+
+* use [computeMatrix][] with the bigWig file and the BED file
+* indicate "reference-point"  (and whatever other option you would like to tune, see screenshot below)
+
+![GalHow_clustHM02](https://raw.github.com/fidelram/deepTools/master/examples/GalHow_clustHM02.png "deepTools Galaxy screenshot of computeMatrix for profiles in reference-point mode with output")
+
+* use the output from computeMatrix with [heatmapper][]
+    * if you would like to cluster the signals, choose "kmeans clustering" (last option of "advanced options") with a reasonable number of clusters (usually between 2 to 7)
+
+![GalHow_clustHM03](https://raw.github.com/fidelram/deepTools/master/examples/GalHow_clustHM03.png "deepTools Galaxy screenshot of heatmapper usage and output")
+
+___________________________________
+
+#### How can I compare the average signal for X- and autosomal genes for 2 or more different sequencing experiments?<a name="multiprofiler"></a>
+
+Make sure you're familiar with computeMatrix and profiler before using this protocol.
+
+* tools:
+    * Filter data on any column using simple expressions
+    * computeMatrix
+    * profiler
+    * (plotting the summary plots for multiple samples)
+
+* inputs:
+    * several bigWig files (one for each sequencing experiment you would like to compare)
+    * two BED files, one with X-chromosomal and one with autosomal genes
+___________________________________
+##### How do obtain a BED file for X chromosomal and autosomal genes each
+
+1. download a full list of genes via "Get Data" &rarr; "UCSC main table browser" &rarr; group:"Genes and Gene Predictions" &rarr; tracks: (e.g.) "RefSeqGenes" &rarr; send to Galaxy
+
+2. filter the list twice using the tool __"Filter data on any column using simple expressions"__ 
+
+    - first use the expression: c1=="chrX" to filter the list of all genes &rarr; this will generate a list of X-linked genes
+    - then re-run the filtering, now with c1!="chrX" which will generate a list of genes that do not belong to chromosome X (!= indicates "not matching")
+
+##### Compute the average values for X and autosomal genes 
+
+* use [computeMatrix][] for __each__ signal file (bigWig) (you only need to specify all the parameters once, then use the re-run button underneath the first data set and just replace the signal file with the next one)
+
+    * supply both filtered BED files (click on "Add new regions to plot" once) and label them
+    * indicate the corresponding signal file
+    * make sure to __re-name__ every data set in the history once computeMatrix is done so that you can easily keep track of which matrix was based on which bigWig file (you can always find these information by clicking on the i-button in the respective data set)
+
+* now use [profiler][] for every file you generated with computeMatrix
+
+    * important: display the "advanced output options" and select "save the data underlying the average profile" &rarr; this will generate a table in addition to the summary plot images
+
+* now you have at least 2 separate images of profiles - one for each bigWig file - you can either leave it like this or use another script that will plot all the summary plots in one image at once
+
+    * this tool is called "Plotting the summary plots for multiple signals"
+    * it uses the tables generated by profiler
+    * for each group of genes (in this case, X and autosomal genes = 2 groups), you can assign a color
+
+The result could look like this:
+
+![GalHow_profilesXA02](https://raw.github.com/fidelram/deepTools/master/examples/GalHow_profiles_XvsA02.png "combined profiles for different histone marks") 
+
+As you may have noticed, this task requires several steps that are repeated. Here is a screenshot of how the Galaxy workflow would look like (you can find it under "Shared Data" &rarr; "Published Workflows" &rarr; "Summary plots for X and autosomal genes" where we have constructed it with the example histone marks from the Data Library. Be aware that running this workflow will take up quite some computation timing, but it won't require much input from your part - so start if before you go off for lunch ;) )
+
+If you're not sure how to use the published workflow, please read [this entry](#workflow) or go to the central [Galaxy learning page full of tutorials]( https://wiki.galaxyproject.org/Learn/Screencasts#Tutorials "Galaxy Tutorials").
+
+![GalHow_profilesXA](https://raw.github.com/fidelram/deepTools/master/examples/GalHow_profiles_XvsA.png "Screenshot of the workflow designed for the above described task")
+
+------------------------------------
+[bamCorrelate]: https://github.com/fidelram/deepTools/wiki/QC
+[bamFingerprint]: https://github.com/fidelram/deepTools/wiki/QC
+[computeGCBias]: https://github.com/fidelram/deepTools/wiki/QC
+[bamCoverage]: https://github.com/fidelram/deepTools/wiki/Normalizations
+[bamCompare]: https://github.com/fidelram/deepTools/wiki/Normalizations
+[correctGCbias]: https://github.com/fidelram/deepTools/wiki/Normalizations
+[computeMatrix]: https://github.com/fidelram/deepTools/wiki/Visualizations.md
+[heatmapper]: https://github.com/fidelram/deepTools/wiki/Visualizations.md
+[profiler]: https://github.com/fidelram/deepTools/wiki/Visualizations.md 
+
+[Galaxy]: http://galaxyproject.org/ "General Galaxy platform from Penn State"
+[GEO]: http://www.ncbi.nlm.nih.gov/geo/ "GEO database"
+[Roadmap project]: http://www.roadmapepigenomics.org/data "Roadmap web site"
+[UCSC]: http://genome.ucsc.edu/ "UCSC Genome web site"
+[BioMart]: http://www.biomart.org/ "Biomart web site"
+[deepTools Galaxy]: http://deeptools.ie-freiburg.mpg.de/ "deepTools Galaxy at the Max-Planck-Institute of Immunobiology and Epigenetics"
+
+[BAM]: https://docs.google.com/document/d/1Iv9QnuRYWCtV_UCi4xoXxEfmSZYQNyYJPNsFHnvv9C0/edit?usp=sharing "binary version of a SAM file; contains all information about aligned reads"
+[SAM]: https://docs.google.com/document/d/1Iv9QnuRYWCtV_UCi4xoXxEfmSZYQNyYJPNsFHnvv9C0/edit?usp=sharing "text file containing all information about aligned reads"
+[bigWig]: https://docs.google.com/document/d/1Iv9QnuRYWCtV_UCi4xoXxEfmSZYQNyYJPNsFHnvv9C0/edit?usp=sharing "binary version of a bedGraph file; contains genomic intervals and corresponding scores, e.g. average read numbers per 50 bp"
+[bedGraph]: https://docs.google.com/document/d/1Iv9QnuRYWCtV_UCi4xoXxEfmSZYQNyYJPNsFHnvv9C0/edit?usp=sharing "text file that contains genomic intervals and corresponding scores, e.g. average read numbers per 50 bp"
+[FASTQ]: https://docs.google.com/document/d/1Iv9QnuRYWCtV_UCi4xoXxEfmSZYQNyYJPNsFHnvv9C0/edit?usp=sharing "text file of raw reads (almost straight out of the sequencer)"
