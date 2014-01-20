@@ -2,9 +2,9 @@
 
 deepTools consists of a set of modules that can be used independently to work with mapped reads. We have subdivided such tasks into *quality controls*, *normalizations* and *visualizations*.
 
-This table gives an overview of the tools that are currently available within the current deepTools release. We have more modules in the pipeline that will be added in the future once the code is stable.
+This table gives an overview of the tools that are  available within the current deepTools release. Most likely, we will add more modules in the future.
 
-For more detailed information, follow the links in the table or this way:
+For more detailed information, follow the links in the table or these ones:
 
 * [tools for quality controls of aligned reads](QC)
 * [tools for bigWig generation](Normalizations)

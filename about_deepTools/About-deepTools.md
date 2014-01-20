@@ -7,7 +7,7 @@
 Why we built deepTools <a name="why"></a>
 ---------------------
 
-The main reason why deepTools was started was the simple fact that in 2011, we could not find tools that would met all our needs for HTS data analysis. While there were individual tools for separate tasks, we wanted software that would fulfill *all* of the following criteria:
+The main reason why deepTools was started was the simple fact that in 2011, we could not find tools that met all our needs for HTS data analysis. While there were individual tools for separate tasks, we wanted software that would fulfill *all* of the following criteria:
 
 * efficiently extract reads of BAM files and perform various computations on them
 * turn BAM files of aligned reads into bigWig files using different normalization strategies
@@ -16,13 +16,17 @@ The main reason why deepTools was started was the simple fact that in 2011, we c
 * enable very **individual down-stream analyses** which requires that every data set that is being produced can be stored by the user
 * **modular approach** - compatibility, flexibility, scalability (i.e. we can add more and more modules making use of established methods)
 
+
+The flow chart below depicts the different tool modules that are currently available within deepTools (deepTools modules are written in bold red and black font). For more information on a typical analysis pipeline, read the text below and [What deepTools can do](#overview).
+![flowChartI](https://raw.github.com/fidelram/deepTools/master/examples/flowChart_BAMtoBIGWIG.png "Average analysis and QC workflow")
+
 How we use deepTools <a name="howWe"></a>
 --------------------------------
 The majority of samples that we handle within our facility come from ChIP-seq experiments, therefore you will find many examples from ChIP-seq analyses. This does not mean that deepTools is restricted to ChIP-seq data analysis, but some tools, such as _bamFingerprint_ specifically address ChIP-seq-issues. (That being said, we do process quite a bit of RNA-seq, other -seq and genomic sequencing data using deepTools, too.)
 
-[Here](https://docs.google.com/file/d/0B8DPnFM4SLr2UjdYNkQ0dElEMm8/edit?usp=sharing "From aligned reads to coverage profiles using deepTools") are slides that we used for teaching at the University of Freiburg.
+[Here](https://docs.google.com/file/d/0B8DPnFM4SLr2UjdYNkQ0dElEMm8/edit?usp=sharing "From aligned reads to coverage profiles using deepTools") are slides that we used for teaching at the University of Freiburg that contain more details on the deepTools usage and aims.
 
-As depicted in the figure down below, our work usually begins with one or more [FASTQ][] file(s) of deeply-sequenced samples. After a first quality control using [FASTQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/ "Check out FASTQC"), we align the reads to the reference genome, e.g. using [bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/manual.shtml "bowtie, one of the most popular aligners").
+As shown in the flow chart above, our work usually begins with one or more [FASTQ][] file(s) of deeply-sequenced samples. After a first quality control using [FASTQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/ "Check out FASTQC"), we align the reads to the reference genome, e.g. using [bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/manual.shtml "bowtie, one of the most popular aligners").
 We then use deepTools to assess the quality of the aligned reads:
 
 1. __Correlation between [BAM][] files__ (_bamCorrelate_). This is a very basic test to see whether the sequenced and aligned reads meet your expectations. We use this check to assess the reproducibility - either between replicates and/or between different experiments that might have used the same antibody/the same cell type etc. For instance, replicates should correlate better than differently treated samples.
@@ -42,7 +46,7 @@ Finally, once all the files have passed our visual inspections, the fun of downs
 
 deepTools overview <a name="overview"></a>
 ---------------------
-deepTools consists of a set of modules that can be used independently to work with mapped reads. We have subdivided such tasks into *quality controls*, *normalizations* and *visualizations*.
+deepTools consists of a set of modules that can be used independently to work with mapped reads. We have subdivided such tasks into *quality controls* (QC), *normalizations* and *visualizations*.
 
 Here's a concise summary of the tools - if you would like more detailed information about the individual tools and example figures, follow the links in the table. 
 
