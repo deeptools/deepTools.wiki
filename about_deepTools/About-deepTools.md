@@ -2,16 +2,19 @@
 
 * [Why we built deepTools](#why)
 * [How we use deepTools](#howWe)
-* [Tools overview](#overview)
+* [What deepTools can do](#overview)
 
 Why we built deepTools <a name="why"></a>
 ---------------------
 
-* no were programs available
-* QC, normalization, visualization
-* highly customizable images (change colours, size, labels, file format etc.)
-* enable very individual down-stream analyses - prerequisite: have access to every data set that is being produced
-* modular approach - compatibility, flexibility, scalability
+The main reason why deepTools was started was the simple fact that in 2011, we could not find tools that would met all our needs for HTS data analysis. While there were individual tools for separate tasks, we wanted software that would fulfill *all* of the following criteria:
+
+* efficiently extract reads of BAM files and perform various computations on them
+* turn BAM files of aligned reads into bigWig files using different normalization strategies
+* make use of **multiple processors** (speed!)
+* generation of **highly customizable images** (change colours, size, labels, file format etc.)
+* enable very **individual down-stream analyses** which requires that every data set that is being produced can be stored by the user
+* **modular approach** - compatibility, flexibility, scalability (i.e. we can add more and more modules making use of established methods)
 
 How we use deepTools <a name="howWe"></a>
 --------------------------------
@@ -29,16 +32,13 @@ See the paper by [Benjamini and Speed][] for many insights into this problem.
 
 Once we're satisfied by the basic quality checks, we normally __convert the large [BAM][] files into a leaner data format, typically [bigWig][]__. bigWig files have several advantages over BAM files that mainly stem from their significantly decreased size:
   - useful for data sharing & storage
-  - intuitive visualization in Genome Browsers (e.g. UCSC Genome Browser, IGV)
+  - intuitive visualization in Genome Browsers (e.g. [IGV][])
   - more efficient downstream analyses are possible
 
 The deepTools modules _bamCompare_ and _bamCoverage_ do not only allow the simple conversion from BAM to bigWig (or [bedGraph][] for that matter), __the main reason why we developed those tools was that we wanted to be able to *normalize* the read coverages__ so that we could compare different samples despite differences in sequencing depth, GC biases and so on.
 
 Finally, once all the files have passed our visual inspections, the fun of downstream analyses with _heatmapper_ and _profiler_ can begin! 
 
-Here's a visual summary of our average workflow - deepTools modules are indicated in bold letters, alternative software such as FASTQC and bowtie are noted in regular font. Everything written in red is related to quality control (QC) of the samples.
-
-![flowChartI](https://raw.github.com/fidelram/deepTools/master/examples/flowChart_BAMtoBIGWIG.png "Average analysis and QC workflow")
 
 deepTools overview <a name="overview"></a>
 ---------------------
@@ -48,14 +48,15 @@ Here's a concise summary of the tools - if you would like more detailed informat
 
 | tool | type | input files | main output file(s) | application |
 |------|------|-------------|---------------------|-------------|
-| [bamCorrelate][] | QC | 2 or more BAM | clustered heatmap | Pearson or Spearman correlation between read distributions |
-| [bamFingerprint][] | QC | 2 BAM | 1 diagnostic plot | assess enrichment strength of a ChIP sample |
-| [computeGCBias][] | QC | 1 BAM | 2 diagnostic plots | calculate the exp. and obs. GC distribution of reads|
-| [bamCoverage][] | normalization | BAM | bedGraph or bigWig | obtain the normalized read coverage of a single BAM file |
-| [bamCompare][] | normalization | 2 BAM | bedGraph or bigWig | normalize 2 BAM files to each other using a mathematical operation of your choice (e.g. log2ratio, difference)|
-| [computeMatrix][] | visualization | 1 bigWig, 1 BED | zipped file, to be used with heatmapper or profiler | compute the values needed for heatmaps and summary plots |
-| [heatmapper][] | visualization | computeMatrix output | heatmap of read coverages | visualize the read coverages for genomic regions |
-| [profiler][] | visualization | computeMatrix output | summary plot ("meta-profile") | visualize the average read coverages over a group of genomic regions |
+| [bamCorrelate](QC#wiki-bamCorrelate) | QC | 2 or more BAM | clustered heatmap | Pearson or Spearman correlation between read distributions |
+| [bamFingerprint](QC#wiki-bamFingerprint) | QC | 2 BAM | 1 diagnostic plot | assess enrichment strength of a ChIP sample |
+| [computeGCbias](QC#wiki-computeGCbias) | QC | 1 BAM | 2 diagnostic plots | calculate the exp. and obs. GC distribution of reads|
+| [correctGCbias](QC#wiki-correctGCbias) | QC | 1 BAM, output from computeGCbias | 1 GC-corrected BAM | obtain a BAM file with reads distributed according to the genome's GC content|
+| [bamCoverage](Normalizations#wiki-bamCoverage) | normalization | BAM | bedGraph or bigWig | obtain the normalized read coverage of a single BAM file |
+| [bamCompare](Normalizations#wiki-bamCompare) | normalization | 2 BAM | bedGraph or bigWig | normalize 2 BAM files to each other using a mathematical operation of your choice (e.g. log2ratio, difference)|
+| [computeMatrix](Visualizations#wiki-computeMatrix) | visualization | 1 bigWig, 1 BED | zipped file, to be used with heatmapper or profiler | compute the values needed for heatmaps and summary plots |
+| [heatmapper](Visualizations#wiki-heatmapper) | visualization | computeMatrix output | heatmap of read coverages | visualize the read coverages for genomic regions |
+| [profiler](Visualizations#wiki-profiler) | visualization | computeMatrix output | summary plot ("meta-profile") | visualize the average read coverages over a group of genomic regions | 
 
 ----------------------------------------
 [BAM]: https://docs.google.com/document/d/1Iv9QnuRYWCtV_UCi4xoXxEfmSZYQNyYJPNsFHnvv9C0/edit?usp=sharing "binary version of a SAM file; contains all information about aligned reads"
@@ -63,5 +64,9 @@ Here's a concise summary of the tools - if you would like more detailed informat
 [bigWig]: https://docs.google.com/document/d/1Iv9QnuRYWCtV_UCi4xoXxEfmSZYQNyYJPNsFHnvv9C0/edit?usp=sharing "binary version of a bedGraph file; contains genomic intervals and corresponding scores, e.g. average read numbers per 50 bp"
 [bedGraph]: https://docs.google.com/document/d/1Iv9QnuRYWCtV_UCi4xoXxEfmSZYQNyYJPNsFHnvv9C0/edit?usp=sharing "text file that contains genomic intervals and corresponding scores, e.g. average read numbers per 50 bp"
 [FASTQ]: https://docs.google.com/document/d/1Iv9QnuRYWCtV_UCi4xoXxEfmSZYQNyYJPNsFHnvv9C0/edit?usp=sharing "text file of raw reads (almost straight out of the sequencer)"
+[Benjamini and Speed]: http://nar.oxfordjournals.org/content/40/10/e72 "Nucleic Acids Research (2012)"
+[Diaz et al.]: http://www.degruyter.com/view/j/sagmb.2012.11.issue-3/1544-6115.1750/1544-6115.1750.xml "Stat. Appl. Gen. Mol. Biol. (2012)"
+[IGV]: http://www.broadinstitute.org/igv/ "Integrative Genome Browser developed by the Broad Institute"
+
 
  
