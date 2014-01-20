@@ -3,18 +3,17 @@
 Using deepTools within Galaxy
 =============================
 
-We have a publicly available deepTools installation embedded within the Galaxy framework: __deeptools.ie-freiburg.mpg.de__
+We have a publicly available deepTools installation embedded within the Galaxy framework: [__deeptools.ie-freiburg.mpg.de__](http://deeptools.ie-freiburg.mpg.de). This server also contains some additional tools that will enable users to analyse and visualize HTS data.
 
-[Galaxy][] is a tremendously useful platform developed by the Galaxy Team at Penn State.
-This platform is meant to offer access to a large variety of bioinformatics tools that __can be used without computer programming experiences__.
+The information on this page are meant to:
 
-The information on this page will hopefully get you started with your data analysis quickly. If you have never worked with Galaxy before, we recommend to start from the top.
-
-If you just need a refresher of __how to upload data into Galaxy__, please have a look [down below](#upload).
+* **provide a brief introduction into the Galaxy framework _in general_**: [Galaxy][] is a tremendously useful platform developed by the Galaxy Team at Penn State.
+This platform is meant to offer access to a large variety of bioinformatics tools that can be used without computer programming experiences. That means, that the basic features of Galaxy will apply to every tool, i.e. every tool provided within a Galaxy framework will look very similar and will follow the concepts of Galaxy.
+* **introduce you to the specific tools that are available in _our_ web server dedicated to HTS data analysis**
 
 If you do not know the difference between a BAM and a BED file, that's fine - just make sure you have a look at this brief overview [here](https://github.com/fidelram/deepTools/raw/master/manual/PDFs/Galaxy_DataFormats_NGS.pdf "NGS Data Formats") before starting your analysis as high-throughput sequencing data relies on several specific __data formats__.
 
-For more specific help, check our [FAQ](https://github.com/fidelram/deepTools/blob/master/manual/GalaxyFAQs.md).
+For more specific help, check our [FAQ](FAQ) and the [example workflows](Example-workflows). 
 
 -----------------------------------------------------------------------------------
 ## Table of Content
@@ -38,7 +37,7 @@ For more specific help, check our [FAQ](https://github.com/fidelram/deepTools/bl
 Basic features of Galaxy
 -------------------------
 
-The Galaxy team develops the platform, but since it is impossible to meet all bioinformatics needs (that can range from evolutionary analysis to mass spec data to high-throughput DNA sequencing (and way beyond)) with one single web server, many institutes have installed their own versions of Galaxy tuned to their specific needs. Our deepTools Galaxy is such a specialized server dedicated to the analysis of high-throughput DNA sequencing data. The overall makeup of this web server, however, is the same as for any other Galaxy installation, so if you've used Galaxy before, this section will probably not give you any new insights. 
+The Galaxy team develops the platform, but since it is impossible to meet all bioinformatics needs (that can range from evolutionary analysis to data from mass spectrometry to high-throughput DNA sequencing (and way beyond)) with one single web server, many institutes have installed their own versions of Galaxy tuned to their specific needs. Our [deepTools Galaxy][] is such a specialized server dedicated to the analysis of high-throughput DNA sequencing data. The overall makeup of this web server, however, is the same as for any other Galaxy installation, so if you've used Galaxy before, you will learn to use deepTools in no time! 
 
 ### The start site
 
@@ -181,16 +180,17 @@ The most important category is called __"deepTools"__ that contains 8 major tool
 | [bamFingerprint][]| QC | 2 BAM | 1 diagnostic plot | assess enrichment strength of a ChIP sample |
 | [computeGCBias][] | QC | 1 BAM | 2 diagnostic plots | calculate the exp. and obs. GC distribution of reads|
 | [bamCoverage][] | normalization | BAM | bedGraph or bigWig | obtain the normalized read coverage of a single BAM file |
-| [bamCompare] | normalization | 2 BAM | bedGraph or bigWig | normalize 2 BAM files to each other using a mathematical operation of your choice (e.g. log2ratio, difference)|
+| [bamCompare][] | normalization | 2 BAM | bedGraph or bigWig | normalize 2 BAM files to each other using a mathematical operation of your choice (e.g. log2ratio, difference)|
 | [computeMatrix][] | visualization | 1 bigWig, 1 BED | zipped file, to be used with heatmapper or profiler | compute the values needed for heatmaps and summary plots |
 | [heatmapper][] | visualization | computeMatrix output | heatmap of read coverages | visualize the read coverages for genomic regions |
 | [profiler][] | visualization | computeMatrix output | summary plot ("meta-profile") | visualize the average read coverages over a group of genomic regions |
 
 We have compiled several sources of detailed information specifically about the usage of deepTools:
 
-1. General overview of [how we use deep Tools](https://github.com/fidelram/deepTools/blob/master/manual/GalaxyHowWeUseDeepTools.md);  [here](https://drive.google.com/file/d/0B8DPnFM4SLr2M0lZYkl6UEw2WGs/edit?usp=sharing "Visual Manual of deepTools Galaxy") is the pdf version of this overview
+1. General overview of [how we use deep Tools](About-deepTools)
 2. Each individual tool is described in more detail on separate pages - just follow the links in the table above
 3. For each tool, you will find specific explanations within the [deepTools Galaxy][] main frame, too.
+4. the [example workflows](Example-workflows) might help to get a feeling for the kinds of analyses than can be done with [deepTools Galaxy][]
 
 <a name="peaks"></a>
 #### Peak calling
@@ -230,17 +230,18 @@ In case you would like to work with several lists of genomic regions, e.g. gener
 
 Each tool's function is explained within Galaxy. Do browse those tools as they will give you a very good glimpse of the scope of possible analyses!
 
-
 <a name="textfiles"></a>
 #### Working with text files and tables
 In addition to deepTools that were specifically developed for the handling of NGS data, we have incorporated several standard Galaxy tools that enable you to manipulate tab-separated files such as gene lists, peak lists, data matrices etc.
 
 There are 3 main categories:
+
 * __Text manipulation__
     * unlike Excel where you can easily interact with your text and tables via the mouse, data manipulations within Galaxy are strictly based on commands. If you feel like you would like to do something to certain _columns_ of a data set, go through the tools of this category
     * e.g. adding columns, cutting columns, pasting two files side by side, selecting random lines etc. 
+    * a very useful tool of this category is called _Trim_ - if you need to remove some characters from a column, this tool's for you! (for example, sometimes you need to adjust the chromosome naming between two files from different source - using _Trim_, you can remove the "chr" infront of the chromosome name)
 * __Filter and Sort__
-    * in addition to the common sorting and filtering, there's the very useful toool to __select lines that match an expression"
+    * in addition to the common sorting and filtering, there's the very useful tool to _select lines that match an expression_ (for example, using the expression _c1=='chrM'_ will select all rows from a BED file with regions located on the mitochondrial chromosome)  
 * __Join, Subtract, Group__
    * this category is very useful if you have several data sets that you would like to work with, e.g. by comparing them
 
@@ -248,31 +249,20 @@ There are 3 main categories:
 <a name="workflows"></a>
 Workflows
 --------------------
-Workflows are Galaxy's equivalent of protocols. This is an extremely useful feature as it allows users to share their protocols and bioinformatic analyses in a very easy and transparent way.
-This is the graphical representation of a Galaxy workflow that can easily be modified via drag'n'drop within the workflows manual (you must be registered with deepTools Galaxy to be able to generate your own workflows).
+Workflows are Galaxy's equivalent of protocols. This is a very useful feature as it allows users to _share their protocols and bioinformatic analyses_ in a very easy and transparent way.
+This is the graphical representation of a Galaxy workflow that can easily be modified via drag'n'drop within the workflows manual (you must be registered with deepTools Galaxy to be able to generate your own workflows or edit published ones).
 ![workflow](https://raw.github.com/fidelram/deepTools/master/examples/Gal_workflow.png "Exemplary Galaxy workflow")
-
 
 
 <a name="help"></a>
 Where to get help?
 --------------------
 
-Please check our [deepTools Galaxy FAQs](https://github.com/fidelram/deepTools/blob/master/manual/GalaxyFAQs.md)
+Please check our [deepTools Galaxy FAQs](Galaxy-related-FAQs)
 
-* general Galaxy help: wiki.galaxyproject.org/Learn
+* general Galaxy help: http://wiki.galaxyproject.org/Learn
 * specific help with deepTools Galaxy: deeptools@googlegroups.com
-* if you encounter a failing data set, please send a bug report via Galaxy and we will get in touch
-
-
-[Go to deepTools Galaxy](http://deeptools.ie-freiburg.mpg.de)
-
-[Download PDF](https://github.com/fidelram/deepTools/raw/master/manual/PDFs/GalaxyHelp.pdf "GalaxyHelp.pdf")
-
------------------------------------------------------------------------------------
-
-This tool is developed by the [Bioinformatics Facility](http://www1.ie-freiburg.mpg.de/bioinformaticsfac) at the [Max Planck Institute for Immunobiology and Epigenetics, Freiburg](http://www1.ie-freiburg.mpg.de/).
-
+* if you encounter a failing data set (marked in red), please send a bug report via Galaxy and we will get in touch
 
 -----------------------------------------------------------------------------------
 [Galaxy]: http://galaxyproject.org/ "General Galaxy platform from Penn State"
@@ -288,9 +278,9 @@ This tool is developed by the [Bioinformatics Facility](http://www1.ie-freiburg.
 [bamCoverage]: https://github.com/fidelram/deepTools/wiki/Normalizations
 [bamCompare]: https://github.com/fidelram/deepTools/wiki/Normalizations
 [correctGCbias]: https://github.com/fidelram/deepTools/wiki/Normalizations
-[computeMatrix]: https://github.com/fidelram/deepTools/wiki/Visualizations.md
-[heatmapper]: https://github.com/fidelram/deepTools/wiki/Visualizations.md
-[profiler]: https://github.com/fidelram/deepTools/wiki/Visualizations.md
+[computeMatrix]: https://github.com/fidelram/deepTools/wiki/Visualizations
+[heatmapper]: https://github.com/fidelram/deepTools/wiki/Visualizations
+[profiler]: https://github.com/fidelram/deepTools/wiki/Visualizations
 
 [MACS]: http://www.ncbi.nlm.nih.gov/pubmed/22936215 "How to use MACS, Nature Protocols"
 [CCAT]: http://www.ncbi.nlm.nih.gov/pubmed/20371496 "CCAT original publication"
