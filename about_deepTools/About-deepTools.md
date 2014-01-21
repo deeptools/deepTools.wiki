@@ -7,13 +7,13 @@
 Why we built deepTools <a name="why"></a>
 ---------------------
 
-The main reason why deepTools was started was the simple fact that in 2011, we could not find tools that met all our needs for HTS data analysis. While there were individual tools for separate tasks, we wanted software that would fulfill *all* of the following criteria:
+The main reason why deepTools was started, is the simple fact that in 2011 we could not find tools that met all our needs for HTS data analysis. While there were individual tools for separate tasks, we wanted software that would fulfill *all* of the following criteria:
 
 * efficiently extract reads of BAM files and perform various computations on them
 * turn BAM files of aligned reads into bigWig files using different normalization strategies
 * make use of **multiple processors** (speed!)
 * generation of **highly customizable images** (change colours, size, labels, file format etc.)
-* enable very **individual down-stream analyses** which requires that every data set that is being produced can be stored by the user
+* enable **customized down-stream analyses** which requires that every data set that is being produced can be stored by the user
 * **modular approach** - compatibility, flexibility, scalability (i.e. we can add more and more modules making use of established methods)
 
 
