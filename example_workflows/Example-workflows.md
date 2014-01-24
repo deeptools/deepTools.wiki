@@ -1,5 +1,3 @@
-[**HOME**](Home) > [**Example workflows**](Example-workflows)
-
 #### [How can I do...? Some exemplary protocols](#HowTo)
 
 * [I have downloaded/received a BAM file - how do I generate a file I can look at in a Genome Browser?](#FASTQ2IGV)
@@ -129,6 +127,7 @@ Make sure you're familiar with computeMatrix and profiler before using this prot
     * several bigWig files (one for each sequencing experiment you would like to compare)
     * two BED files, one with X-chromosomal and one with autosomal genes
 ___________________________________
+
 ##### How do obtain a BED file for X chromosomal and autosomal genes each
 
 1. download a full list of genes via "Get Data" &rarr; "UCSC main table browser" &rarr; group:"Genes and Gene Predictions" &rarr; tracks: (e.g.) "RefSeqGenes" &rarr; send to Galaxy
