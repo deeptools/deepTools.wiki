@@ -2,16 +2,19 @@
 
 Like most specialized fields, next-generation sequencing has inspired many an acronym. We are trying to keep track of those abbreviations that we heavily use. Do make us aware if something is unclear: deeptools@googlegroups.com
 
+If you are unfamiliar with the file formats of next-generation sequencing data, do have a look [down below](https://github.com/fidelram/deepTools/wiki/Glossary#wiki-formats).
+
 Abbreviations <a name="formats"></a>
 ---------------
 
-| Acronym 	| full phrase         			| Synonyms	|
+| Acronym 	| full phrase         			| Synonyms/Explanation	|
 |---------	|----------------------------	|-----------|
+| <ANYTHING>-seq| -sequencing  |indicates that an experiment was completed by DNA sequencing using NGS	|
+| ChIP-seq	| chromatin immunoprecipitation sequencing | NGS technique for detecting transcription factor binding sites and histone modifications |
 | DNase		| deoxyribonuclease				|micrococcal nuclease				|
-| HTS		| high-throughput sequencing	|next-generation sequencing, massive parallel short read sequencing	|
+| HTS		| high-throughput sequencing	|next-generation sequencing, massive parallel short read sequencing, deep sequencing	|
 | MNase		| micrococcal nuclease			|DNase								|
-| NGS		| next-generation sequencing	|high-throughput (DNA) sequencing, massive parallel short read sequencing |
-
+| NGS		| next-generation sequencing	|high-throughput (DNA) sequencing, massive parallel short read sequencing, deep sequencing |
 
 
 File Formats <a name="formats"></a>
@@ -30,7 +33,7 @@ Follow the links for more information on the different tool collections mentione
 
 ###### BAM <a name="bam"></a>
 
-* *binary *file format (complement to [SAM][])
+* *binary* file format (complement to [SAM][])
 * contains information about sequenced reads *after alignment* to a reference genome
 * each line = 1 mapped read, with information about:
     *  its mapping quality (how certain is the read alignment to this particular genome locus?)
@@ -79,7 +82,8 @@ Follow the links for more information on the different tool collections mentione
 
 
 [BAM]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bam "binary version of a SAM file; contains all information about aligned reads"
-[bigWig]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bigwig "binary version of a bedGraph file; contains genomic intervals and corresponding scores, e.g. average read numbers per 50 bp"
+[bed]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bed "text file that usually contains gene information such as chromosome, gene start, gene end, gene name, strand information - can be used for any genomic region representation"
 [bedGraph]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bedgraph "text file that contains genomic intervals and corresponding scores, e.g. average read numbers per 50 bp"
+[bigWig]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bigwig "binary version of a bedGraph file; contains genomic intervals and corresponding scores, e.g. average read numbers per 50 bp"
 [FASTQ]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-fastq "text file of raw reads (almost straight out of the sequencer)"
 [SAM]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-sam "text file containing all information about aligned reads"
