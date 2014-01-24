@@ -1,4 +1,4 @@
-[**HOME**](Home) > [**FAQs**](FAQ)
+[**HOME**](Home) > [**Example workflows**](Example-workflows)
 
 #### [How can I do...? Some exemplary protocols](#HowTo)
 
@@ -76,6 +76,7 @@ ___________________________________
 ![GalHow_correctGC](https://raw.github.com/fidelram/deepTools/master/examples/GalHow_correctGCbias.png "deepTools Galaxy screenshot of correctGCbias usage and output")
 
 ___________________________________
+
 #### How do I get an input-normalized ChIP-seq coverage file?<a name="InputNorm"></a>
 
 * input: you need two BAM files, one for the input, one for the ChIP-seq experiment
