@@ -1,0 +1,85 @@
+[**HOME**](Home) > [**Glossary**](Glossary)
+
+Like most specialized fields, next-generation sequencing has inspired many an acronym. We are trying to keep track of those abbreviations that we heavily use. Do make us aware if something is unclear: deeptools@googlegroups.com
+
+Abbreviations <a name="formats"></a>
+---------------
+
+| Acronym 	| full phrase         			| Synonyms	|
+|---------	|----------------------------	|-----------|
+| DNase		| deoxyribonuclease				|micrococcal nuclease				|
+| HTS		| high-throughput sequencing	|next-generation sequencing, massive parallel short read sequencing	|
+| MNase		| micrococcal nuclease			|DNase								|
+| NGS		| next-generation sequencing	|high-throughput (DNA) sequencing, massive parallel short read sequencing |
+
+
+
+File Formats <a name="formats"></a>
+-------------------
+
+Data obtained from next-generation sequencing data must be processed several times. Most of the processing steps are aimed at extracting only those information that are truly needed for a specific down-stream analysis and to discard all the redundant entries. Therefore, **specific data formats are often associated with different steps of a data processing pipeline**. These associations, however, are by no means binding, but you should understand what kind of data is represented in which data format - this will help you to select the correct tools further down the road.
+
+Here, we just want to give very brief key descriptions of the file, for elaborate information we will link to external websites. Be aware, that the sorting here is purely alphabetically, not according to their usage within an analysis pipeline that is depicted here:
+
+![File Format Schematic](https://raw.github.com/fidelram/deepTools/master/examples/flowChart_FileFormats.png "Relationships between the different file formats within NGS data analysis pipelines")
+
+Follow the links for more information on the different tool collections mentioned in the figure:
+[deepTools](Home) | [samtools](http://samtools.sourceforge.net/http://samtools.sourceforge.net/) | [UCSCtools](http://hgdownload.cse.ucsc.edu/admin/exe/) | [BEDtools](http://bedtools.readthedocs.org/en/latest/) 
+
+------------------------------------
+
+###### BAM <a name="bam"></a>
+
+* *binary *file format (complement to [SAM][])
+* contains information about sequenced reads *after alignment* to a reference genome
+* each line = 1 mapped read, with information about:
+    *  its mapping quality (how certain is the read alignment to this particular genome locus?)
+    *  its sequencing quality (how well was each base pair detected during sequencing?)
+    *  its DNA sequence
+    *  its location in the genome
+    *  etc.
+* highly recommended format for storing data
+* to make a BAM file human-readable, one can, for example, use the program samtools view (from UCSC tools) 
+* for more information, see below for the definition of [SAM][] files
+
+
+###### bed <a name="bed"></a>
+* text file
+* used for genomic intervals, e.g. genes, peak regions etc.
+* actually, there is a rather strict definition of the format that can be found at [UCSC][]
+* for deepTools, the first 3 columns are important: chromosome, start position of the region, end position of the genome
+
+###### bedGraph <a name="bedgraph"></a>
+
+* text file
+* similar to bed file, except that it can ONLY contain 4 columns and 4th column MUST be a score
+* again, read the [UCSC description](https://genome.ucsc.edu/FAQ/FAQformat.html#format1.8 "bedGraph definition at UCSC") for more details
+
+###### bigWig <a name="bigwig"></a>
+
+* *binary* version of a [bedGraph][] file
+* usually contains 4 columns: chromosome, start of genomic bin, end of genomic bin, score
+* the score can be anything, e.g. an average read coverage
+* [UCSC description](https://genome.ucsc.edu/FAQ/FAQformat.html#format6.1 "bigWig definition at UCSC") for more details
+
+###### FASTQ <a name="fastq"></a>
+
+* text file
+* contains raw read information (e.g. base calls, sequencing quality measures etc.), but not information about where in the genome the read originated from
+
+###### SAM <a name="sam"></a>
+
+* should be the result of an alignment of sequenced reads to a reference genome
+* each line = 1 mapped read, with information about its mapping quality, its sequence, its location in the genome etc.
+* it is recommended to generate the binary (compressed) version of this file format: [BAM][]
+* for more information, see the [SAM specification](http://samtools.sourceforge.net/SAMv1.pdf "Samtools documentation of the SAM file format")
+ 
+------------------------------------------
+[UCSC]: http://genome.ucsc.edu/FAQ/FAQformat.html#format1 "File formats explained at UCSC"
+
+
+[BAM]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bam "binary version of a SAM file; contains all information about aligned reads"
+[bigWig]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bigwig "binary version of a bedGraph file; contains genomic intervals and corresponding scores, e.g. average read numbers per 50 bp"
+[bedGraph]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bedgraph "text file that contains genomic intervals and corresponding scores, e.g. average read numbers per 50 bp"
+[FASTQ]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-fastq "text file of raw reads (almost straight out of the sequencer)"
+[SAM]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-sam "text file containing all information about aligned reads"

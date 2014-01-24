@@ -1,4 +1,4 @@
-[**HOME**](Home) > [**Tools overview**](Tools-details) > [Visualization of HTS data](Visualizations)
+[**HOME**](Home) > [**Tools overview**](Tools-details) > [Visualization of NGS data](Visualizations)
 
 Visualization
 ==============

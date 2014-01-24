@@ -3,15 +3,15 @@
 Using deepTools within Galaxy
 =============================
 
-We have a publicly available deepTools installation embedded within the Galaxy framework: [__deeptools.ie-freiburg.mpg.de__](http://deeptools.ie-freiburg.mpg.de). This server also contains some additional tools that will enable users to analyse and visualize HTS data.
+We have a publicly available deepTools installation embedded within the Galaxy framework: [__deeptools.ie-freiburg.mpg.de__](http://deeptools.ie-freiburg.mpg.de). This server also contains some additional tools that will enable users to analyse and visualize data from high-throughput sequencing experiments (or: next-generation sequencing, abbreviated NGS).
 
 The information on this page are meant to:
 
 * **provide a brief introduction into the Galaxy framework _in general_**: [Galaxy][] is a tremendously useful platform developed by the Galaxy Team at Penn State.
 This platform is meant to offer access to a large variety of bioinformatics tools that can be used without computer programming experiences. That means, that the basic features of Galaxy will apply to every tool, i.e. every tool provided within a Galaxy framework will look very similar and will follow the concepts of Galaxy.
-* **introduce you to the specific tools that are available in _our_ web server dedicated to HTS data analysis**
+* **introduce you to the specific tools that are available in _our_ web server dedicated to NGS data analysis**
 
-If you do not know the difference between a BAM and a BED file, that's fine - just make sure you have a look at this brief overview [here](https://github.com/fidelram/deepTools/raw/master/manual/PDFs/Galaxy_DataFormats_NGS.pdf "NGS Data Formats") before starting your analysis as high-throughput sequencing data relies on several specific __data formats__.
+If you do not know the difference between a BAM and a BED file, that's fine - just make sure you have a look at this brief overview [here](https://github.com/fidelram/deepTools/raw/master/manual/PDFs/Galaxy_DataFormats_NGS.pdf "NGS Data Formats") before starting your analysis as NGS data relies on several specific __data formats__.
 
 For more specific help, check our [FAQ](FAQ) and the [example workflows](Example-workflows). 
 
@@ -171,7 +171,7 @@ We provide the following kinds of tools:
 <a name="deepTools"></a>
 #### deepTools
 
-The most important category is called __"deepTools"__ that contains 8 major tools:
+The most important category is called __"deepTools"__ that contains 8 major tools (for information on the data formats, see our [Glossary](Glossary#wiki-formats)):
 
 
 | tool | type | input files | main output file(s) | application |
