@@ -4,7 +4,7 @@ Like most specialized fields, next-generation sequencing has inspired many an ac
 
 If you are unfamiliar with the file formats of next-generation sequencing data, do have a look [down below](https://github.com/fidelram/deepTools/wiki/Glossary#wiki-formats).
 
-Abbreviations <a name="formats"></a>
+Abbreviations <a name="abbreviations"></a>
 ---------------
 
 | Acronym 	| full phrase         			| Synonyms/Explanation	|
