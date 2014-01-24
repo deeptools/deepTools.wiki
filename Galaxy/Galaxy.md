@@ -41,15 +41,15 @@ The Galaxy team develops the platform, but since it is impossible to meet all bi
 
 ### The start site
 
-Here is a screenshot of what you should see at deeptools.ie-freiburg.mpg.de:
+Here is a screenshot of what you should see at [deeptools.ie-freiburg.mpg.de](http://deeptools.ie-freiburg.mpg.de):
 
 ![startSite](https://raw.github.com/fidelram/deepTools/master/examples/Gal_startsite.png "Screenshot of deepTools Galaxy")
 
 The start site contains 4 main features:
 
   * __Top menu__: will lead you to other sections of Galaxy (away from the actual analysis part), such as workflows (registered users only) and content shared with you by other users such as sample data sets, pages and workflows
-  * __Tool panel__ "What can be done": via this menu you can find all the _tools_ installed in this Galaxy instance
-  * __Main frame__ "What am I doing?": the center frame is your main working space where input will be required from you once you use a tool. In addition, you will always find general information about the tool here
+  * __Tool panel__ "What can be done": this lists all the _tools_ installed in this Galaxy instance
+  * __Main frame__ "What am I doing?": the center frame is your main working space where input will be required from you once you use a tool. In addition, you will always find general information about the tool here.
   * __History panel__ "What did I do?": here you can find all _files_ that one produces or uploads
       * the history is like a log book: everything you ever did is recorded here (unless you deleted things permanently)
       * histories can be shared with other users, they can also be downloaded
@@ -61,11 +61,11 @@ For those visual learners, here's an annotated screenshot:
 
 In the default state of the tool panel you see the __tool categories__, e.g. "Get Data". If you click on them, you will see the __individual tools__ belonging to each category, e.g. "Upload File from your computer", "UCSC Main table browser" and "Biomart central server" in case you clicked on "Get Data". To use a tool such as "Upload File from your computer", just click on it.
 
-The tool search panel is extremely useful as it allows you to enter a  key word (e.g. "BAM") that will lead to all the tools mentioning the key word in their tool name.
+The **tool _search_ panel** is extremely useful as it allows you to enter a  key word (e.g. "bam") that will lead to all the tools mentioning the key word in the tool name.
 
-Once you've uploaded any kind of data, you will find the history on the right hand side filling up with green tiles. Each tile corresponds to one data set that you either uploaded or created. The data sets can be images, raw sequencing files, text files, tables, virtually anything. The content of each data set cannot be modified - everytime you want to change something _within_ a data file (e.g. you would like to sort the values or add a line or cut a column), you will have to use a Galaxy tool that will lead to a _new_ data set being produced. Every data set can be downloaded to your computer. 
+Once you've uploaded any kind of data, you will find the history on the right hand side filling up with green tiles. Each tile corresponds to one data set that you either uploaded or created. The data sets can be images, raw sequencing files, text files, tables - virtually anything. The content of a data set _cannot_ be modified - every time you want to change something _within_ a data file (e.g. you would like to sort the values or add a line or cut a column), you will have to use a Galaxy tool that will lead to a _new_ data set being produced. This behaviour is often confusing for Galaxy novices (as histories tend to accumulate data sets very quickly), but it is necessary to enforce the strict policy of documenting _every modification_ to a given data set. Eventhough your history might be full of data sets with strange names, you will always be able to track back the source and evolution of each file. Also, every data set can be downloaded to your computer.
 
-Have a look at the following screenshot to get a feeling for how many information Galaxy keeps for you (which makes it very feasible to reproduce any given analysis):
+Have a look at the following screenshot to get a feeling for how many information Galaxy keeps for you (which makes it very feasible to reproduce any analysis):
 
 ![DataSet](https://raw.github.com/fidelram/deepTools/master/examples/Gal_screenshot_dataSet.png "Galaxy data set")
 
@@ -78,8 +78,8 @@ If you encounter a failure after you've run a tool, please follow those steps (i
 
 1. click on the center button on the lower left corner of the failed data set ("i"): now check whether you chose the __correct data files__
 2. if you're sure that you chose the correct files, hit the re-run button (blue arrow in the lower left corner) - check again whether your files had the __correct file format__ 
-  + if you suspect that the format might be incorrectly assigned (e.g. a file that should be a bed-file is labelled as a tabular file), click the edit button of the input data file - ther you can change the corresponding attributes
-3. if you've checked your input data and the error is persisting, click on the green bug (lower left corner of the failed data set) and send the __bug report__ to us.
+  + if you suspect that the format might be incorrectly assigned (e.g. a file that should be a bed-file is labelled as a tabular file), click the edit button (the pencil) of the input data file - there you can change the corresponding attributes
+3. if you've checked your input data and the error is persisting, click on the green bug (lower left corner of the failed data set) and send the __bug report__ to us. You do not need to indicate a valid email-address unless you would like us to get in touch with you once the issue is solved.
 
 
 <a name="upload"></a>
@@ -88,10 +88,10 @@ Data import into Galaxy
 
 There are three main ways to populate your Galaxy history with data files:
 
-1. [Data upload from your computer](#dataup)
-2. [Import a shared data set from the Galaxy data library](#dataim)
-3. [Download annotation data from public servers](#downloadann)
-4. [Copy data sets between histories](#copy)
+**1. [Data upload from your computer](#dataup)**
+**2. [Import a shared data set from the Galaxy data library](#dataim)**
+**3. [Download annotation data from public servers](#downloadann)**
+additional option: [Copy data sets between histories](#copy)
 
 
 <a name="dataup"></a>
@@ -109,7 +109,7 @@ If you do not have access to an FTP server, you can directly upload to our Galax
 * Then login to the __FTP client__ using your __deepTools Galaxy user name and password__ (host: deeptools.ie-freiburg.mpg.de). Down below you see a screenshot of how that looks like with filezilla.
 * Copy the file you wish to upload to the remote site (in filezilla, you can simply drag the file to the window on the right hand side)
 * Go back to [deepTools Galaxy][]
-* Click on the tool "Upload file" (--> "Files uploaded via FTP") - here the files you just copied over via filezilla should appear. Select the files you want and hit “execute”. They will be moved from the FTP server to your history.
+* Click on the tool "Upload file" (--> "Files uploaded via FTP") - here, the files you just copied over via filezilla should appear. Select the files you want and hit “execute”. They will be moved from the FTP server to your history (i.e. they will be deleted from the FTP once the upload was successful).
 
 ![Filezilla](https://raw.github.com/fidelram/deepTools/master/examples/Gal_filezilla.png "Screenshot of filezilla")
 
