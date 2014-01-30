@@ -9,8 +9,8 @@ This wiki accompanies the code of deepTools that is continuously being developed
 
 | About deepTools         | The Tools          |   Example Workflows   |    Technical Documentation            |    Galaxy           |
 |:--------------------:|:--------------------:|:------------------------:|:-------------------:|:------------------------:|
-| [[/images/start_howWeUse.png]] | [[/images/start_tools.png]] | [[/images/start_examples.png]] | [[/images/start_technicalDocu.png]] |[[/images/start_Galaxy.png]] |
-|  [[About deepTools|About-deepTools]] | [[Tools Overview|Tools-details]] | [[Example Workflows|Example-workflows ]] |  [[Technical Documentation|Technical-documentation]]  |   [[Galaxy introduction|Galaxy]]  |
+| ![](https://github.com/fidelram/deepTools/wiki/images/start_howWeUse.png) | ![](https://github.com/fidelram/deepTools/wiki/images/start_tools.png) | ![](https://github.com/fidelram/deepTools/wiki/images/start_examples.png) | ![](https://github.com/fidelram/deepTools/wiki/images/start_technicalDocu.png) | ![](https://github.com/fidelram/deepTools/wiki/images/start_Galaxy.png) |
+|  [About deepTools](https://github.com/fidelram/deepTools/wiki/About-deeTools) | [Tools Overview](https://github.com/fidelram/deepTools/wiki/Tools-details) | [Example Workflows](https://github.com/fidelram/deepTools/wiki/Example-workflows) |  [Technical Documentation](https://github.com/fidelram/deepTools/wiki/Technical-documentation)  |   [Galaxy introduction](https://github.com/fidelram/deepTools/wiki/Galaxy) |
 |  Introducing deepTools - why we built it and what it does  |  Detailed information about the individual tools  | Step-by-step protocols of typical deepTools applications (for Galaxy and command line usage)  |   Information on technical requirements and how to install deepTools |  General introduction into deepTools Galaxy  |
 
 ## How to get started?
