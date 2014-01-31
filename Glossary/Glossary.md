@@ -10,9 +10,10 @@ Abbreviations <a name="abbreviations"></a>
 | Acronym 	| full phrase         			| Synonyms/Explanation	|
 |---------	|----------------------------	|-----------|
 | <ANYTHING>-seq| -sequencing  |indicates that an experiment was completed by DNA sequencing using NGS	|
-| ChIP-seq	| chromatin immunoprecipitation sequencing | NGS technique for detecting transcription factor binding sites and histone modifications |
+| ChIP-seq	| chromatin immunoprecipitation sequencing | NGS technique for detecting transcription factor binding sites and histone modifications (see entry "Input" for more information) |
 | DNase		| deoxyribonuclease				|micrococcal nuclease				|
 | HTS		| high-throughput sequencing	|next-generation sequencing, massive parallel short read sequencing, deep sequencing	|
+| Input | -- | control experiment typically done for ChIP-seq experiments (see above) - while ChIP-seq relies on antibodies to enrich for DNA fragments bound to a certain protein, the input sample should be processed exactly the same way, excluding the antibody. This way, one hopes to account for biases introduced by the sample handling and the general chromatin structure of the cells |
 | MNase		| micrococcal nuclease			|DNase								|
 | NGS		| next-generation sequencing	|high-throughput (DNA) sequencing, massive parallel short read sequencing, deep sequencing |
 | RPGC | reads per genomic content | used to normalize read numbers (also: normalize to 1x sequencing depth), sequencing depth is defined as: (total number of mapped reads * fragment length) / effective genome size. |
