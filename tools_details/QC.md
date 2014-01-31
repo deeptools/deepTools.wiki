@@ -56,31 +56,23 @@ Here is another example of ChIP samples where H3K27ac was ChIPed by the same exp
 computeGCbias
 --------------
 
-This tool computes the GC bias using the method proposed by [Benjamini and Speed][] (see below for more explanations). 
+This tool computes the GC bias using the method proposed by [Benjamini and Speed][]. 
 
 
 ### What it does
-The basic assumption of the GC bias diagnosis is that an ideal sample should show a uniform distribution of sequenced reads across the genome, i.e. all regions of the genome should be similarly well sequenced.
+The basic assumption of the GC bias diagnosis is that an ideal sample should show a uniform distribution of sequenced reads across the genome, i.e. all regions of the genome should have similar numbers of reads, regardless of their base-pair composition. In reality, the DNA polymerases used for PCR-based amplifications during the library preparation of the sequencing protocols prefer GC-rich regions. This will influence the outcome of the sequencing as there will be more reads for GC-rich regions just because of the DNA polymerase's preference.
 
-computeGCbias estimates how many reads with what kind of GC content one
-should have sequenced given an organism's genome GC content. The calculations are based on the methods published by [Benjamini and Speed][].
-The tool first determines how many regions the specific reference genome contains for each amount of GC content,
-i.e. how many regions in the genome have 50% GC (or 10% GC or 90%
-GC or...).  For this, it samples a large number of equally sized genome bins
-and counts how many times we see a bin with 50% GC (or 10% GC or 90%
-or...). These __expected values are independent of any sequencing, but they do depend on the respective reference genome__.
-This means, that the expected values will, of course, differ between mouse and fruit fly due to their genome's
-different GC contents, but it also means that strong biases in the reference genome assembly might lead to a false positive diagnosis of GC bias.
+computeGCbias will **first calculate the _expected_ GC profile** by counting the number of DNA fragments of a fixed size per GC fraction (GC fraction is defined as the number of G's or C's in a genome region of a given length)(a). This profile is then **compared to the _observed_ GC profile** by counting the number of sequenced reads per GC fraction.
 
-After the expected values, the tool samples the BAM file of sequenced reads. Instead of noting how many genomic regions
-there are per GC content, we now count the __reads per GC content__. 
+__a) The expected GC profile depends on the reference genome as different organisms have very different GC contents. For example, one would expect more fragments with GC fractions between 30% to 60% in mouse samples (GC content of the mouse genome: 45 %) than for genome fragments from Plasmodium falciparum (genome GC content P. falciparum: 20%).__
 
 ### Output files
 
   + __Diagnostic plot__
-      - box plot of absolute read numbers per genomic GC bin
-      - x-y plot of observed/expected read ratios per genomic GC content bin
+      - box plot of _absolute_ read numbers per genomic GC fraction
+      - x-y plot of _observed/expected_ read ratios per genomic GC fraction (ideally, ratio should always be 1 (log2(1) = 0))
   + __Data matrix__
+      - tabular matrix file
       - to be used for GC correction with _correctGCbias_
     
 ### What the plots tell you
