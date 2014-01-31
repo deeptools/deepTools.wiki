@@ -11,7 +11,7 @@ General deepTools-related questions
 
 ###### Heatmapper
 * [How can I increase the resolution of the heatmap?](#hmresolution)
-* [How can I change the automatic labels of the clusters in a kmeans clustered heatmap?](#hmlabels)
+* [How can I change the automatic labels of the clusters in a k-means clustered heatmap?](#hmlabels)
 
 ###### External data
 * [How do I calculate the effective genome size for an organism that's not in your list?](#effGenomeSize)
@@ -19,12 +19,12 @@ General deepTools-related questions
 
 ______________________________________________
 #### How does deepTools handle data from paired-end sequencing?<a name="PE"></a>
-Generally, all the modules working with BAM files (_bamCorrelate, bamCoverage, bamCompare, bamFingerprint, computeGCbias_)
-recognize paired-end sequencing data. You can enforce to ignore the fragment length based on the mate pairs using the option __doNotExtendPairedEnds_
+Generally, all the modules working with BAM files (_bamCorrelate, bamCoverage, bamCompare, bamFingerprint, computeGCbias_) recognize paired-end sequencing data. You can enforce to ignore the fragment length based on the mate pairs using the option _doNotExtendPairedEnds_ ("advanced options" in Galaxy).
 ______________________________________________
 
 #### How can I test a tool with little computation time? <a name="compTime"></a>
-* when you're playing around with the tools to see what kinds of results they will produce: limit the operation to one chromosome only to __save computation time__! ("advanced output options" &rarr; "Region of the genome to limit the operation to")
+When you're playing around with the tools to see what kinds of results they will produce: limit the operation to one chromosome only to __save computation time__! ("advanced output options" &rarr; "Region of the genome to limit the operation to")
+
 ______________________________________________
 
 #### Does it speed up the computation if I limit bamCorrelate to one chromosome, but keep the same numbers and sizes of sampling bins?<a name="bamCorrelateLimit"></a>
@@ -41,12 +41,13 @@ ______________________________________________
 * decrease the __bin size__ when generating the matrix using computeMatrix
   * go to "advanced options" &rarr; "Length, in base pairs, of the non-overlapping bin for averaging the score over the regions length" &rarr; define a smaller value, e.g. 50 or 25 bp
 * make sure, however, that you used a sufficiently small bin size when calculating the bigWig file, though (if generated with deepTools, you can check the option "bin size")
+
 ______________________________________________
 
-#### How can I change the automatic labels of the clusters in a kmeans clustered heatmap?<a name="hmlabels"></a>
+#### How can I change the automatic labels of the clusters in a k-means clustered heatmap?<a name="hmlabels"></a>
 Each cluster will get its own box, exactly the same way as different groups of regions. Therefore, you can use the same option to define the labels of the final heatmap: Heatmapper &rarr; "Advanced output options" &rarr; "Labels for the regions plotted in the heatmap".
 
-If you indicated 3 clusters for kmeans clustering, enter here: C1, C2, C3 &rarr; instead of the full default label ("cluster 1"), the heatmap will be labeled with the abbreviations.
+If you indicated 3 clusters for k-means clustering, enter here: C1, C2, C3 &rarr; instead of the full default label ("cluster 1"), the heatmap will be labeled with the abbreviations.
 ______________________________________________
 #### How do I calculate the effective genome size for an organism that's not in your list?<a name="effGenomeSize"></a>
 This is something you will have to find a solution outside of deepTools at the moment. We suggest to run faCount from UCSC tools. If you used multi-read alignment (e.g. with bowtie2), then you can use that tool to report the total number of bases as well as the number of unmapped bp, indicated by 'N'. The effective genome size is the total number of reads minus the number of 'N'.
