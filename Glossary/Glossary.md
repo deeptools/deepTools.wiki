@@ -35,6 +35,7 @@ Follow the links for more information on the different tool collections mentione
 
 ###### BAM <a name="bam"></a>
 
+* typical file extension: .bam
 * *binary* file format (complement to [SAM][])
 * contains information about sequenced reads *after alignment* to a reference genome
 * each line = 1 mapped read, with information about:
@@ -49,19 +50,24 @@ Follow the links for more information on the different tool collections mentione
 
 
 ###### bed <a name="bed"></a>
+
+* typical file extension: .bed
 * text file
 * used for genomic intervals, e.g. genes, peak regions etc.
 * actually, there is a rather strict definition of the format that can be found at [UCSC][]
 * for deepTools, the first 3 columns are important: chromosome, start position of the region, end position of the genome
+* do not confuse it with the bedGraph format (eventhough they are quite similar)
 
 ###### bedGraph <a name="bedgraph"></a>
 
+* typical file extension: .bg, .bedgraph
 * text file
-* similar to bed file, except that it can ONLY contain 4 columns and 4th column MUST be a score
+* similar to BED file (not the same!), it can ONLY contain 4 columns and 4th column MUST be a score
 * again, read the [UCSC description](https://genome.ucsc.edu/FAQ/FAQformat.html#format1.8 "bedGraph definition at UCSC") for more details
 
 ###### bigWig <a name="bigwig"></a>
 
+* typical file extension: .bw, .bigwig
 * *binary* version of a [bedGraph][] file
 * usually contains 4 columns: chromosome, start of genomic bin, end of genomic bin, score
 * the score can be anything, e.g. an average read coverage
@@ -69,11 +75,13 @@ Follow the links for more information on the different tool collections mentione
 
 ###### FASTQ <a name="fastq"></a>
 
-* text file
+* typical file extension: .fastq, fq
+* text file, often gzipped (--> .fastq.gz)
 * contains raw read information (e.g. base calls, sequencing quality measures etc.), but not information about where in the genome the read originated from
 
 ###### SAM <a name="sam"></a>
 
+* typical file extension: .sam
 * should be the result of an alignment of sequenced reads to a reference genome
 * each line = 1 mapped read, with information about its mapping quality, its sequence, its location in the genome etc.
 * it is recommended to generate the binary (compressed) version of this file format: [BAM][]
