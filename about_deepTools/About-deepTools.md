@@ -7,10 +7,10 @@
 Why we built deepTools <a name="why"></a>
 ---------------------
 
-The main reason why deepTools was started, is the simple fact that in 2011 we could not find tools that met all our needs for NGS data analysis. While there were individual tools for separate tasks, we wanted software that would fulfill *all* of the following criteria:
+The main reason why deepTools was started is the simple fact that in 2011 we could not find tools that met all our needs for NGS data analysis. While there were individual tools for separate tasks, we wanted software that would fulfill *all* of the following criteria:
 
-* efficiently extract reads of BAM files and perform various computations on them
-* turn BAM files of aligned reads into bigWig files using different normalization strategies
+* **efficiently extract reads from BAM files** and perform various computations on them
+* **turn BAM files of aligned reads into bigWig files** using different normalization strategies
 * make use of **multiple processors** (speed!)
 * generation of **highly customizable images** (change colours, size, labels, file format etc.)
 * enable **customized down-stream analyses** which requires that every data set that is being produced can be stored by the user
@@ -22,7 +22,7 @@ The flow chart below depicts the different tool modules that are currently avail
 
 How we use deepTools <a name="howWe"></a>
 --------------------------------
-The majority of samples that we handle within our facility come from ChIP-seq experiments, therefore you will find many examples from ChIP-seq analyses. This does not mean that deepTools is restricted to ChIP-seq data analysis, but some tools, such as _bamFingerprint_ specifically address ChIP-seq-issues. (That being said, we do process quite a bit of RNA-seq, other -seq and genomic sequencing data using deepTools, too.)
+You will find many examples from ChIP-seq analyses in this tutorial, but this does not mean that deepTools is restricted to ChIP-seq data analysis. However, some tools, such as _bamFingerprint_ specifically address ChIP-seq-issues. (That being said, we do process quite a bit of RNA-seq, other -seq and genomic sequencing data using deepTools, too, but many normalization issues arose during handling of ChIP-seq data).
 
 [Here](https://docs.google.com/file/d/0B8DPnFM4SLr2UjdYNkQ0dElEMm8/edit?usp=sharing "From aligned reads to coverage profiles using deepTools") are slides that we used for teaching at the University of Freiburg that contain more details on the deepTools usage and aims.
 

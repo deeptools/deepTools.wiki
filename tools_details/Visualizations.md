@@ -3,34 +3,25 @@
 Visualization
 ==============
 
-The modules for visualizing scores contained in [bigWig][] files are separated into a tool that calculates the values
-(_computeMatrix_) and two tools that contain many, many options to fine-tune the plots (_heatmapper_ and _profiler_). In other words: computeMatrix generates the values that are the basis for heatmapper and profiler. 
+The modules for visualizing scores contained in [bigWig][] files are separated into 1 tool that calculates the values (_computeMatrix_) and 2 tools that contain many, many options to fine-tune the plots (_heatmapper_ and _profiler_). In other words: computeMatrix generates the values that are the basis for heatmapper and profiler. 
 
-![flowChartII](https://raw.github.com/fidelram/deepTools/master/examples/flowChart_computeMatrixetc.png "Relationship between computeMatrix, heatmapper and profiler")
 
-## Table of content
-
-  * [computeMatrix](#computeMatrix)
-  * [heatmapper](#heatmapper)
-  * [profiler](#profiler)
-  * [Example figures](#examples)
+<a href="https://raw.github.com/fidelram/deepTools/master/examples/flowChart_computeMatrixetc.png" target="_blank">
+     <img src="https://raw.github.com/fidelram/deepTools/master/examples/flowChart_computeMatrixetc.png" Title="Relationship between computeMatrix, heatmapper and profiler" />
+</a>
 
 <a name="computeMatrix"/></a>
 ## computeMatrix
-This tool summarizes and prepares an intermediary file containing
-scores associated with genomic regions that can be used afterwards to
-plot a heatmap or a profile. 
+This tool summarizes and prepares an intermediary file containing scores associated with genomic regions that can be used afterwards to plot a heatmap or a profile. 
 
-Genomic regions can really be anything - genes, parts of genes, ChIP-seq peaks, favorite genome regions...
-as long as you provide a proper file in [BED][] or INTERVAL format. This tool can also be used to filter and sort regions
-according to their score.
+Genomic regions can really be anything - genes, parts of genes, ChIP-seq peaks, favorite genome regions... as long as you provide a proper file in [BED][] or INTERVAL format. This tool can also be used to filter and sort regions according to their score.
 
 As indicated in the plot above, computeMatrix can be run with either one of the two modes: __scaled regions__ or __reference point__.
 
 Please see the [example figures](#examples) down below for explanations of parameters and options.
 
 
-### Output files
+#### Output files
   + __obligatory__: zipped matrix of values to be used with _heatmapper_ and/or _profiler_
   + __optional__  (can also be generated with heatmapper or profiler in case you forgot to produce them in the beginning):
     - BED-file of the regions sorted according to the calculated values
@@ -56,26 +47,47 @@ This tool plots the average enrichments over all genomic regions supplied to com
 
 Here you see a typical, not too pretty example of a heatmap. We will use this example to explain several features of computeMatrix and heatmapper, so do take a closer look.
 
-### Heatmap with all genes scaled to the one size and user-specified groups of genes
-![Heatmap](https://raw.github.com/fidelram/deepTools/master/examples/visual_hm_DmelPolII.png "Heatmap of RNA Polymerase II ChIP-seq")
+### 1st example: Heatmap with all genes scaled to the one size and user-specified groups of genes
 
-The plot was produced with the following commands:
+<a href="https://raw.github.com/fidelram/deepTools/master/examples/visual_hm_DmelPolII.png" target="_blank">
+     <img src="https://raw.github.com/fidelram/deepTools/master/examples/visual_hm_DmelPolII.png" Title="Heatmap of RNA Polymerase II ChIP-seq in D. melanogaster" />
+</a>
 
-    $ /deepTools-1.5.2/bin/computeMatrix scale-regions --regionsFileName Dm.genes.indChromLabeled.bed --scoreFileName PolII.bw --beforeRegionStartLength 500 --afterRegionStartLength 500 --regionBodyLength 1500 --binSize 10 --outFileName PolII_matrix_scaledGenes --sortRegions no
-    $ /deepTools-1.5.2/bin/heatmapper --matrixFile PolII_matrix_scaledGenes --outFileName PolII_indChr_scaledGenes.pdf --plotTitle "Pol II" --whatToShow "heatmap only"
 
 As you can see, all genes have been scaled to the same size and the (mean) values per bin size (10 bp) are colored accordingly. In addition to the gene bodies, we added 500 bp up- and down-stream of the genes.
 
-This is what you would have to select to achieve the same result within Galaxy:
+The plot was produced with the following commands:
+
+    $ /deepTools-1.5.2/bin/computeMatrix scale-regions --regionsFileName Dm.genes.indChromLabeled.bed \
+    --scoreFileName PolII.bw --beforeRegionStartLength 500 --afterRegionStartLength 500 \
+    --regionBodyLength 1500 --binSize 10 \
+    --outFileName PolII_matrix_scaledGenes --sortRegions no
+
+    $ /deepTools-1.5.2/bin/heatmapper --matrixFile PolII_matrix_scaledGenes \
+    --outFileName PolII_indChr_scaledGenes.pdf \
+    --plotTitle "Pol II" --whatToShow "heatmap and colorbar"
+
+This is what you would have to select to achieve the same result within Galaxy (pay attention to the fact that you will have to use two tools, computeMatrix and heatmapper):
 
 ###### computeMatrix
-![computeMatrixGal01](https://raw.github.com/fidelram/deepTools/master/examples/visual_computeMatrix01.png "deepTools Galaxy screenshot of computeMatrix")
-![computeMatrixGal02](https://raw.github.com/fidelram/deepTools/master/examples/visual_computeMatrix02.png "deepTools Galaxy screenshot of computeMatrix (advanced options)")
+
+<a href="https://raw.github.com/fidelram/deepTools/master/examples/visual_computeMatrix01.png" target="_blank">
+     <img src="https://raw.github.com/fidelram/deepTools/master/examples/visual_computeMatrix01.png" Title="deepTools Galaxy screenshot of computeMatrix" />
+</a>
+
+<a href="https://raw.github.com/fidelram/deepTools/master/examples/visual_computeMatrix02.png" target="_blank">
+     <img src="https://raw.github.com/fidelram/deepTools/master/examples/visual_computeMatrix02.png" Title="deepTools Galaxy screenshot of computeMatrix (advanced options)" />
+</a>
+
 
 ###### heatmapper
-![computeMatrixGal03](https://raw.github.com/fidelram/deepTools/master/examples/visual_heatmapper.png "deepTools Galaxy screenshot of heatmapper (advanced options)")
 
-###### main difference between computeMatrix usage on the command line and Galaxy: the input of the regions file (BED) 
+<a href="https://raw.github.com/fidelram/deepTools/master/examples/visual_heatmapper.png" target="_blank">
+     <img src="https://raw.github.com/fidelram/deepTools/master/examples/visual_heatmapper.png" Title="deepTools Galaxy screenshot of heatmapper" />
+</a>
+
+
+#####  The main difference between computeMatrix usage on the command line and Galaxy: the input of the regions file (BED) 
 
 Note that we supplied just _one_ BED-file via the command line whereas in Galaxy we indicated three different files (one per chromosome).
 
@@ -89,7 +101,7 @@ The BED-file that was used here, contained 3 such lines and could be prepared as
      $ grep ^chrX AllGenes.bed >> Dm.genes.indChromLabeled.bed
      $ echo "#chrX" >> Dm.genes.indChromLabeled.bed
      
-In Galaxy, you can simply generate three different data sets starting from a whole genome list by using the "Filter" tool three times:
+In Galaxy, you can simply generate three different data sets starting from a whole genome list of _Drosophila melanogaster_ genes by using the "Filter" tool on the entries in the first column three times:
 
 1. c1=="chr2" --> Dm.genes.chr2.bed
 2. c1=="chr3" --> Dm.genes.chr3.bed
@@ -108,42 +120,69 @@ In Galaxy, you can simply generate three different data sets starting from a who
 
 
 
-### Summary plots
+### 2nd example: Summary plots with all genes scaled to the one size and user-specified groups of genes
+
 Here's the __profiler__ plot corresponding to the heatmap above. There's one major difference though - do you spot it?
 
 ![Profile](https://raw.github.com/fidelram/deepTools/master/examples/visual_profiler_DmelPolII.png "Meta-gene profile of RNA Polymerase II")
 
 We used the same [BED][] file(s) as for the heatmap, hence the 3 different groups (1 per chromosome). However, this time we used computeMatrix not with _scale-regions_ but with _reference-point_ mode.
 
-    $ /deepTools-1.5.2/bin/computeMatrix reference-point --referencePoint TSS --regionsFileName Dm.genes.indChromLabeled.bed --scoreFileName PolII.bw --beforeRegionStartLength 1000 -afterRegionStartLength 1000 --binSize 10 --outFileName PolII_matrix_indChr_refPoint --missingDataAsZero --sortRegions no
-    $ /deepTools-1.5.2/bin/profiler --matrixFile PolII_matrix_indChr_refPoint --outFileName profile_PolII_indChr_refPoint.pdf --plotType fill --startLabel "TSS" --plotTitle "Pol II around TSS" --yAxisLabel "mean Pol II coverage" --onePlotPerGroup
+    $ /deepTools-1.5.2/bin/computeMatrix reference-point --referencePoint TSS \
+    --regionsFileName Dm.genes.indChromLabeled.bed --scoreFileName PolII.bw \
+    --beforeRegionStartLength 1000 --afterRegionStartLength 1000 \
+    --binSize 10 --outFileName PolII_matrix_indChr_refPoint \
+    --missingDataAsZero --sortRegions no
+
+    $ /deepTools-1.5.2/bin/profiler --matrixFile PolII_matrix_indChr_refPoint \
+    --outFileName profile_PolII_indChr_refPoint.pdf
+    --plotType fill --startLabel "TSS" \
+    --plotTitle "Pol II around TSS" --yAxisLabel "mean Pol II coverage" \
+    --onePlotPerGroup
  
 When you compare the profiler commands with the heatmapper commands, you also notice that we made use of many more labeling options here, e.g. `--yAxisLabel` and a more specific title via `-T`
 
 
 This is how you would have obtained this plot in Galaxy (only the part that's _different_ from the above shown command for the scale-regions version is shown):
 
-###### computeMatrix
-![computeMatrixGal04](https://raw.github.com/fidelram/deepTools/master/examples/visual_computeMatrix03.png "deepTools Galaxy screenshot of computeMatrix for profiles in reference-point mode")
-###### profiler
-![computeMatrixGal04](https://raw.github.com/fidelram/deepTools/master/examples/visual_profiler_Gal.png "deepTools Galaxy screenshot of profilers in reference-point mode")
+##### computeMatrix
+
+<a href="https://raw.github.com/fidelram/deepTools/master/examples/visual_computeMatrix03.png" target="_blank">
+     <img src="https://raw.github.com/fidelram/deepTools/master/examples/visual_computeMatrix03.png" Title="deepTools Galaxy screenshot of computeMatrix for profiles in reference-point mode" />
+</a>
+
+##### profiler
+<a href="https://raw.github.com/fidelram/deepTools/master/examples/visual_profiler_Gal.png" target="_blank">
+     <img src="https://raw.github.com/fidelram/deepTools/master/examples/visual_profiler_Gal.png" Title="deepTools Galaxy screenshot of profiler in reference-point mode" />
+</a>
 
 
-
-### Heatmap with all genes scaled to the one size and kmeans clustering
+### 3rd example: Heatmap with all genes scaled to the one size and kmeans clustering
 
 Instead of supplying groups of regions on your own, you can use the clustering function of heatmapper to get a first impression whether the signal of your experiment can be easily clustered into two or more groups of similar signal distribution.
 
-Have  a look at this example with two clusters:
+Have  a look at this example with two clusters. The values correspond to log2ratios(ChIP/input) from a ChIP-seq experiment for RNA Polymerase II in _Drosophila melanogaster_:
 
-![kmeans](https://raw.github.com/fidelram/deepTools/master/examples/heatmaps_kmeans_Pol_II.png "Heatmap of RNA Polymerase II ChIP-seq divided into two clusters.")
+<a href="https://raw.github.com/fidelram/deepTools/master/examples/heatmaps_kmeans_Pol_II.png" target="_blank">
+     <img src="https://raw.github.com/fidelram/deepTools/master/examples/heatmaps_kmeans_Pol_II.png" Title="Heatmap of RNA Polymerase II ChIP-seq divided into two clusters." />
+</a>
 
 The plot was produced with the following commands:
 
-    $ /deepTools-1.5.2/bin/computeMatrix reference-point -regionsFilenName Dm.genes.indChromLabeled.bed --scoreFileName PolII.bw --beforeRegionStartLength 500 --afterRegionStartLength 500 --binSize 50 --outFileName PolII_matrix_TSS
-    $ /deepTools-1.5.2/bin/heatmapper --matrixFile PolII_matrix_TSS --kmeans 2 --outFileName PolII_two_clusters.pdf --plotTitle "Pol II" --sortUsing region_length --whatToShow "heatmap only"
+    $ /deepTools-1.5.2/bin/computeMatrix reference-point \
+    --regionsFilenName Dm.genes.indChromLabeled.bed \
+    --scoreFileName PolII.bw \
+    --beforeRegionStartLength 500 --afterRegionStartLength 500 \
+    --binSize 50 \
+    --outFileName PolII_matrix_TSS
 
-When the `--kmeans` option is chosen and more than 0 clusters are specified, heatmapper will run the [k-means][] clustering algorithm. In this example _Drosophila m._ genes were divided into two clusters separating those genes with Pol II at the promoter region (top) from those genes without Poll II at the promoter (bottom).
+    $ /deepTools-1.5.2/bin/heatmapper --matrixFile PolII_matrix_TSS \
+    --kmeans 2 \
+    --sortUsing region_length \
+    --outFileName PolII_two_clusters.pdf \
+    --plotTitle "Pol II" --whatToShow "heatmap and colorbar"
+
+When the `--kmeans` option is chosen and more than 0 clusters are specified, heatmapper will run the [k-means][] clustering algorithm. In this example _Drosophila melanogaster_ genes were divided into two clusters separating those genes with Pol II at the promoter region (top) from those genes without Poll II at the promoter (bottom).
 Please note that the clustering will only work if the initial BED-file used with computeMatrix contained only _one_ group of genes (i.e. all genes, without any hash tags separating them)
 
 The genes belonging to each cluster can be obtained by via `--outFileSortedRegions` on the command line and "advanced output options in Galaxy". On the command line, this will result in a BED file where the groups are separated by a hash tag. In Galaxy, you will obtain individual data sets per cluster.
