@@ -1,0 +1,47 @@
+[**WIKI-START**](Home) > [**FAQs**](FAQ) > [NGS questions](https://github.com/fidelram/deepTools/wiki/General-deepTools-FAQs)
+
+NGS questions (not deepTools-specific)
+--------------------------------------------------
+Make sure to check the [[general FAQ section|General-deepTools-FAQs]], too.
+
+* [What is meant by _effective_ genome size?](#effectiveGS)
+
+
+______________________________________________
+
+#### What is meant by _effective_ genome size? <a name="quota"></a>
+1. make sure that all the data sets you deleted are __permanently__ eliminated from our disks: go to the history option button and select "Purge deleted data sets", then hit the "refresh" button on top of your history panel
+2. download all data sets for which you've completed the analysis, then remove the data sets (click on the "x" and then make sure they're purged (see above)
+
+
+______________________________________________
+
+
+
+--------------------------------------------
+[bamCorrelate]: https://github.com/fidelram/deepTools/wiki/QC
+[bamFingerprint]: https://github.com/fidelram/deepTools/wiki/QC
+[computeGCBias]: https://github.com/fidelram/deepTools/wiki/QC
+[bamCoverage]: https://github.com/fidelram/deepTools/wiki/Normalizations
+[bamCompare]: https://github.com/fidelram/deepTools/wiki/Normalizations
+[correctGCbias]: https://github.com/fidelram/deepTools/wiki/Normalizations
+[computeMatrix]: https://github.com/fidelram/deepTools/wiki/Visualizations
+[heatmapper]: https://github.com/fidelram/deepTools/wiki/Visualizations
+[profiler]: https://github.com/fidelram/deepTools/wiki/Visualizations
+[MACS]: http://www.ncbi.nlm.nih.gov/pubmed/22936215 "How to use MACS, Nature Protocols"
+[CCAT]: http://www.ncbi.nlm.nih.gov/pubmed/20371496 "CCAT original publication"
+[SICER]: http://bioinformatics.oxfordjournals.org/content/25/15/1952.full "SICER original publication"
+
+[Galaxy]: http://galaxyproject.org/ "General Galaxy platform from Penn State"
+[GEO]: http://www.ncbi.nlm.nih.gov/geo/ "GEO database"
+[Roadmap project]: http://www.roadmapepigenomics.org/data "Roadmap web site"
+[UCSC]: http://genome.ucsc.edu/ "UCSC Genome web site"
+[BioMart]: http://www.biomart.org/ "Biomart web site"
+[deepTools Galaxy]: http://deeptools.ie-freiburg.mpg.de/ "deepTools Galaxy at the Max-Planck-Institute of Immunobiology and Epigenetics"
+
+[BAM]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bam "binary version of a SAM file; contains all information about aligned reads"
+[bed]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bed "text file that usually contains gene information such as chromosome, gene start, gene end, gene name, strand information - can be used for any genomic region representation"
+[bedGraph]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bedgraph "text file that contains genomic intervals and corresponding scores, e.g. average read numbers per 50 bp"
+[bigWig]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bigwig "binary version of a bedGraph file; contains genomic intervals and corresponding scores, e.g. average read numbers per 50 bp"
+[FASTQ]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-fastq "text file of raw reads (almost straight out of the sequencer)"
+[SAM]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-sam "text file containing all information about aligned reads"

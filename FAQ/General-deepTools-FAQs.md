@@ -8,6 +8,7 @@ General deepTools-related questions
 * [I just want to try out a tool, how can I optimize the computation time?](#compTime)
 * [Does it speed up the computation if I limit bamCorrelate to one chromosome, but keep the same numbers and sizes of sampling bins?](#bamCorrelateLimit)
 * [When should I exclude regions from computeGCbias?](#excludeGC)
+* [When should I use bamCoverage, when bamCompare?](#bamCompare_vs_bamCoverage)
 
 ###### Heatmapper
 * [How can I increase the resolution of the heatmap?](#hmresolution)
@@ -35,6 +36,18 @@ ______________________________________________
 In general, we recommend that you should only correct for GC bias (using computeGCbias followed by correctGCbias) if you observe that the majority of the genome (the region between 30-60%) is continuously GC-biased __and__ you want to compare this sample with another sample that is not GC-biased.
 
 Sometimes, a certain GC bias is expected, for example for ChIP samples of H3K4me3 in mammalian samples where GC-rich promoters are expected to be enriched. To not confound the GC bias caused by the library preparation with the inherent, expected GC bias, we incorporated the possibility to supply a file of regions to computeGCbias that will be excluded from the GC bias calculation. This file should typically contain those regions that one expects to be significantly enriched per se. This way, the computeGCbias will focus on background regions.
+
+_____________________________
+
+#### When should I use bamCoverage, when bamCompare? <a name="bamCompare_vs_bamCoverage"></a>
+
+Both tools produce bigWig files, i.e. they translate the read-centered information from a [BAM][] file into scores for genomic regions of a fixed size. The only difference is the _number of BAM files_ that the tools use as input: while bamCoverage will only take one BAM file and produce a coverage file that is mostly normalized for sequencing depth, bamCompare will take _two_ BAM files that can be compared with each other using several mathematical operations. bamCompare will always normalize for sequencing depth like bamCoverage, but then it will perform additional calculations depending on what the user chose, for example:
+
+* __bamCompare__:
+   * ChIP vs. input --> obtain a bigWig file of log2ratios(ChIP/input)
+   * treatment vs. control --> obtain a bigWig file of differences (Treatment - control)
+   * Replicate 1 and Replicate 2 --> obtain a bigWig file where the values from two BAM files are summed up  
+
 ______________________________________________
 
 #### The heatmap I generated looks very "coarse", I would like a much more fine-grained image. <a name="hmresolution"></a>
