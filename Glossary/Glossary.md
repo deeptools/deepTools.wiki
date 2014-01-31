@@ -15,6 +15,8 @@ Abbreviations <a name="abbreviations"></a>
 | HTS		| high-throughput sequencing	|next-generation sequencing, massive parallel short read sequencing, deep sequencing	|
 | MNase		| micrococcal nuclease			|DNase								|
 | NGS		| next-generation sequencing	|high-throughput (DNA) sequencing, massive parallel short read sequencing, deep sequencing |
+| RPGC | reads per genomic content | used to normalize read numbers (also: normalize to 1x sequencing depth), sequencing depth is defined as: (total number of mapped reads * fragment length) / effective genome size. |
+| RPKM | reads per kilobase per million reads |used to normalize read numbers, the following formula is used by bamCoverage: RPKM (per bin) = number of reads per bin / ( number of mapped reads (in millions) * bin length (kb))|
 
 
 File Formats <a name="formats"></a>
