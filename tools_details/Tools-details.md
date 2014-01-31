@@ -1,4 +1,4 @@
-[**HOME**](Home) > [**Tools overview**](Tools-details)
+[**WIKI-START**](Home) > [**Tools overview**](Tools-details)
 
 deepTools consists of a set of modules that can be used independently to work with mapped reads. We have subdivided such tasks into *quality controls*, *normalizations* and *visualizations*.
 

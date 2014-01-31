@@ -1,4 +1,4 @@
-[**HOME**](Home) > [**deepTools Galaxy**](Galaxy)
+[**WIKI-START**](Home) > [**deepTools Galaxy**](Galaxy)
 
 Using deepTools within Galaxy
 =============================

@@ -1,4 +1,4 @@
-[**HOME**](Home) > [**About deepTools**](About-deepTools)
+[**WIKI-START**](Home) > [**About deepTools**](About-deepTools)
 
 * [Why we built deepTools](#why)
 * [How we use deepTools](#howWe)

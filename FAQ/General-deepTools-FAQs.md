@@ -1,4 +1,4 @@
-[**HOME**](Home) > [**FAQs**](FAQ) > [General deepTools FAQs](General-deepTools-FAQ)
+[**WIKI-START**](Home) > [**FAQs**](FAQ) > [General deepTools FAQs](General-deepTools-FAQ)
 
 General deepTools-related questions
 --------------------------------------------------------------

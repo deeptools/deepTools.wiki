@@ -1,4 +1,4 @@
-[**HOME**](Home) > [**deepTools technical documentation**](Technical-documentation)
+[**WIKI-START**](Home) > [**deepTools technical documentation**](Technical-documentation)
 
 deepTools are available as:
 
@@ -15,7 +15,7 @@ If you are particularly interested in the Galaxy incorporation of deepTools, you
 If you have never used the Galaxy framework before, please have a look at our general (brief) [[Galaxy introduction|Galaxy]]. 
 
 ------------------------------------------------------
-For more detailed information about the scope of the individual programs go to [HOME](Home) > [Tools Details](Tools-details):
+For more detailed information about the scope of the individual programs go to [WIKI-START](Home) > [Tools Details](Tools-details):
 
 * [deepTools for data quality checks](https://github.com/fidelram/deepTools/blob/master/manual/QC.md)
 * [deepTools for normalizations](https://github.com/fidelram/deepTools/blob/master/manual/normalizations.md)

@@ -1,4 +1,4 @@
-[**HOME**](Home) > [**deepTools Galaxy**](Galaxy)
+[**WIKI-START**](Home) > [**deepTools Galaxy**](Galaxy)
  
  * [Basic features of Galaxy](Galaxy#wiki-basics)
   * [Data import](Galaxy#wiki-upload)

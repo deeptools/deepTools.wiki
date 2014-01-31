@@ -1,4 +1,4 @@
-[**HOME**](Home) > [**Glossary**](Glossary)
+[**WIKI-START**](Home) > [**Glossary**](Glossary)
 
 Like most specialized fields, next-generation sequencing has inspired many an acronym. We are trying to keep track of those abbreviations that we heavily use. Do make us aware if something is unclear: deeptools@googlegroups.com
 

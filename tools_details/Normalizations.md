@@ -1,4 +1,4 @@
-[**HOME**](Home) > [**Tools overview**](Tools-details) > [Normalization of BAM files and bigWig file generation](Normalizations)
+[**WIKI-START**](Home) > [**Tools overview**](Tools-details) > [Normalization of BAM files and bigWig file generation](Normalizations)
 
 Normalization of BAM files
 ===========================

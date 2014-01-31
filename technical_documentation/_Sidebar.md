@@ -1,4 +1,4 @@
-[**HOME**](Home) > [**deepTools technical documentation**](Technical-documentation)
+[**WIKI-START**](Home) > [**deepTools technical documentation**](Technical-documentation)
 
 [**Installing deepTools**](Installing-deepTools)
 

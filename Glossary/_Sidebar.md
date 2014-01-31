@@ -1,4 +1,4 @@
-[**HOME**](Home) > [**Glossary**](Glossary)
+[**WIKI-START**](Home) > [**Glossary**](Glossary)
 
 [ABBREVIATIONS](https://github.com/fidelram/deepTools/wiki/Glossary#wiki-abbreviations)
 

@@ -1,4 +1,4 @@
-[**HOME**](Home) > [**deepTools technical documentation**](Technical-documentation) > [deepTools installation](installing-deepTools)
+[**WIKI-START**](Home) > [**deepTools technical documentation**](Technical-documentation) > [deepTools installation](installing-deepTools)
 
 ## Dependencies
 The following software is required for proper installation and usage of deepTools:

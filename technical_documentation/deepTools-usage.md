@@ -1,4 +1,4 @@
-[**HOME**](Home) > [**deepTools technical documentation**](Technical-documentation) > [deepTools options and parameters (command-line)](deepTools-usage)
+[**WIKI-START**](Home) > [**deepTools technical documentation**](Technical-documentation) > [deepTools options and parameters (command-line)](deepTools-usage)
 
 
 General information about deepTools usage

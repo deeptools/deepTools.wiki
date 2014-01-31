@@ -1,4 +1,4 @@
-[**HOME**](Home) > [**FAQs**](FAQ) > [Galaxy-related FAQs](Galaxy-related-FAQs)
+[**WIKI-START**](Home) > [**FAQs**](FAQ) > [Galaxy-related FAQs](Galaxy-related-FAQs)
 
 Galaxy-related questions
 --------------------------------------------------

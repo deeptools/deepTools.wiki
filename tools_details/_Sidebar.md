@@ -1,4 +1,4 @@
-[**HOME**](Home) > [**Tools overview**](Tools-details)
+[**WIKI-START**](Home) > [**Tools overview**](Tools-details)
 
 [**Tools for quality control**](QC)
 
@@ -18,7 +18,7 @@
 * [profiler](Visualization#wiki-bamCorrelate)
 * [heatmapper](Visualization#wiki-computeGCbias)
 
-[**HOME**](Home) > [**Technical documentation**](Technical-documentation)
+[**WIKI-START**](Home) > [**Technical documentation**](Technical-documentation)
 
 * [General tips](deepTools-usage)
 * [All command line options]()

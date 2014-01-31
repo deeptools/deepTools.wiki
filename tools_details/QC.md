@@ -1,4 +1,4 @@
-[**HOME**](Home) > [**Tools overview**](Tools-details) > [Quality controls of aligned reads](QC)
+[**WIKI-START**](Home) > [**Tools overview**](Tools-details) > [Quality controls of aligned reads](QC)
 
 QC of aligned reads
 ====================

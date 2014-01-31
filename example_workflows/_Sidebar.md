@@ -1,4 +1,4 @@
-[**HOME**](Home) > [**Example workflows**](Example-workflows)
+[**WIKI-START**](Home) > [**Example workflows**](Example-workflows)
 
 * [I have downloaded/received a BAM file - how do I generate a file I can look at in a Genome Browser?](Example-workflows#wiki-FASTQ2IGV)
 * [How can I assess the reproducibility of my sequencing replicates?](Example-workflows#wiki-repCorr)
@@ -8,7 +8,7 @@
 * [How do I get a (clustered) heatmap of sequencing-depth-normalized read coverages around the transcription start site of all genes?](Example-workflows#wiki-HM)
 * [How can I compare the average signal for X- and autosomal genes for 2 or more different sequencing experiments](Example-workflows#wiki-multiprofiler)
 
-[**HOME**](Home) > [**deepTools usage**](deepTools-usage)
+[**WIKI-START**](Home) > [**deepTools usage**](deepTools-usage)
 
 * [General tips](deepTools-usage)
 * [All command line options]()

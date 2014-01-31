@@ -1,4 +1,4 @@
-[**HOME**](Home) > [**FAQs**](FAQ)
+[**WIKI-START**](Home) > [**FAQs**](FAQ)
 
 Frequently asked questions
 ===========================
