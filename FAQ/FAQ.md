@@ -10,6 +10,7 @@ Here, we are collecting issues we have encountered over the time. Feel free to c
 * [I just want to try out a tool, how can I optimize the computation time?](General-deepTools-FAQs#wiki-compTime)
 * [Does it speed up the computation if I limit bamCorrelate to one chromosome, but keep the same numbers and sizes of sampling bins?](General-deepTools-FAQs#wiki-bamCorrelateLimit)
 * [When should I exclude regions from computeGCbias?](General-deepTools-FAQs#wiki-excludeGC)
+* [When should I use bamCoverage, when bamCompare?](General-deepTools-FAQs#wiki-bamCompare_vs_bamCoverage)
 
 ###### Heatmapper
 * [How can I increase the resolution of the heatmap?](General-deepTools-FAQs#wiki-hmresolution)
