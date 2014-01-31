@@ -10,9 +10,16 @@ Make sure to check the [[general FAQ section|General-deepTools-FAQs]], too.
 ______________________________________________
 
 #### What is meant by _effective_ genome size? <a name="quota"></a>
-1. make sure that all the data sets you deleted are __permanently__ eliminated from our disks: go to the history option button and select "Purge deleted data sets", then hit the "refresh" button on top of your history panel
-2. download all data sets for which you've completed the analysis, then remove the data sets (click on the "x" and then make sure they're purged (see above)
 
+The effective genome size refers to the fact that despite the notion that the _whole_ sequence was sequenced, these genome assemblies contain many blind spots that cannot be recovered with the short reads produced by the high-throughput sequencing reads of typical NGS applications.
+These blind spots reduce the actual size of the genome where reads can be mapped to and they are caused by:
+
+* highly repetitive regions
+* 'N' in the reference genome = unknown bases
+
+The effective genome size is tightly coupled to the mappability measures proposed by several papers (e.g. by [Derrien et al.](http://www.plosone.org/article/info%3Adoi%2F10.1371%2Fjournal.pone.0030377)).
+
+For deepTools, we use the measures computed by Rozowsky et al., 2009, Nat Biotech that can be found in this [table](http://www.nature.com/nbt/journal/v27/n1/fig_tab/nbt.1518_T1.html). 
 
 ______________________________________________
 
