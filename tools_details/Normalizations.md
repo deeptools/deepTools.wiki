@@ -24,11 +24,15 @@ deepTools contains 3 tools for the normalization of [BAM][] files:
 
 
 <a name="correctGCbias"/></a>
-CorrectGCbias
+correctGCbias
 ---------------
 
-### What it does (uses output from computeGCbias)
-This tool requires the output from [computeGCBias](https://github.com/fidelram/deepTools/blob/master/manual/QC.md#computeGCbias) to correct the given [BAM][] files according to the method proposed by [Benjamini and Speed][].  The resulting [BAM][] files can be used in any downstream analyses, but __be aware that you should not filter out duplicates from here on__.
+### What it does 
+This tool requires the **output from [computeGCBias](https://github.com/fidelram/deepTools/blob/master/manual/QC.md#computeGCbias)** to correct the given [BAM][] files according to the method proposed by [Benjamini and Speed][].
+
+correctGCbias will remove reads from regions with too high coverage compared to the expected values (typically GC-rich regions) and will add reads to regions where too few reads are seen (typically AT-rich regions). 
+
+The resulting [BAM][] files can be used in any downstream analyses, but __be aware that you should not filter out duplicates from here on__ (duplicate removal would eliminate those reads that were added to reach the expected number of reads for GC-depleted regions).
 
 ### output
  + __GC-normalized BAM file__
@@ -40,6 +44,14 @@ bamCoverage
 
 ### What it does
 Given a BAM file, this tool generates a [bigWig][] or [bedGraph][] file of fragment or read coverages. The way the method works is by first calculating all the number of reads (either extended to match the fragment length or not) that overlap each bin in the genome. Bins with zero counts are skipped, i.e. not added to the output file. The resulting read counts can be normalized using either a given scaling factor, the RPKM formula or to get a 1x depth of coverage (RPGC).
+
+* RPKM:
+   * reads per kilobase per million reads
+   * The formula is: RPKM (per bin) = number of reads per bin / ( number of mapped reads (in millions) * bin length (kp) )
+* RPGC:
+   * reads per genomic content
+   * used to normalize reads to 1x depth of coverage
+   * sequencing depth is defined as: (total number of mapped reads * fragment length) / effective genome size
 
 ### output
   + __coverage file__ either in [bigWig][] or [bedGraph][] format
