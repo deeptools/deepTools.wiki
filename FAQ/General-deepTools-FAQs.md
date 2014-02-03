@@ -1,8 +1,3 @@
-[**WIKI-START**](Home) > [**FAQs**](FAQ) > [General deepTools FAQs](General-deepTools-FAQ)
-
-General deepTools-related questions
---------------------------------------------------------------
-
 #### [General deepTools-related questions](#general)
 * [How does deepTools handle data from paired-end sequencing?](#PE)
 * [I just want to try out a tool, how can I optimize the computation time?](#compTime)
