@@ -1,7 +1,3 @@
-[**WIKI-START**](Home) > [**FAQs**](FAQ) > [Galaxy-related FAQs](Galaxy-related-FAQs)
-
-Galaxy-related questions
---------------------------------------------------
 Make sure to check the [[general FAQ section|General-deepTools-FAQs]], too.
 
 * [I've reached my quota - what can I do to save some space?](#quota)
