@@ -75,11 +75,6 @@ This is what you would have to select to achieve the same result within Galaxy (
      <img src="https://raw.github.com/fidelram/deepTools/master/examples/visual_computeMatrix01.png" Title="deepTools Galaxy screenshot of computeMatrix" />
 </a>
 
-<a href="https://raw.github.com/fidelram/deepTools/master/examples/visual_computeMatrix02.png" target="_blank">
-     <img src="https://raw.github.com/fidelram/deepTools/master/examples/visual_computeMatrix02.png" Title="deepTools Galaxy screenshot of computeMatrix (advanced options)" />
-</a>
-
-
 ###### heatmapper
 
 <a href="https://raw.github.com/fidelram/deepTools/master/examples/visual_heatmapper.png" target="_blank">
@@ -101,7 +96,7 @@ The BED-file that was used here, contained 3 such lines and could be prepared as
      $ grep ^chrX AllGenes.bed >> Dm.genes.indChromLabeled.bed
      $ echo "#chrX" >> Dm.genes.indChromLabeled.bed
      
-In Galaxy, you can simply generate three different data sets starting from a whole genome list of _Drosophila melanogaster_ genes by using the "Filter" tool on the entries in the first column three times:
+In Galaxy, you can simply generate three different data sets starting from a whole genome list of _Drosophila melanogaster_ genes by using the "Filter" tool ("Filter and Sort" --> "Filter") on the entries in the first column three times:
 
 1. c1=="chr2" --> Dm.genes.chr2.bed
 2. c1=="chr3" --> Dm.genes.chr3.bed
@@ -172,7 +167,7 @@ The plot was produced with the following commands:
     $ /deepTools-1.5.2/bin/computeMatrix reference-point \
     --regionsFilenName Dm.genes.indChromLabeled.bed \
     --scoreFileName PolII.bw \
-    --beforeRegionStartLength 500 --afterRegionStartLength 500 \
+    --beforeRegionStartLength 500 --afterRegionStartLength 5000 \
     --binSize 50 \
     --outFileName PolII_matrix_TSS
 
@@ -182,8 +177,20 @@ The plot was produced with the following commands:
     --outFileName PolII_two_clusters.pdf \
     --plotTitle "Pol II" --whatToShow "heatmap and colorbar"
 
-When the `--kmeans` option is chosen and more than 0 clusters are specified, heatmapper will run the [k-means][] clustering algorithm. In this example _Drosophila melanogaster_ genes were divided into two clusters separating those genes with Pol II at the promoter region (top) from those genes without Poll II at the promoter (bottom).
-Please note that the clustering will only work if the initial BED-file used with computeMatrix contained only _one_ group of genes (i.e. all genes, without any hash tags separating them)
+In Galaxy, these are the screenshots from the commands for computeMatrix and heatmapper:
+
+###### computeMatrix
+<a href="https://raw.github.com/fidelram/deepTools/master/examples/Gal_clustHM_computeMatrix.png" target="_blank">
+     <img src="https://raw.github.com/fidelram/deepTools/master/examples/Gal_clustHM_computeMatrix.png" Title="ComputeMatrix commands in Galaxy for clustered heatmap" />
+</a>
+
+###### heatmapper
+<a href="https://raw.github.com/fidelram/deepTools/master/examples/Gal_clustHM_heatmapper.png" target="_blank">
+     <img src="https://raw.github.com/fidelram/deepTools/master/examples/Gal_clustHM_heatmapper.png" Title="heatmapper commands in Galaxy for clustered heatmap" />
+</a>
+
+When the `--kmeans` option is chosen and more than 0 clusters are specified, heatmapper will run the [k-means][] clustering algorithm. In this example, we wanted to divide _Drosophila melanogaster_ genes into two clusters. As you can see above, the algorithm nicely identified two groups - one with mostly those genes with lots of Pol II at the promoter region (top) from those genes without Poll II at the promoter (bottom).
+Please note that the clustering will only work if the initial BED-file used with computeMatrix contained only _one_ group of genes.
 
 The genes belonging to each cluster can be obtained by via `--outFileSortedRegions` on the command line and "advanced output options in Galaxy". On the command line, this will result in a BED file where the groups are separated by a hash tag. In Galaxy, you will obtain individual data sets per cluster.
 

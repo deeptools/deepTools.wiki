@@ -27,7 +27,11 @@ Data obtained from next-generation sequencing data must be processed several tim
 
 Here, we just want to give very brief key descriptions of the file, for elaborate information we will link to external websites. Be aware, that the sorting here is purely alphabetically, not according to their usage within an analysis pipeline that is depicted here:
 
-![File Format Schematic](https://raw.github.com/fidelram/deepTools/master/examples/flowChart_FileFormats.png "Relationships between the different file formats within NGS data analysis pipelines")
+ 
+<a href="https://raw.github.com/fidelram/deepTools/master/examples/flowChart_FileFormats.png" target="_blank">
+     <img src="https://raw.github.com/fidelram/deepTools/master/examples/flowChart_FileFormats.png" Title=""Relationships between the different file formats within NGS data analysis pipelines"" />
+</a>
+
 
 Follow the links for more information on the different tool collections mentioned in the figure:
 [deepTools](Home) | [samtools](http://samtools.sourceforge.net/http://samtools.sourceforge.net/) | [UCSCtools](http://hgdownload.cse.ucsc.edu/admin/exe/) | [BEDtools](http://bedtools.readthedocs.org/en/latest/) 

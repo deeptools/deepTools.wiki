@@ -96,7 +96,9 @@ Here's an example command that generated the log2(ChIP/Input) values via the com
 
 The Galaxy equivalent:
 
-![bamCompareGal](https://raw.github.com/fidelram/deepTools/master/examples/norm_bamCompare_Gal.png "deepTools Galaxy screenshot of bamCompare")
+<a href="https://raw.github.com/fidelram/deepTools/master/examples/norm_bamCompare_Gal.png" target="_blank">
+     <img src="https://raw.github.com/fidelram/deepTools/master/examples/norm_bamCompare_Gal.png" Title="deepTools Galaxy screenshot of bamCompare" />
+</a>
 
 Note that the option "missing Data As Zero" can be found within the "advanced options" (default: no).
     
