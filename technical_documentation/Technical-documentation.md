@@ -1,5 +1,3 @@
-[**WIKI-START**](Home) > [**deepTools technical documentation**](Technical-documentation)
-
 deepTools are available as:
 
 - __Galaxy__ tools for web-based analyses
