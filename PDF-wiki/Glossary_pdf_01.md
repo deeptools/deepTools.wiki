@@ -2,7 +2,7 @@
 
 Like most specialized fields, next-generation sequencing has inspired many an acronym. We are trying to keep track of those abbreviations that we heavily use. Do make us aware if something is unclear: deeptools@googlegroups.com
 
-If you are unfamiliar with the file formats of next-generation sequencing data, do have a look down below.
+If you are unfamiliar with the file formats of next-generation sequencing data, do have a look on the next page.
 
 Abbreviations <a name="abbreviations"></a>
 ---------------

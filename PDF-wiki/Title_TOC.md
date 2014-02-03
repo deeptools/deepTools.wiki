@@ -1,11 +1,7 @@
 # deepTools: a flexible platform for exploring deep-sequencing data
-----------------
-
+---------------------------
+----------------------------
 ## MANUAL
-
-This document contains some chapters of our wiki on deepTools usage for NGS data analysis. For the most updated version of our help site and for **more information about deepTools, a brief introduction into Galaxy** as well as **step-by-step protocols**, please visit: https://github.com/fidelram/deepTools/wiki
-
-We included many screenshots of our Galaxy deepTools web server to explain the usage of our tools. In addition, we show the commands for the stand-alone usage, as they often indicate the options that one should pay attention to more succinctly. 
 
 1. **Why we built deepTools**
 2. **How we use deepTools**
@@ -23,6 +19,7 @@ We included many screenshots of our Galaxy deepTools web server to explain the u
 5. **Glossary: Abbreviations and file formats**
 
 ![figI](https://raw.github.com/fidelram/deepTools/master/examples/collage_wout_header.png)
+
 
 | Fidel Ramírez, Friederike Dündar, Sarah Diehl, Björn A. Grüning, Thomas Manke |
 |:-------------------:|

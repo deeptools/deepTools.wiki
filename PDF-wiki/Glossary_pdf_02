@@ -71,14 +71,16 @@ For more information on the different tool collections mentioned in the figure, 
 * it is recommended to generate the binary (compressed) version of this file format: BAM
 * for more information, see the [SAM specification][]
 
+------------------------------------------
+
 | Fidel Ramírez, Friederike Dündar, Sarah Diehl, Björn A. Grüning, Thomas Manke |
 |:-------------------:|
 | _Bioinformatics Group, Max-Planck-Institute of Immunobiology and Epigenetics, Freiburg & Department of Computer Science, University of Freiburg_ |
-Web server (incl. sample data): [deepTools.ie-freiburg.mpg.de](http://deepTools.ie-freiburg.mpg.de)
-Code: [github.com/fidelram/deepTools](https://github.com/fidelram/deepTools/)
-Wiki & Tutorials: [github.com/fidelram/deepTools/wiki](https://github.com/fidelram/deepTools/wiki)
+Web server (incl. sample data): [http://deepTools.ie-freiburg.mpg.de](http://deepTools.ie-freiburg.mpg.de)
+Code: [https://github.com/fidelram/deepTools](https://github.com/fidelram/deepTools/)
+Wiki & Tutorials: [https://github.com/fidelram/deepTools/wiki](https://github.com/fidelram/deepTools/wiki)
 
-------------------------------------------
+
 [UCSC]: http://genome.ucsc.edu/FAQ/FAQformat.html#format1 "File formats explained at UCSC"
 [BAM]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bam "binary version of a SAM file; contains all information about aligned reads"
 [bed]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bed "text file that usually contains gene information such as chromosome, gene start, gene end, gene name, strand information - can be used for any genomic region representation"
