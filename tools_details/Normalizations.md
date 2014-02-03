@@ -1,8 +1,3 @@
-[**WIKI-START**](Home) > [**Tools overview**](Tools-details) > [Normalization of BAM files and bigWig file generation](Normalizations)
-
-Normalization of BAM files
-===========================
-
 deepTools contains 3 tools for the normalization of [BAM][] files:
 
 1. __correctGCbias__: if you would like to normalize your read distributions to fit the expected GC values, you can use the output from [computeGCbias](https://github.com/fidelram/deepTools/wiki/QC#wiki-computeGCbias "go to the chapter about data QC") and produce a GC-corrected [BAM][]-file.
