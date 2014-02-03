@@ -1,8 +1,3 @@
-[**WIKI-START**](Home) > [**Tools overview**](Tools-details) > [Visualization of NGS data](Visualizations)
-
-Visualization
-==============
-
 The modules for visualizing scores contained in [bigWig][] files are separated into 1 tool that calculates the values (_computeMatrix_) and 2 tools that contain many, many options to fine-tune the plots (_heatmapper_ and _profiler_). In other words: computeMatrix generates the values that are the basis for heatmapper and profiler. 
 
 
