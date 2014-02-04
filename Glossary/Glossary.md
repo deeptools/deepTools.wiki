@@ -7,6 +7,13 @@ If you are unfamiliar with the file formats of next-generation sequencing data, 
 Abbreviations <a name="abbreviations"></a>
 ---------------
 
+### Genomes
+Reference genomes are usually referred to by their abbreviations, such as:
+* hg19 = human genome, version 19
+* mm9 = _Mus musculus_ genome, version 9
+* dm3 = _Drosophila melanogaster_, version 3
+* ce2 = _Caenorhabditis elegans_, version 2
+
 | Acronym 	| full phrase         			| Synonyms/Explanation	|
 |---------	|----------------------------	|-----------|
 | <ANYTHING>-seq| -sequencing  |indicates that an experiment was completed by DNA sequencing using NGS	|
