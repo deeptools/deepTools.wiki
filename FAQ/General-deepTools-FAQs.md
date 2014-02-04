@@ -36,7 +36,7 @@ _____________________________
 
 #### When should I use bamCoverage, when bamCompare? <a name="bamCompare_vs_bamCoverage"></a>
 
-Both tools produce bigWig files, i.e. they translate the read-centered information from a [BAM][] file into scores for genomic regions of a fixed size. The only difference is the _number of BAM files_ that the tools use as input: while bamCoverage will only take one BAM file and produce a coverage file that is mostly normalized for sequencing depth, bamCompare will take _two_ BAM files that can be compared with each other using several mathematical operations. bamCompare will always normalize for sequencing depth like bamCoverage, but then it will perform additional calculations depending on what the user chose, for example:
+Both tools produce bigWig files, i.e. they translate the read-centered information from a [BAM][] file into scores for genomic regions of a fixed size. The only difference is the _number of BAM files_ that the tools use as input: while bamCoverage will only take one BAM file and produce a coverage file that is mostly normalized for sequencing depth, bamCompare will take _two_ [BAM][] files that can be compared with each other using several mathematical operations. bamCompare will always normalize for sequencing depth like bamCoverage, but then it will perform additional calculations depending on what the user chose, for example:
 
 * __bamCompare__:
    * ChIP vs. input → obtain a bigWig file of log2ratios(ChIP/input)
