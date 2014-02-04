@@ -14,6 +14,11 @@ Reference genomes are usually referred to by their abbreviations, such as:
 * dm3 = _Drosophila melanogaster_, version 3
 * ce2 = _Caenorhabditis elegans_, version 2
 
+for a more thorough list of available reference genomes and their abbreviations, see the [UCSC browser](http://hgdownload.soe.ucsc.edu/downloads.html).
+
+
+
+
 | Acronym 	| full phrase         			| Synonyms/Explanation	|
 |---------	|----------------------------	|-----------|
 | <ANYTHING>-seq| -sequencing  |indicates that an experiment was completed by DNA sequencing using NGS	|
