@@ -68,11 +68,13 @@ To display data in IGV, do the following steps:
 5. Go to your deepTools Galaxy server (http://deeptools.ie-freiburg.mpg.de/) and navigate to your dataset of choice
 6. Expand your dataset so it looks like the screenshot below; Keep in mind that not all datasets can be visualized in IGV or UCSC. We recommend to use bigwig or bed files for visualization.
 7. Click on “display with IGV local” to visualize your dataset in your already opened IGV genome viewer
+ (“display with IGV Web current” can be used if you do not have an installed IGV. It will start an IGV web start version. We do not recommend that option)
 
 Here's a screenshot of a typical bigWig file display:
 <a href="https://raw.github.com/fidelram/deepTools/master/examples/Gal_FAQ_IGV.png" target="_blank">
      <img src="https://raw.github.com/fidelram/deepTools/master/examples/Gal_FAQ_IGV.png" Title="Screenshot of IGV browser display of bigWig files" />
 </a>
+
 
 For more information, check out the [IGV documentation](http://www.broadinstitute.org/software/igv/UserGuide "IGV User Guide").
 
