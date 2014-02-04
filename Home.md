@@ -1,3 +1,4 @@
+--------------------------------------
 # Welcome to the **deepTools wiki**!
 deepTools is a suite of user-friendly tools for the visualization, quality control and normalization of data from **high-throughput DNA sequencing experiments**.
 
