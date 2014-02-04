@@ -7,7 +7,7 @@ We have a publicly available deepTools installation embedded within the Galaxy f
 
 The information on this page are meant to:
 
-* **provide a brief introduction into the Galaxy framework _in general_**: [Galaxy][] is a tremendously useful platform developed by the Galaxy Team at Penn State.
+* **provide a brief introduction into the Galaxy framework _in general_**: [Galaxy][] is a tremendously useful platform developed by the Galaxy Team at Penn State and the Emory University.
 This platform is meant to offer access to a large variety of bioinformatics tools that can be used without computer programming experiences. That means, that the basic features of Galaxy will apply to every tool, i.e. every tool provided within a Galaxy framework will look very similar and will follow the concepts of Galaxy.
 * **introduce you to the specific tools that are available in _our_ web server dedicated to NGS data analysis**
 
