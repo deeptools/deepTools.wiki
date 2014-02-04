@@ -72,9 +72,9 @@ faToTwoBit (available for different platforms from [here](http://hgdownload.cse.
 [bamCoverage]: https://github.com/fidelram/deepTools/wiki/Normalizations
 [bamCompare]: https://github.com/fidelram/deepTools/wiki/Normalizations
 [correctGCbias]: https://github.com/fidelram/deepTools/wiki/Normalizations
-[computeMatrix]: https://github.com/fidelram/deepTools/wiki/Visualizations.md
-[heatmapper]: https://github.com/fidelram/deepTools/wiki/Visualizations.md
-[profiler]: https://github.com/fidelram/deepTools/wiki/Visualizations.md
+[computeMatrix]: https://github.com/fidelram/deepTools/wiki/Visualizations
+[heatmapper]: https://github.com/fidelram/deepTools/wiki/Visualizations
+[profiler]: https://github.com/fidelram/deepTools/wiki/Visualizations
 [MACS]: http://www.ncbi.nlm.nih.gov/pubmed/22936215 "How to use MACS, Nature Protocols"
 [CCAT]: http://www.ncbi.nlm.nih.gov/pubmed/20371496 "CCAT original publication"
 [SICER]: http://bioinformatics.oxfordjournals.org/content/25/15/1952.full "SICER original publication"
