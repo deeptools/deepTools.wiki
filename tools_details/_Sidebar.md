@@ -8,15 +8,15 @@
 
 [**Tools for BAM file normalization and bigWig generation**](Normalization)
 
-* [correctGCbias](Normalization#wiki-correctGCbias)
-* [bamCoverage](Normalization#wiki-computeGCbias)
-* [bamCompare](Normalization#wiki-bamCompare)
+* [correctGCbias](Normalizations#wiki-correctGCbias)
+* [bamCoverage](Normalizations#wiki-computeGCbias)
+* [bamCompare](Normalizations#wiki-bamCompare)
 
 [**Tools for visualization**](Visualization)
 
-* [computeMatrix](Visualization#wiki-computeMatrix)
-* [profiler](Visualization#wiki-profiler)
-* [heatmapper](Visualization#wiki-heatmapper)
+* [computeMatrix](Visualizations#wiki-computeMatrix)
+* [profiler](Visualizations#wiki-profiler)
+* [heatmapper](Visualizations#wiki-heatmapper)
 
 [**WIKI-START**](Home) > [**Technical documentation**](Technical-documentation)
 
