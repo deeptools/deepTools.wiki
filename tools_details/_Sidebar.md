@@ -6,13 +6,13 @@
 * [computeGCbias](QC#wiki-computeGCbias)
 * [bamFingerprint](QC#wiki-bamFingerprint)
 
-[**Tools for BAM file normalization and bigWig generation**](Normalization)
+[**Tools for BAM file normalization and bigWig generation**](Normalizations)
 
 * [correctGCbias](Normalizations#wiki-correctGCbias)
 * [bamCoverage](Normalizations#wiki-computeGCbias)
 * [bamCompare](Normalizations#wiki-bamCompare)
 
-[**Tools for visualization**](Visualization)
+[**Tools for visualization**](Visualizations)
 
 * [computeMatrix](Visualizations#wiki-computeMatrix)
 * [profiler](Visualizations#wiki-profiler)
