@@ -15,7 +15,6 @@ As indicated in the plot above, computeMatrix can be run with either one of the 
 
 Please see the [example figures](#examples) down below for explanations of parameters and options.
 
-
 #### Output files
   + __obligatory__: zipped matrix of values to be used with _heatmapper_ and/or _profiler_
   + __optional__  (can also be generated with heatmapper or profiler in case you forgot to produce them in the beginning):
@@ -27,10 +26,9 @@ Please see the [example figures](#examples) down below for explanations of param
 <a name="heatmapper"/></a>
 ## heatmapper
 The heatmapper depicts values extracted from the [bigWig][] file for each genomic region individually.
-It requires the output from computeMatrix and most of its options are related to tweeking the visualization only. The values calculated by computeMatrix are not changed.
+It requires the output from computeMatrix and most of its options are related to tweaking the visualization only. The values calculated by computeMatrix are not changed.
 
 Definitely check the example at the bottom of the page to get a feeling for how many things you can tune.
-
 
 <a name="profiler"/></a>
 ## profiler
