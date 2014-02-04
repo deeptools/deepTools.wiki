@@ -14,7 +14,7 @@ ______________________________________________
 
 #### I've reached my quota - what can I do to save some space? <a name="quota"></a>
 1. make sure that all the data sets you deleted are __permanently__ eliminated from our disks: go to the history option button and select "Purge deleted data sets", then hit the "refresh" button on top of your history panel
-2. download all data sets for which you've completed the analysis, then remove the data sets (click on the "x" and then make sure they're purged (see above)
+2. download all data sets for which you've completed the analysis, then remove the data sets (click on the "x" and then make sure they're purged (see above))
 
 ______________________________________________
 
