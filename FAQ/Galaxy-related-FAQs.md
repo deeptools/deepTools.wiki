@@ -63,7 +63,7 @@ To display data in IGV, do the following steps:
 
 1. go to http://www.broadinstitute.org/igv/, register and download IGV
 2. go to deepTools Galaxy and download the file(s) you would like to visualize (can be bigWig, bedGraph, bed, BAM)
-3. open IGV, then choose the genome version of the file(s) you would like to visualize (e.g. mm9) THIS IS THE MOST IMPORTANT STEP! (IGV will not detect the genome version automatically, i.e. if you select mm9 but your file is based on human data, it will still be displayed without an error message (but with the wrong positions, obviously!))
+3. open IGV, then choose the genome version of the file(s) you would like to visualize (e.g. mm9 = mouse genome version 9, see the [UCSC browser to get an overview](http://hgdownload.soe.ucsc.edu/downloads.html) of the currently available reference genomes and their abbreviated names) **THIS IS THE MOST IMPORTANT STEP!** (IGV will not detect the genome version automatically, i.e. if you select mm9 but your file is based on human data, it will still be displayed without an error message (but with the wrong positions, obviously!))
 4. go to "File" --> "Load from file" --> select the file(s) you just downloaded from Galaxy
 
 Here's a screenshot of a typical bigWig file display:
