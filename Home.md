@@ -15,7 +15,7 @@ This wiki accompanies the code of deepTools that is continuously being developed
 |  Introducing deepTools - why we built it and what it does  |  Detailed information about the individual tools  | Step-by-step protocols of typical deepTools applications (for Galaxy and command line usage)  |   Information on technical requirements and how to install deepTools |  General introduction into deepTools Galaxy  |
 
 ## How to get started?
-If you are starting out with data analysis of data obtained through high-throughput sequencing (= massive parallel short read sequencing = deep sequencing = **n**ext-**g**eneration **s**equencing = NGS), we recommend to get familiar with deepTools and the concepts of NGS data analysis that we are incorporating (--> [[About deepTools|About-deepTools]], [[Tools Overview|Tools-details]]). Our [[Glossary | Glossary]] might also be helpful in case you get lost in NGS between BAMs, BEDs and bigWigs.
+If you are starting out with data analysis of data obtained through high-throughput sequencing (= massive parallel short read sequencing = deep sequencing = **n**ext-**g**eneration **s**equencing = NGS), we recommend to get familiar with deepTools and the concepts of NGS data analysis that we are incorporating (→ [[About deepTools|About-deepTools]], [[Tools Overview|Tools-details]]). Our [[Glossary | Glossary]] might also be helpful in case you get lost in NGS between BAMs, BEDs and bigWigs.
 
 To get an idea of the analyses that can be performed using deepTools, please see the [[exemplary workflows|Example-workflows ]] and visit our public web server: [http://deeptools.ie-freiburg.mpg.de](http://deeptools.ie-freiburg.mpg.de).
 
