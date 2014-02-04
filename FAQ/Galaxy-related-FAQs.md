@@ -22,7 +22,10 @@ Once you've copied a data set from one history to another, check two things:
 * do you see the destination history in your history panel, i.e. does the title of the current history panel match the name of the destination history you selected in the main frame?
 * hit the refresh button
 
-![GalHow_clustHM03](https://raw.github.com/fidelram/deepTools/master/examples/Gal_historyReload.png "Galaxy history refresh button")
+<a href="https://raw.github.com/fidelram/deepTools/master/examples/Gal_historyReload.png" target="_blank">
+     <img src="https://raw.github.com/fidelram/deepTools/master/examples/Gal_historyReload.png" Title="Galaxy history refresh button" />
+</a>
+
 ______________________________________________
 
 #### How can I use a published workflow?<a name="workflow"></a>
@@ -30,12 +33,16 @@ You __must register__ if you want to use the workflows within [deepTools Galaxy]
 
 You can find workflows that are public or specifically shared with you by another user via "Shared Data" &rarr; "Published Workflows". Click on the triangle next to the workflow you're interested in and select "import".
 
-![GalHow_wf01](https://raw.github.com/fidelram/deepTools/master/examples/GalHow_wf01.png "Finding published workflows")
+<a href="https://raw.github.com/fidelram/deepTools/master/examples/GalHow_wf01.png" target="_blank">
+     <img src="https://raw.github.com/fidelram/deepTools/master/examples/GalHow_wf01.png" Title="Finding published workflows" />
+</a>
 
 A green box should appear, there you select "start using this workflow" which should lead you to your own workflow menu (that you can always access via the top menu "Workflow"). Here, you should now see a workflow labeled "imported: ....". If you want to use the workflow right away, click on the triangle and select "Run". The workflow should now be available within the Galaxy main data frame and should be waiting for your input.
 
-![GalHow_wf02](https://raw.github.com/fidelram/deepTools/master/examples/GalHow_wf02.png "Finding published workflows")
-______________________________________________
+<a href="https://raw.github.com/fidelram/deepTools/master/examples/GalHow_wf02.png" target="_blank">
+     <img src="https://raw.github.com/fidelram/deepTools/master/examples/GalHow_wf02.png" Title="Finding published workflows" />
+</a>
+_______________________________
 
 #### I would like to use one of your workflows - not in the deepTools Galaxy, but in the local Galaxy instance provided by my institute. Is that possible? <a name="workflow2"></a>
 
@@ -59,18 +66,26 @@ To display data in IGV, do the following steps:
 4. go to "File" --> "Load from file" --> select the file(s) you just downloaded from Galaxy
 
 Here's a screenshot of a typical bigWig file display:
-![GalFAQ_IGV](https://raw.github.com/fidelram/deepTools/master/examples/Gal_FAQ_IGV.png "Screenshot of IGV browser display of bigWig files")
+<a href="https://raw.github.com/fidelram/deepTools/master/examples/Gal_FAQ_IGV.png" target="_blank">
+     <img src="https://raw.github.com/fidelram/deepTools/master/examples/Gal_FAQ_IGV.png" Title="Screenshot of IGV browser display of bigWig files" />
+</a>
 
 For more information, check out the [IGV documentation](http://www.broadinstitute.org/software/igv/UserGuide "IGV User Guide").
 
 ##### UCSC
 There is a direct link from within deepTools Galaxy to stream a data set to UCSC. You can find it in the data set tiles: "display at UCSC", like here:
 
-![GalFAQ_IGV](https://raw.github.com/fidelram/deepTools/master/examples/Gal_FAQ_UCSC_dataset.png "Screenshot of IGV browser display of bigWig files")
+<a href="https://raw.github.com/fidelram/deepTools/master/examples/Gal_FAQ_UCSC_dataset.png" target="_blank">
+     <img src="https://raw.github.com/fidelram/deepTools/master/examples/Gal_FAQ_UCSC_dataset.png" Title="Screenshot of UCSC bigWig file in Galaxy" />
+</a>
+
 Click on "main" and the UCSC browser should open within a new window, displaying the data set that you chose.
 The default setting for bigWig files is the "dense" display that looks like a heatmap.
 
-![Gal_FAQ_UCSC01](https://raw.github.com/fidelram/deepTools/master/examples/Gal_FAQ_UCSC01.png "Screenshot of UCSC Genome Browser display of bigWig files")
+<a href="https://raw.github.com/fidelram/deepTools/master/examples/Gal_FAQ_UCSC01.png" target="_blank">
+     <img src="https://raw.github.com/fidelram/deepTools/master/examples/Gal_FAQ_UCSC01.png" Title="Screenshot of UCSC browser display of bigWig files" />
+</a>
+
 If you would like to display the continuous profile in a "valley-mountain" fashion like the one shown in the IGV screenshot, go to the drop-down menu underneath your custom track and choose "full".
 
 UCSC has large amounts of public data that you can display which you can find by scrolling down the page, beyond your custom track entry. For more information on how to use the UCSC Genome Browser, go [here](https://genome.ucsc.edu/goldenPath/help/hgTracksHelp.html "UCSC user guide").
@@ -85,7 +100,7 @@ ______________________________________________
 ______________________________________________
 #### How can I determine basic parameters of a BAM file, such as the number of reads, read length, duplication rate and average DNA fragment length? <a name="BAMparams"></a>
 
-Eventhough [MACS][] is meant to do peak calling for you, it also outputs a number of useful information such as those listed above.
+Even though [MACS][] is meant to do peak calling for you, it also outputs a number of useful information such as those listed above.
 Simply run MACS on the BAM file that you would like to gain the information for and check the .xls file from the MACS output. It will list:
 
 * tag length = read length

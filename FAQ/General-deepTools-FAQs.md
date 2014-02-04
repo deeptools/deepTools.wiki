@@ -63,7 +63,7 @@ ______________________________________________
 #### Where can I download the 2bit genome files required for _computeGCbias_?<a name="2bit"></a>
 The 2bit files of most genomes can be found [here](http://hgdownload.cse.ucsc.edu/gbdb/).
 Search for the .2bit ending. Otherwise, __fasta files can be converted to 2bit__ using the UCSC programm
-faToTwoBit (available for different plattforms from [here](http://hgdownload.cse.ucsc.edu/admin/exe/)
+faToTwoBit (available for different platforms from [here](http://hgdownload.cse.ucsc.edu/admin/exe/)
 
 --------------------------------------------------------------
 [bamCorrelate]: https://github.com/fidelram/deepTools/wiki/QC

@@ -96,7 +96,6 @@ In Galaxy, you can simply generate three different data sets starting from a who
 3. c1=="chrX" --> Dm.genes.chrX.bed
 
 
-
 #### Important parameters for optimizing the visualization
 1. __sorting of the regions__: The default of heatmapper is to sort the values in descending order. You can change that to ascending, no sorting at all or according to the size of the region (Using the `--sort` option on the command line or advanced options in Galaxy). We strongly recommend to leave the sorting option at "no sorting" for the initial computeMatrix step.
 2. __coloring__: The default coloring by heatmapper is done using the python color map "RdYlBu", but this can be changed (--colorMap on the command line, advanced options within Galaxy).
@@ -106,13 +105,13 @@ In Galaxy, you can simply generate three different data sets starting from a who
     + __--missingDataColor__ this is in case you have very sparse data or were missing values make sense (e.g. when plotting methylated CpGs - half the genome should have no value). This option then allows you to pick out your favorite color for those regions. The default is black (was white when the above shown image was produced).
 
 
-
-
 ### 2nd example: Summary plots with all genes scaled to the one size and user-specified groups of genes
 
 Here's the __profiler__ plot corresponding to the heatmap above. There's one major difference though - do you spot it?
 
-![Profile](https://raw.github.com/fidelram/deepTools/master/examples/visual_profiler_DmelPolII.png "Meta-gene profile of RNA Polymerase II")
+<a href="https://raw.github.com/fidelram/deepTools/master/examples/visual_profiler_DmelPolII.png" target="_blank">
+     <img src="https://raw.github.com/fidelram/deepTools/master/examples/visual_profiler_DmelPolII.png" Title="Meta-gene profile of RNA Polymerase II" />
+</a>
 
 We used the same [BED][] file(s) as for the heatmap, hence the 3 different groups (1 per chromosome). However, this time we used computeMatrix not with _scale-regions_ but with _reference-point_ mode.
 
