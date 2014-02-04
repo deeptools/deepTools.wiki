@@ -111,12 +111,12 @@ The data upload of files <2 GB that lie on your computer is fairly straight-forw
 For files >2GB there's the option to upload via an FTP server. If your data is available via an URL that links to an FTP server, you can simply paste the URL in the empty text box. 
 
 If you do not have access to an FTP server, you can directly upload to our Galaxy's FTP.
-* first register with deeptools.ie-freiburg.mpg.de (via “User” --> “register”; registration requires an email address and is free of charge)
+* first register with deeptools.ie-freiburg.mpg.de (via “User” ⟶ “register”; registration requires an email address and is free of charge)
 * You will also need an FTP client, e.g. [filezilla](https://filezilla-project.org/ "Filezilla web site").
 * Then login to the __FTP client__ using your __deepTools Galaxy user name and password__ (host: deeptools.ie-freiburg.mpg.de). Down below you see a screenshot of how that looks like with filezilla.
 * Copy the file you wish to upload to the remote site (in filezilla, you can simply drag the file to the window on the right hand side)
 * Go back to [deepTools Galaxy][]
-* Click on the tool "Upload file" (--> "Files uploaded via FTP") - here, the files you just copied over via filezilla should appear. Select the files you want and hit “execute”. They will be moved from the FTP server to your history (i.e. they will be deleted from the FTP once the upload was successful).
+* Click on the tool "Upload file" (⟶ "Files uploaded via FTP") - here, the files you just copied over via filezilla should appear. Select the files you want and hit “execute”. They will be moved from the FTP server to your history (i.e. they will be deleted from the FTP once the upload was successful).
 
 <a href="https://raw.github.com/fidelram/deepTools/master/examples/Gal_filezilla.png" target="_blank">
      <img src="https://raw.github.com/fidelram/deepTools/master/examples/Gal_filezilla.png" Title="Screenshot of filezilla" />
@@ -140,7 +140,7 @@ Within the Data Library you will find a folder called "Sample Data" that contain
 
 In many cases you will want to query your sequencing data results for known genome annotation, such as genes, exons, transcription start sites etc. These information can be obtained via the two main sources of genome annotation, [UCSC][] and [BioMart][]. Please note that UCSC and BioMart will cater to different ways of genome annotation, i.e. genes defined in UCSC might not correspond to the same regions in a gene file downloaded from BioMart. (For a brief overview over the issues of genome annotation, you can check out [Wikipedia](http://en.wikipedia.org/wiki/Genome_project "Genome annotation article"), if you'd always wanted to know much more about those issues, [this](http://www.ncbi.nlm.nih.gov/pubmed/22510764 "A beginner's guide to eukaryotic genome annotation, Nat. Genetics, 2012") might be a good start.)
 
-You can access the data stored at UCSC or BioMart conveniently through our Galaxy instance which will import the resulting files into your history. Just go to __"Get data"__ --> "UCSC" or "BioMart".
+You can access the data stored at UCSC or BioMart conveniently through our Galaxy instance which will import the resulting files into your history. Just go to __"Get data"__ ⟶ "UCSC" or "BioMart".
 
 The majority of annotation files will probably be in BED format, however, you can also find other data sets. UCSC, for example, offers a wide range of data that you can browse via the "group" and "track" menus (for example, you could download the GC content of the genome as a signal file from UCSC via the "group" menu ("Mapping and Sequencing Tracks"). Note, however, that the download through this interface is limited to 100,000 lines per file which might not be sufficient for some mammalian data sets). 
 
@@ -160,7 +160,7 @@ Per default, __BioMart will not output a BED file__ like UCSC does. It is theref
 
 <a name="copy"></a>
 #### Copy data sets between histories
-In case you have registered with deepTools Galaxy you can have more than one history. In order to minimize the disk space you're occupying we strongly suggest to __copy__ data sets between histories when you're using the same data set in different histories. This can easily be done via the History panel's option button --> "Copy dataset". In the main frame, you should now be able to select the history you would like to copy from on the left hand side and the target history on the right hand side.
+In case you have registered with deepTools Galaxy you can have more than one history. In order to minimize the disk space you're occupying we strongly suggest to __copy__ data sets between histories when you're using the same data set in different histories. This can easily be done via the History panel's option button ⟶ "Copy dataset". In the main frame, you should now be able to select the history you would like to copy from on the left hand side and the target history on the right hand side.
 
 [Back to the deepTools Galaxy](http://deeptools.ie-freiburg.mpg.de/)
 
@@ -303,4 +303,3 @@ Please check our [deepTools Galaxy FAQs](Galaxy-related-FAQs)
 [bigWig]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bigwig "binary version of a bedGraph file; contains genomic intervals and corresponding scores, e.g. average read numbers per 50 bp"
 [FASTQ]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-fastq "text file of raw reads (almost straight out of the sequencer)"
 [SAM]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-sam "text file containing all information about aligned reads"
-
