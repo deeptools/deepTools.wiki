@@ -71,7 +71,7 @@ ___________________________________
 </a>
 
 
-* have a look at the image that is produced and compare it to the examples [here](https://github.com/fidelram/deepTools/blob/master/manual/QC.md#computeGCbias)
+* have a look at the image that is produced and compare it to the examples [here](https://github.com/fidelram/deepTools/wiki/QC)
 * if your sample shows an almost linear increase in exp/obs coverage (on the log scale of the lower plot), then you should consider correcting the GC bias - _if_ you think that the biological interpretation of this data would otherwise be compromised (e.g. by comparing it to another sample that does not have an inherent GC bias)
 
     + the GC bias can be corrected with the tool [correctGCbias][] using the second output of the computeGCbias tool that you had to run anyway
@@ -197,9 +197,9 @@ If you're not sure how to use the published workflow, please read [this entry](#
 [bamCoverage]: https://github.com/fidelram/deepTools/wiki/Normalizations
 [bamCompare]: https://github.com/fidelram/deepTools/wiki/Normalizations
 [correctGCbias]: https://github.com/fidelram/deepTools/wiki/Normalizations
-[computeMatrix]: https://github.com/fidelram/deepTools/wiki/Visualizations.md
-[heatmapper]: https://github.com/fidelram/deepTools/wiki/Visualizations.md
-[profiler]: https://github.com/fidelram/deepTools/wiki/Visualizations.md 
+[computeMatrix]: https://github.com/fidelram/deepTools/wiki/Visualizations
+[heatmapper]: https://github.com/fidelram/deepTools/wiki/Visualizations
+[profiler]: https://github.com/fidelram/deepTools/wiki/Visualizations 
 
 [Galaxy]: http://galaxyproject.org/ "General Galaxy platform from Penn State"
 [GEO]: http://www.ncbi.nlm.nih.gov/geo/ "GEO database"
