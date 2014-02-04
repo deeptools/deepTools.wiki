@@ -61,10 +61,13 @@ We recommend to download the [IGV Genome Browser](http://www.broadinstitute.org/
 
 To display data in IGV, do the following steps:
 
-1. go to http://www.broadinstitute.org/igv/, register and download IGV
-2. go to deepTools Galaxy and download the file(s) you would like to visualize (can be bigWig, bedGraph, bed, BAM)
-3. open IGV, then choose the genome version of the file(s) you would like to visualize (e.g. mm9 = mouse genome version 9, see the [UCSC browser to get an overview](http://hgdownload.soe.ucsc.edu/downloads.html) of the currently available reference genomes and their abbreviated names) **THIS IS THE MOST IMPORTANT STEP!** (IGV will not detect the genome version automatically, i.e. if you select mm9 but your file is based on human data, it will still be displayed without an error message (but with the wrong positions, obviously!))
-4. go to "File" --> "Load from file" --> select the file(s) you just downloaded from Galaxy
+1. Go to http://www.broadinstitute.org/igv/, register and download IGV
+2. Unpack the IGV archive and change to the extracted IGV folder
+3. Use the igv.bat (Windows), igv.sh (Linux) or igv.command (OSX) to start IGV (for more information please read the included readme.txt file or the IGV documentation)
+4. Choose the genome version of the file(s) you would like to visualize (e.g. dm3) THIS IS THE MOST IMPORTANT STEP! (IGV will not detect the genome version automatically, i.e. if you select mm9 but your file is based on human data, it will still be displayed without an error message (but with the wrong positions, obviously!))
+5. Go to your deepTools Galaxy server (http://deeptools.ie-freiburg.mpg.de/) and navigate to your dataset of choice
+6. Expand your dataset so it looks like the screenshot below; Keep in mind that not all datasets can be visualized in IGV or UCSC. We recommend to use bigwig or bed files for visualization.
+7. Click on “display with IGV local” to visualize your dataset in your already opened IGV genome viewer
 
 Here's a screenshot of a typical bigWig file display:
 <a href="https://raw.github.com/fidelram/deepTools/master/examples/Gal_FAQ_IGV.png" target="_blank">
