@@ -15,6 +15,6 @@ If you have never used the Galaxy framework before, please have a look at our ge
 ------------------------------------------------------
 For more detailed information about the scope of the individual programs go to [WIKI-START](Home) > [Tools Details](Tools-details):
 
-* [deepTools for data quality checks](https://github.com/fidelram/deepTools/blob/master/manual/QC.md)
-* [deepTools for normalizations](https://github.com/fidelram/deepTools/blob/master/manual/normalizations.md)
-* [deepTools for visualizations](https://github.com/fidelram/deepTools/blob/master/manual/visualizations.md)
+* [deepTools for data quality checks](https://github.com/fidelram/deepTools/wiki/QC)
+* [deepTools for normalizations](https://github.com/fidelram/deepTools/wiki/Normalizations)
+* [deepTools for visualizations](https://github.com/fidelram/deepTools/wiki/Visualizations)
