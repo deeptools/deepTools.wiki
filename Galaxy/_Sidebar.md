@@ -1,6 +1,6 @@
 [**WIKI-START**](Home) > [**deepTools Galaxy**](Galaxy)
  
- * [Basic features of Galaxy](https://github.com/fidelram/deepTools/wiki/Galaxy#wiki-basics)
+  * [Basic features of Galaxy](https://github.com/fidelram/deepTools/wiki/Galaxy#wiki-basics)
   * [Data import](Galaxy#wiki-upload)
       * [upload files]((https://github.com/fidelram/deepTools/wiki/Galaxy#wiki-dataup)
       * [import shared files](https://github.com/fidelram/deepTools/wiki/Galaxy#wiki-dataim)
