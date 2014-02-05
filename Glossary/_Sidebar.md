@@ -4,6 +4,8 @@
 
 [FILE FORMATS](https://github.com/fidelram/deepTools/wiki/Glossary#wiki-formats)
 
+[All tool options for the command line](All-command-line-options)
+
 * [BAM](https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bam "binary version of a SAM file; contains all information about aligned reads")
 * [bigWig](https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bigwig "binary version of a bedGraph file; contains genomic intervals and corresponding scores, e.g. average read numbers per 50 bp")
 * [bedGraph](https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bedgraph "text file that contains genomic intervals and corresponding scores, e.g. average read numbers per 50 bp")

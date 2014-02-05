@@ -6,7 +6,7 @@ deepTools are available as:
 The technical documentation contains information about:
 
 * [Installing deepTools](Installing-deepTools)
-* [deepTools options and parameters](deepTools-options)
+* [deepTools options and parameters](All-command-line-options)
 
 If you are particularly interested in the Galaxy incorporation of deepTools, you can check out our public deepTools Galaxy web server at: [http://deeptools.ie-freiburg.mpg.de](http://deeptools.ie-freiburg.mpg.de)
 

@@ -21,4 +21,4 @@
 [**WIKI-START**](Home) > [**Technical documentation**](Technical-documentation)
 
 * [General tips](deepTools-usage)
-* [All command line options]()
+* [All command line options](All-command-line-options)

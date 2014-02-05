@@ -11,4 +11,4 @@
 [**WIKI-START**](Home) > [**deepTools usage**](deepTools-usage)
 
 * [General tips](deepTools-usage)
-* [All command line options]()
+* [All command line options](All-command-line-options)
