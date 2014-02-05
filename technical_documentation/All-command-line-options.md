@@ -1,10 +1,6 @@
  *deepTools version: 1.5.7 (February 2014)*
 
-<a name="bamCompare"/></a>
-<a name="bamCompare_mand"/></a>
-<a name="bamCompare_opt"/></a>
-<a name="bamCompare_BAMtobw"/></a>
-<a name="bamCompare_output"/></a>
+### *WORK IN PROGRESS*
 
 Here, you will find all the options available for the command line (99% are also available in Galaxy, perhaps named slightly different).
 
@@ -30,7 +26,138 @@ There are several types of options and parameters in the command. To tell a prog
 
 The texts here are adjusted for readability and easy understanding, they might not match the help text that you see in the command line word by word.
 
+#### Table of Content
+
+[bamCorrelate](#bamCorrelate)
+
+[bamFingerprint](#bamFingerprint)
+
+* [Mandatory parameters](#bamFingerprint_mand)
+* [Optional parameters](#bamFingerprint_opt)
+* [Parameters for read processing](#bamFingerprint_proc)
+* [Output parameters](#bamFingerprint_output)
+
+[bamCompare](#bamCoverage)
+* [Mandatory parameters](#bamCoverage_mand)
+* [Optional parameters](#bamCoverage_opt)
+* [Parameters for read processing](#bamCoverage_BAMtobw)
+* [Output parameters](#bamCoverage_output)
+
+[bamCompare](#bamCompare)
+* [Mandatory parameters](#bamCompare_mand)
+* [Optional parameters](#bamCompare_opt)
+* [Parameters for read processing](#bamCompare_BAMtobw)
+* [Output parameters](#bamCompare_output)
+
 ---------------------------------------------------------------------
+
+<a name="bamCorrelate"/></a>
+## bamCorrelate
+
+bamCorrelate can be run in two modes: bins and BED-file.
+
+A typical command would like this:
+
+    $ /deepTools/bin/bamCorrelate BED-file --bamfiles myAlignedReads_Sample1.bam myAlignedReads_Sample2.bam \
+    --plotFile correlation_plot.png\
+    --corMethod pearson
+    --BED myRegionsOfInterest.bed
+
+For details on bamCorrelate, see the [tool details](https://github.com/fidelram/deepTools/wiki/QC#wiki-bamcorrelate).
+
+----------------------------------------------------------------
+
+<a name="bamFingerprint"/></a>
+## bamFingerprint
+
+<a name="bamFingerprint_mand"/></a>
+#### Mandatory arguments
+
+| Command | Expected Input | Explanation |
+|:----:|:----:|:----|
+| --bamfiles | FILENAME	| List of sorted Bam files (default: None) |
+| --labels | LIST	| List of labels to use in the output. If not given the file names will be used instead. Separate the labels by space. (default: None) |
+| --binSize | INT	| Length in base pairs for a window used to sample the genome. (default: 500) |
+| --fragmentLength | INT	| Length of the average fragment size. (default: 200) |
+| --numberOfSamples | INT	| Number of bins, sampled from the genome to compute the average number of reads. (default: 500000) |
+| --skipZeros | | If set, then zero counts that happen for *all* bam files given are ignored. This will result in a reduced number of read counts than the the specified in --numberOfSamples (default: False) |
+
+
+<a name="bamFingerprint_opt"/></a>
+#### bamFingerprint: optional arguments
+
+| Command | Expected Input | Explanation |
+|:----:|:----:|:---|
+| --region | CHR:START:END	| Region of the genome to limit the operation to - this is useful when testing parameters to reduce the computing time. The format is chr:start:end, for example --region chr10 or --region chr10:456700:891000. (default: None) |
+| --numberOfProcessors | INT	 | Number of processors to use. Type "max/2" to use half the maximum number of processors or "max" to use all available processors. (default: max/2) |
+| --verbose| 	| Set to see processing messages. (default: False) |
+
+<a name="bamFingerprint_proc"/></a>
+#### bamFingerprint: Processing options
+
+| Command | Expected Input | Explanation |
+|:----:|:----:|:----|
+| --doNotExtendPairedEnds |	| If set, reads are not extended to match the fragment length reported in the BAM file, instead they will be extended to match the --fragmentLength. Default is to extend the reads if paired end information is available. (default: False) |
+| --ignoreDuplicates	| | If set, reads that have the same orientation and start position will be considered only once. If reads are paired, the mate position also has to coincide to ignore a read. (default: False) |
+| --minMappingQuality | INT	| If selected and accompanied by a number, only reads that have a mapping quality score higher than the given number are considered (e.g. --minMappingQuality 10)(default: None) |
+
+<a name="bamFingerprint_output"/></a>
+#### bamFingerprint: output options
+
+| Command | Expected Input | Explanation |
+|:----:|:----:|:----|
+| --plotFile | FILENAME	| File name to save the image file containing a plot of the fingerprint, for example MyPlot.png (default: None) |
+| --outRawCounts | FILENAME	| Output file name to save the bin counts (default: None) |
+| --plotFileFormat	| {png, emf, eps, pdf, svg} |image format type. If given, this option overrides the image format based on the plotFile ending. (default: None) |
+
+----------------------------------------------------------------
+
+<a name="bamCoverage"/></a>
+## bamCoverage
+
+<a name="bamCverage_mand"/></a>
+#### Mandatory arguments
+
+| Command | Expected Input | Explanation |
+|:----:|:----:|:----|
+| --bam | FILENAME	| Bam file to process (default: None) |
+| --bamIndex | FILENAME	| Index for the bam file. Default is to consider the path of the bam file adding the .bai suffix. (default: None) |
+| --scaleFactor | NUMBER	| Indicate a number that you would like to use as a fixed scaling factor instead of the scaling factor calculated by the --normalizeUsingSequencingDepth option. (default: 1) |
+| --normalizeTo1x | 	| Report read coverage normalized to 1x sequencing depth (also known as Reads Per Genomic Content (RPGC)). Sequencing depth is defined as: (total number of mapped reads * fragment length) / effective genome size. To use this option, the effective genome size has to be indicated after the command. The effective genome size is the portion of the genome that is mappable. Large fractions of the genome are stretches of NNNN that should be discarded. Also, if repetitive regions were not included in the mapping of reads, the effective genome size needs to be adjusted accordingly. Common values are: mm9: 2150570000, hg19:2451960000, dm3:121400000 and ce10:93260000. See Table 2 of http://www.plosone.org/article/info:doi/10. 1371/journal.pone.0030377 or http://www.nature.com/nbt /journal/v27/n1/fig_tab/nbt.1518_T1.html for several effective genome sizes. (default: None) |
+| --normalizeUsingRPKM | 	| Use Reads Per Kilobase per Million reads to normalize the number of reads per bin. The formula is: **RPKM (per bin) = number of reads per bin / ( number of mapped reads ( in millions) * bin length (kb) )** (default: False) |
+| --ignoreForNormalization | LIST	| A list of chromosome names separated by comma and limited by quotes, containing those chromosomes that want to be excluded for computing the normalization. For example, --ignoreForNormalization "chrX, chrM" (default: None) |
+
+<a name="bamCoverage_opt"/></a>
+#### bamCoverage: optional arguments
+
+| Command | Expected Input | Explanation |
+|:----:|:----:|:----|
+| --binSize | INT	| Size of the bins in bp for the output of the [bigWig][]/[bedGraph][] file. (default: 50) |
+| --region | CHR:START:END	| Region of the genome to limit the operation to - this is useful when testing parameters to reduce the computing time. The format is chr:start:end, for example --region chr10 or --region chr10:456700:891000. (default: None) |
+| --numberOfProcessors | INT 	| Number of processors to use. Type "max/2" to use half the maximum number of processors or "max" to use all available processors. (default: max/2) |
+| --verbose| | Set to see processing messages. (default: False) |
+
+
+<a name="bamCoverage_BAMtobw"/></a>
+#### bamCoverage: [BAM][] to [bedGraph][]/[bigWig][] processing options
+
+| Command | Expected Input | Explanation |
+|:----:|:----:|:----|
+| --fragmentLength | INT	| Length of the average fragment size. Reads will be extended to match this length unless they are paired- end, in which case they will be extended to match the fragment length. If this value is set to the read length or smaller, the read will not be extended. *Warning* the fragment length affects the normalization to 1x (see --normalizeUsingSequencingDepth). The formula to normalize using the sequencing depth is genomeSize/(number of mapped reads * fragmentLength). *NOTE*: If the BAM files contain mated and unmated paired-end reads, unmated reads will be extended to match the --fragmentLength. (default: 200) |
+| --smoothLength | INT	| The smooth length defines a window, larger than the binSize, to average the number of reads. For example, if the --binSize is set to 20 bp and the --smoothLength is set to 60 bp, then, for each binSize the average of it and its left and right neighbors is considered. Any value smaller than the --binSize will be ignored and no smoothing will be applied. (default: None) |
+| --doNotExtendPairedEnds |	| If set, reads are not extended to match the fragment length reported in the BAM file, instead they will be extended to match the --fragmentLength. Default is to extend the reads if paired end information is available. (default: False) |
+| --ignoreDuplicates	 | | If set, reads that have the same orientation and start position will be considered only once. If reads are paired, the mate position also has to coincide to ignore a read. (default: False) |
+| --minMappingQuality | INT	| If set, only reads that have a mapping quality score higher than --minMappingQuality are considered. (default: None) |
+
+<a name="bamCoverage_output"/></a>
+#### bamCoverage: output options
+
+| Command | Expected Input | Explanation |
+|:----:|:----:|:----|
+| --outFileName | FILENAME	| Output file name. (default: None) |
+| --outFileFormat | {bigwig,bedgraph}	| Output file type. Either "bigwig" or "bedgraph". |
+
+----------------------------------------------------------------
 
 <a name="bamCompare"/></a>
 ## bamCompare
@@ -47,7 +174,7 @@ The texts here are adjusted for readability and easy understanding, they might n
 | --sampleLength | INT	| Length in base pairs used to sample the genome and compute the size or scaling factors to compare the two BAM files (default: 1000) |
 | --scaleFactors | NUMBER:NUMBER	| Set this parameter to avoid the computation of scaleFactors. The format is scaleFactor1:scaleFactor2. For example 0.7:1 to scale the first BAM file by 0.7 while not scaling the second BAM file (default: None) |
 | --pseudocount | NUMBER | small number to avoid log2(x/0) (default: 1) |
-| --ratio | {log2,ratio,subtract,add,reciprocal_ratio}	| The default is to output the log2ratio between the two samples. The reciprocal ratio returns the the negative of the inverse of the ratio if the ratio is less than 0. The resulting values are interpreted as negative fold changes. (default: log2) |
+| --ratio | {log2, ratio, subtract, add, reciprocal_ratio}	| The default is to output the log2ratio between the two samples. The reciprocal ratio returns the the negative of the inverse of the ratio if the ratio is less than 0. The resulting values are interpreted as negative fold changes. (default: log2) |
 | --normalizeTo1x | 	| (only when --ratio subtract) Report normalized coverage to 1x sequencing depth. Sequencing depth is defined as the total number of mapped reads*fragment length / effective genome size. To use this option, the effective genome size has to be given. Common values are: mm9: 2150570000, hg19:2451960000, dm3:121400000 and ce10:93260000. The default is not to use any normalization. (default: None) |
 | --normalizeUsingRPKM | *only to be set when --ratio subtract is selected*	| Use RPKM to normalize the number of reads per bin. The formula is: **RPKM (per bin) = #reads per bin / ( # of mapped reads (millions) * bin length (KB)**). This is the default normalization method. |
 | --numberOfSamples | INT| How many times the genome should be sampled to compute the scaling factors (default: 100000) |
@@ -85,6 +212,8 @@ The texts here are adjusted for readability and easy understanding, they might n
 |:----:|:----:|:----|
 | --outFileName | FILENAME	| Output file name. (default: None) |
 | --outFileFormat | {bigwig,bedgraph}	| Output file type.  |
+
+-----------------------------------------------------------------
 
 ---------------
 [BAM]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bam "binary version of a SAM file; contains all information about aligned reads"
