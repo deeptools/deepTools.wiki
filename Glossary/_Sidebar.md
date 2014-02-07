@@ -1,7 +1,7 @@
 [**WIKI-START**](Home) > [**Glossary**](Glossary)
 
 [ABBREVIATIONS](https://github.com/fidelram/deepTools/wiki/Glossary#wiki-abbreviations)
-
+[NGS TERMINOLOGY](https://github.com/fidelram/deepTools/wiki/Glossary#terminology)
 [FILE FORMATS](https://github.com/fidelram/deepTools/wiki/Glossary#wiki-formats)
 
 [All tool options for the command line](All-command-line-options)
