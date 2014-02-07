@@ -2,7 +2,7 @@
 
 ### *WORK IN PROGRESS*
 
-Here, you will find all the options available for the command line (99% are also available in Galaxy, perhaps named slightly different).
+Here, you will find all the options available for the command line (almost all of them are also available in Galaxy, perhaps named slightly different).
 
 A typical deepTools command could look like this:
 
@@ -24,16 +24,16 @@ There are several types of options and parameters in the command. To tell a prog
 </a>
 
 
-The texts here are adjusted for readability and easy understanding, they might not match the help text that you see in the command line word by word.
+The texts here are adjusted for readability, they might not match the help text that you see in the command line word by word.
 
 #### Table of Content
 
 [bamCorrelate](#bamCorrelate)
-<a name="bamCorrelate_bins_mand"/></a>
-<a name="bamCorrelate_bins_opt"/></a>
-* [Parameters for read processing](#bamCorrelate_bins_proc)
-<a name="bamCorrelate_bins_hm"/></a>
-<a name="bamCorrelate_bins_optOut"/></a>
+* [Mandatory parameters](#bamCorrelate_mand)
+* [Optional parameters](#bamCorrelate_opt)
+* [Parameters for read processing](#bamCorrelate_proc)
+* [Options for the heatmap](#bamCorrelate_hm)
+* [Additional output parameters](#bamCorrelate_optOut)
 
 [bamFingerprint](#bamFingerprint)
 
@@ -72,7 +72,7 @@ For details on bamCorrelate, see the [tool details](https://github.com/fidelram/
 
 ### bamCorrelate bins-mode
 
-<a name="bamCorrelate_bins_mand"/></a>
+<a name="bamCorrelate_mand"/></a>
 #### Mandatory arguments
 
 | Command | Expected Input | Explanation |
@@ -82,20 +82,26 @@ For details on bamCorrelate, see the [tool details](https://github.com/fidelram/
 | --corMethod | {pearson,spearman}	| Choose the method for the correlation calculation (default: None) |
 
 
-<a name="bamCorrelate_bins_opt"/></a>
-#### bamCorrelate bins: optional arguments
+<a name="bamCorrelate_opt"/></a>
+#### bamCorrelate: optional arguments
+
+>##### only for BED-file mode:
+>| Command | Expected Input | Explanation |
+|:----:|:----:|:----|
+| --BED | FILENAME	| *If* the comparison of read counts should be limited to certain regions, a BED file can be given. If this is the case, then the correlation is computed for the number of reads that overlap such regions and the values set for --binSize and --numberOfSamples are ignored (see below). (default: None) |
 
 | Command | Expected Input | Explanation |
 |:----:|:----:|:----|
-| --binSize | INT	| Length in base pairs for a window used to sample the genome. (default: 10000) |
-| --numberOfSamples | INT	| Number of places to sample to compute the correlation (default: 1000000) |
+| --binSize | INT	| Length in base pairs for a window used to sample the genome. Will be ignored in BED-file mode. (default: 10000) |
+| --numberOfSamples | INT	| Number of places to sample reads for the computation of the correlation. Will be ignored in BED-file mode.  (default: 1000000) |
 | --includeZeros	| | If set, then zero counts that happen for *all* bam files given are included. The default behavior is to ignore those cases (default: False) |
 | --region | | CHR:START:END 	| Region of the genome to limit the operation to - this is useful when testing parameters to reduce the computing time. The format is chr:start:end, for example: --region chr10 or --region chr10:456700:891000. (default: None) |
 | --numberOfProcessors | INT 	| Number of processors to use. Type "max/2" to use half the maximum number of processors or "max" to use all available processors. (default: max/2) |
 | --verbose| | Set to see processing messages. (default: False) |
 
-<a name="#bamFingerprint_proc"/></a>
-#### bamCorrelate bins: optional arguments for processing of the reads
+
+<a name="#bamCorrelate_proc"/></a>
+#### bamCorrelate: optional arguments for processing of the reads
 
 | Command | Expected Input | Explanation |
 |:----:|:----:|:----|
@@ -104,8 +110,8 @@ For details on bamCorrelate, see the [tool details](https://github.com/fidelram/
 | --ignoreDuplicates	|  | If set, reads that have the same orientation and start position will be considered only once. If reads are paired, the mate position also has to coincide to ignore a read. (default: False) |
 | --minMappingQuality | INT	| If set, only reads that have a mapping quality score higher than --minMappingQuality are considered. (default: None) |
 
-<a name="bamCorrelate_bins_hm"/></a>
-#### bamCorrelate bins: arguments for the heatmap display
+<a name="bamCorrelate_hm"/></a>
+#### bamCorrelate: arguments for the heatmap display
 
 | Command | Expected Input | Explanation |
 |:----:|:----:|:----|
@@ -113,8 +119,8 @@ For details on bamCorrelate, see the [tool details](https://github.com/fidelram/
 | --zMax | NUMBER| Maximum value for the heatmap intensities.If not specified the value is set automatically (default: None) |
 | --colorMap	 | NAME | Color map to use for the heatmap. The available options are: 'Spectral', 'summer', 'coolwarm', 'Set1', 'Set2', 'Set3', 'Dark2', 'hot', 'RdPu', 'YlGnBu', 'RdYlBu', 'gist_stern', 'cool', 'gray', 'GnBu', 'gist_ncar', 'gist_rainbow', 'CMRmap', 'bone', 'RdYlGn', 'spring', 'terrain', 'PuBu', 'spectral', 'gist_yarg', 'BuGn', 'bwr', 'cubehelix', 'YlOrRd', 'Greens', 'PRGn', 'gist_heat', 'Paired', 'hsv', 'Pastel2', 'Pastel1', 'BuPu', 'copper', 'OrRd', 'brg', 'gnuplot2', 'jet', 'gist_earth', 'Oranges', 'PiYG', 'YlGn', 'Accent', 'gist_gray', 'flag', 'BrBG', 'Reds', 'RdGy', 'PuRd', 'Blues', 'Greys', 'autumn', 'pink', 'binary', 'winter', 'gnuplot', 'RdBu', 'prism', 'YlOrBr', 'rainbow', 'seismic', 'Purples', 'ocean', 'PuOr', 'PuBuGn', 'afmhot'. For exemplary plots for all the color schemes, click [here](http://www.astro.lsa.umich.edu/~msshin/science/code/matplotlib_cm/) (default: Reds) |
 
-<a name="bamCorrelate_bins_optOut"/></a>
-#### bamCorrelate bins: optional arguments concerning the output
+<a name="bamCorrelate_optOut"/></a>
+#### bamCorrelate: optional arguments concerning the output
 
 | Command | Expected Input | Explanation |
 |:----:|:----:|:----|
