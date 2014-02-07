@@ -29,6 +29,11 @@ The texts here are adjusted for readability and easy understanding, they might n
 #### Table of Content
 
 [bamCorrelate](#bamCorrelate)
+<a name="bamCorrelate_bins_mand"/></a>
+<a name="bamCorrelate_bins_opt"/></a>
+* [Parameters for read processing](#bamCorrelate_bins_proc)
+<a name="bamCorrelate_bins_hm"/></a>
+<a name="bamCorrelate_bins_optOut"/></a>
 
 [bamFingerprint](#bamFingerprint)
 
@@ -54,7 +59,7 @@ The texts here are adjusted for readability and easy understanding, they might n
 <a name="bamCorrelate"/></a>
 ## bamCorrelate
 
-bamCorrelate can be run in two modes: bins and BED-file.
+bamCorrelate can be run in two modes: **bins** and **BED-file**.
 
 A typical command would like this:
 
@@ -64,6 +69,59 @@ A typical command would like this:
     --BED myRegionsOfInterest.bed
 
 For details on bamCorrelate, see the [tool details](https://github.com/fidelram/deepTools/wiki/QC#wiki-bamcorrelate).
+
+### bamCorrelate bins-mode
+
+<a name="bamCorrelate_bins_mand"/></a>
+#### Mandatory arguments
+
+| Command | Expected Input | Explanation |
+|:----:|:----:|:----|
+|--bamfiles | FILENAMES	| List of indexed bam files separated by space (default: None) |
+| --plotFile | FILENAME	| File name to save the file containing the heatmap of the correlation. The file ending will be used to determine the image format. Available file format options are: .png, .emf, .eps, .pdf and .svg, e. g. correlation.pdf (default: None) |
+| --corMethod | {pearson,spearman}	| Choose the method for the correlation calculation (default: None) |
+
+
+<a name="bamCorrelate_bins_opt"/></a>
+#### bamCorrelate bins: optional arguments
+
+| Command | Expected Input | Explanation |
+|:----:|:----:|:----|
+| --binSize | INT	| Length in base pairs for a window used to sample the genome. (default: 10000) |
+| --numberOfSamples | INT	| Number of places to sample to compute the correlation (default: 1000000) |
+| --includeZeros	| | If set, then zero counts that happen for *all* bam files given are included. The default behavior is to ignore those cases (default: False) |
+| --region | | CHR:START:END 	| Region of the genome to limit the operation to - this is useful when testing parameters to reduce the computing time. The format is chr:start:end, for example: --region chr10 or --region chr10:456700:891000. (default: None) |
+| --numberOfProcessors | INT 	| Number of processors to use. Type "max/2" to use half the maximum number of processors or "max" to use all available processors. (default: max/2) |
+| --verbose| | Set to see processing messages. (default: False) |
+
+<a name="#bamFingerprint_proc"/></a>
+#### bamCorrelate bins: optional arguments for processing of the reads
+
+| Command | Expected Input | Explanation |
+|:----:|:----:|:----|
+| --fragmentLength | INT	 | Length of the average fragment size. Reads will be extended to match this length unless they are paired- end, in which case they will be extended to match the fragment length. If this value is set to the read length or smaller, the read will not be extended. *Warning* the fragment length affects the normalization to 1x (see --normalizeUsingSequencingDepth). The formula to normalize using the sequencing depth is genomeSize/(number of mapped reads * fragmentLength). *NOTE*: If the BAM files contain mated and unmated paired-end reads, unmated reads will be extended to match the --fragmentLength. (default: 200) |
+| --doNotExtendPairedEnds |	| If set, reads are not extended to match the fragment length reported in the BAM file, instead they will be extended to match the --fragmentLength. Default is to extend the reads if paired end information is available. (default: False) |
+| --ignoreDuplicates	|  | If set, reads that have the same orientation and start position will be considered only once. If reads are paired, the mate position also has to coincide to ignore a read. (default: False) |
+| --minMappingQuality | INT	| If set, only reads that have a mapping quality score higher than --minMappingQuality are considered. (default: None) |
+
+<a name="bamCorrelate_bins_hm"/></a>
+#### bamCorrelate bins: arguments for the heatmap display
+
+| Command | Expected Input | Explanation |
+|:----:|:----:|:----|
+| --zMin | NUMBER	| Minimum value for the heatmap intensities. If not specified the value is set automatically (default: None) |
+| --zMax | NUMBER| Maximum value for the heatmap intensities.If not specified the value is set automatically (default: None) |
+| --colorMap	 | NAME | Color map to use for the heatmap. The available options are: 'Spectral', 'summer', 'coolwarm', 'Set1', 'Set2', 'Set3', 'Dark2', 'hot', 'RdPu', 'YlGnBu', 'RdYlBu', 'gist_stern', 'cool', 'gray', 'GnBu', 'gist_ncar', 'gist_rainbow', 'CMRmap', 'bone', 'RdYlGn', 'spring', 'terrain', 'PuBu', 'spectral', 'gist_yarg', 'BuGn', 'bwr', 'cubehelix', 'YlOrRd', 'Greens', 'PRGn', 'gist_heat', 'Paired', 'hsv', 'Pastel2', 'Pastel1', 'BuPu', 'copper', 'OrRd', 'brg', 'gnuplot2', 'jet', 'gist_earth', 'Oranges', 'PiYG', 'YlGn', 'Accent', 'gist_gray', 'flag', 'BrBG', 'Reds', 'RdGy', 'PuRd', 'Blues', 'Greys', 'autumn', 'pink', 'binary', 'winter', 'gnuplot', 'RdBu', 'prism', 'YlOrBr', 'rainbow', 'seismic', 'Purples', 'ocean', 'PuOr', 'PuBuGn', 'afmhot'. For exemplary plots for all the color schemes, click [here](http://www.astro.lsa.umich.edu/~msshin/science/code/matplotlib_cm/) (default: Reds) |
+
+<a name="bamCorrelate_bins_optOut"/></a>
+#### bamCorrelate bins: optional arguments concerning the output
+
+| Command | Expected Input | Explanation |
+|:----:|:----:|:----|
+| --outFileCorMatrix | FILENAME	| Output file name for the correlation matrix (tabulated text file). (default: None) |
+| --outRawCounts	| FILENAME | Output file name to save the bin counts (tabulated text file). (default: None) |
+| --plotFileFormat	| FORMAT TYPE | If given, this option overrides the image format based on the ending given in --plotFile. The available options are: png, emf, eps, pdf and svg (default: None) |
+
 
 ----------------------------------------------------------------
 
