@@ -39,16 +39,16 @@ _____________________________
 Both tools produce bigWig files, i.e. they translate the read-centered information from a [BAM][] file into scores for genomic regions of a fixed size. The only difference is the _number of BAM files_ that the tools use as input: while bamCoverage will only take one BAM file and produce a coverage file that is mostly normalized for sequencing depth, [bamCompare] will take _two_ [BAM][] files that can be compared with each other using several mathematical operations. [bamCompare] will always normalize for sequencing depth like bamCoverage, but then it will perform additional calculations depending on what the user chose, for example:
 
 * __bamCompare__:
-   * ChIP vs. input → obtain a bigWig file of log2ratios(ChIP/input)
+   * ChIP vs. [input][] → obtain a bigWig file of log2ratios(ChIP/input)
    * treatment vs. control  → obtain a bigWig file of differences (Treatment - control)
    * Replicate 1 and Replicate 2  → obtain a bigWig file where the values from two BAM files are summed up  
 
 ______________________________________________
 
 #### The heatmap I generated looks very "coarse", I would like a much more fine-grained image. <a name="hmresolution"></a>
-* decrease the __bin size__ when generating the matrix using computeMatrix
-  * go to "advanced options" &rarr; "Length, in base pairs, of the non-overlapping bin for averaging the score over the regions length" &rarr; define a smaller value, e.g. 50 or 25 bp
-* make sure, however, that you used a sufficiently small bin size when calculating the bigWig file, though (if generated with deepTools, you can check the option "bin size")
+* decrease the __[bin][] size__ when generating the matrix using computeMatrix
+  * go to "advanced options" &rarr; "Length, in base pairs, of the non-overlapping [bin][] for averaging the score over the regions length" &rarr; define a smaller value, e.g. 50 or 25 bp
+* make sure, however, that you used a sufficiently small [bin][] size when calculating the bigWig file, though (if generated with deepTools, you can check the option "[bin][] size")
 
 ______________________________________________
 
@@ -88,7 +88,11 @@ faToTwoBit (available for different platforms from [here](http://hgdownload.cse.
 
 [BAM]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bam "binary version of a SAM file; contains all information about aligned reads"
 [bed]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bed "text file that usually contains gene information such as chromosome, gene start, gene end, gene name, strand information - can be used for any genomic region representation"
-[bedGraph]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bedgraph "text file that contains genomic intervals and corresponding scores, e.g. average read numbers per 50 bp"
-[bigWig]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bigwig "binary version of a bedGraph file; contains genomic intervals and corresponding scores, e.g. average read numbers per 50 bp"
+[bedGraph]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bedgraph "text file that contains genomic intervals and corresponding scores, e.g. average [read][] numbers per 50 bp"
+[bigWig]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bigwig "binary version of a bedGraph file; contains genomic intervals and corresponding scores, e.g. average [read][] numbers per 50 bp"
 [FASTQ]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-fastq "text file of raw reads (almost straight out of the sequencer)"
 [SAM]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-sam "text file containing all information about aligned reads"
+
+[bin]: https://github.com/fidelram/deepTools/wiki/Glossary#terminology "typically a small region of the genome, used to 'store' a score; created by artificially dividing the genome"
+[read]: https://github.com/fidelram/deepTools/wiki/Glossary#terminology "the DNA piece that was actually sequenced  ("read") by the sequencing machine (usually between 30 to 100 bp long, depending on the read-length of the sequencing protocol)" 
+[input]: https://github.com/fidelram/deepTools/wiki/Glossary#terminology "confusing, albeit commonly used name for the 'no-antibody' control sample for ChIP experiments"

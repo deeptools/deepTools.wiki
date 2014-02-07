@@ -20,7 +20,7 @@ Please see the [example figures](#examples) down below for explanations of param
   + __optional__  (can also be generated with heatmapper or profiler in case you forgot to produce them in the beginning):
     - BED-file of the regions sorted according to the calculated values
     - list of average values per genomic bin
-    - matrix of values per genomic bin per genomic interval
+    - matrix of values per genomic [bin][] per genomic interval
 
 
 <a name="heatmapper"/></a>
@@ -47,7 +47,7 @@ Here you see a typical, not too pretty example of a heatmap. We will use this ex
 </a>
 
 
-As you can see, all genes have been scaled to the same size and the (mean) values per bin size (10 bp) are colored accordingly. In addition to the gene bodies, we added 500 bp up- and down-stream of the genes.
+As you can see, all genes have been scaled to the same size and the (mean) values per [bin][] size (10 bp) are colored accordingly. In addition to the gene bodies, we added 500 bp up- and down-stream of the genes.
 
 The plot was produced with the following commands:
 
@@ -191,7 +191,7 @@ To have a better control on the clustering it is recommended to load the matrix 
 -----------------------------------------------------------------------------------
 [BAM]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bam "binary version of a SAM file; contains all information about aligned reads"
 [bed]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bed "text file that usually contains gene information such as chromosome, gene start, gene end, gene name, strand information - can be used for any genomic region representation"
-[bedGraph]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bedgraph "text file that contains genomic intervals and corresponding scores, e.g. average read numbers per 50 bp"
+[bedGraph]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bedgraph "text file that contains genomic intervals and corresponding scores, e.g. average [read][] numbers per 50 bp"
 [bigWig]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bigwig "binary version of a bedGraph file; contains genomic intervals and corresponding scores, e.g. average read numbers per 50 bp"
 [FASTQ]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-fastq "text file of raw reads (almost straight out of the sequencer)"
 [SAM]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-sam "text file containing all information about aligned reads"
@@ -200,3 +200,7 @@ To have a better control on the clustering it is recommended to load the matrix 
 [k-means]: http://en.wikipedia.org/wiki/K-means_clustering
 [cluster3]: http://bonsai.hgc.jp/~mdehoon/software/cluster/
 [R]: http://www.r-project.org/
+
+[bin]: https://github.com/fidelram/deepTools/wiki/Glossary#terminology "typically a small region of the genome, used to 'store' a score; created by artificially dividing the genome"
+[read]: https://github.com/fidelram/deepTools/wiki/Glossary#terminology "the DNA piece that was actually sequenced  ("read") by the sequencing machine (usually between 30 to 100 bp long, depending on the read-length of the sequencing protocol)" 
+[input]: https://github.com/fidelram/deepTools/wiki/Glossary#terminology "confusing, albeit commonly used name for the 'no-antibody' control sample for ChIP experiments"

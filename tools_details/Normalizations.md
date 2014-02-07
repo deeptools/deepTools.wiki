@@ -33,11 +33,11 @@ bamCoverage
 ------------
 
 #### What it does
-Given a BAM file, this tool generates a [bigWig][] or [bedGraph][] file of fragment or read coverages. The way the method works is by first calculating all the number of reads (either extended to match the fragment length or not) that overlap each bin in the genome. Bins with zero counts are skipped, i.e. not added to the output file. The resulting read counts can be normalized using either a given scaling factor, the RPKM formula or to get a 1x depth of coverage (RPGC).
+Given a BAM file, this tool generates a [bigWig][] or [bedGraph][] file of fragment or read coverages. The way the method works is by first calculating all the number of reads (either extended to match the fragment length or not) that overlap each bin in the genome. Bins with zero counts are skipped, i.e. not added to the output file. The resulting [read][] counts can be normalized using either a given scaling factor, the RPKM formula or to get a 1x depth of coverage (RPGC).
 
 * RPKM:
    * reads per kilobase per million reads
-   * The formula is: RPKM (per bin) = number of reads per bin / ( number of mapped reads (in millions) * bin length (kp) )
+   * The formula is: RPKM (per bin) = number of reads per [bin][] / ( number of mapped reads (in millions) * [bin][] length (kp) )
 * RPGC:
    * reads per genomic content
    * used to normalize reads to 1x depth of coverage
@@ -55,7 +55,7 @@ Here's an exemplary command to generate a single [bigWig][] file out of a single
     --binSize 10 --normalizeTo1x 2150570000 --fragmentLength 200 \
     -o Coverage.GCcorrected.SeqDepthNorm.bw --ignoreForNormalization chrX
 
-  + The bin size __(-bs)__ can be chosen completely to your liking. The smaller it is, the bigger your file will be.
+  + The [bin][] size __(-bs)__ can be chosen completely to your liking. The smaller it is, the bigger your file will be.
   + This was a mouse sample, therefore the effective genome size for mouse had to be indicated once it was decided that the file should be normalize to 1x coverage.
   + Chromosome X was excluded from sampling the regions for normalization as the sample was from a male mouse that therefore contained pairs of autosome, but only a single X chromosome.
   + The fragment length of 200 bp is only the fall-back option of bamCoverage as the sample provided here was done with paired-end sequencing. Only in case of singletons will bamCoverage resort to the user-specified fragment length.
@@ -75,7 +75,7 @@ bamCompare
 
 ### What it does
 
-This tool compares **two** BAM files based on the number of mapped reads. To compare the BAM files, the genome is partitioned into bins of equal size, the reads are counted for each bin and each BAM file and finally, a summarizing value is reported.This value can be the ratio of the number of reads per bin, the log2 of the ratio or the difference. This tool can normalize the number of reads on each BAM file using the SES method proposed by [Diaz et al.][] Normalization based on read counts is also available. If paired-end reads are present, the fragment length reported in the BAM file is used by default.
+This tool compares **two** BAM files based on the number of mapped reads. To compare the BAM files, the genome is partitioned into bins of equal size, the reads are counted for each [bin][] and each BAM file and finally, a summarizing value is reported.This value can be the ratio of the number of reads per bin, the log2 of the ratio or the difference. This tool can normalize the number of reads on each BAM file using the SES method proposed by [Diaz et al.][] Normalization based on read counts is also available. If paired-end reads are present, the fragment length reported in the BAM file is used by default.
 
 ### output file
   + same as for bamCoverage, except that you now obtain __1__ coverage file that is based on __2__ [BAM][] files.
@@ -97,7 +97,7 @@ The Galaxy equivalent:
 
 Note that the option "missing Data As Zero" can be found within the "advanced options" (default: no).
     
-  + like for bamCoverage, the bin size is completely up to the user
+  + like for bamCoverage, the [bin][] size is completely up to the user
   + the fragment size (-f) will only be taken into consideration for reads without mates
   + the SES method (see below) was used for normalization as the ChIP sample was done for a histone mark with highly localized enrichments (similar to the left-most plot of the [fingerprint-examples](https://github.com/fidelram/deepTools/wiki/QC#wiki-bamFingerprint "change to QC chapter to have a look at the plots")
 
@@ -107,8 +107,8 @@ Note that the option "missing Data As Zero" can be found within the "advanced op
 
 Here, you can choose how you would like to normalize to account for variation in sequencing depths. We provide:
 
-+  the simple normalization **total read count** 
-+  the more sophisticated signal extraction (SES) method proposed by [Diaz et al.][] for the normalization of ChIP-seq samples. __We recommend to use SES only for those cases where the distinction between input and ChIP is very clear in the [bamFingerprint plots](https://github.com/fidelram/deepTools/wiki/QC#wiki-bamFingerprint "go back to the QC chapter")__. This is usually the case for transcription factors and sharply defined histone marks such as H3K4me3.
++  the simple normalization **total [read][] count** 
++  the more sophisticated signal extraction (SES) method proposed by [Diaz et al.][] for the normalization of ChIP-seq samples. __We recommend to use SES only for those cases where the distinction between [input][] and ChIP is very clear in the [bamFingerprint plots](https://github.com/fidelram/deepTools/wiki/QC#wiki-bamFingerprint "go back to the QC chapter")__. This is usually the case for transcription factors and sharply defined histone marks such as H3K4me3.
 
 ###### --ratio (in Galaxy: "How to compare the two files")
 
@@ -131,3 +131,7 @@ Here, you get to choose how you want the two input files to be compared, e.g. by
 [Benjamini and Speed]: http://nar.oxfordjournals.org/content/40/10/e72 "Nucleic Acids Research (2012)"
 [Diaz et al.]: http://www.degruyter.com/view/j/sagmb.2012.11.issue-3/1544-6115.1750/1544-6115.1750.xml "Stat. Appl. Gen. Mol. Biol. (2012)"
 [deepTools Galaxy]: http://deeptools.ie-freiburg.mpg.de/ "deepTools Galaxy at the Max-Planck-Institute of Immunobiology and Epigenetics"
+
+[bin]: https://github.com/fidelram/deepTools/wiki/Glossary#terminology "typically a small region of the genome, used to 'store' a score; created by artificially dividing the genome"
+[read]: https://github.com/fidelram/deepTools/wiki/Glossary#terminology "the DNA piece that was actually sequenced  ("read") by the sequencing machine (usually between 30 to 100 bp long, depending on the read-length of the sequencing protocol)" 
+[input]: https://github.com/fidelram/deepTools/wiki/Glossary#terminology "confusing, albeit commonly used name for the 'no-antibody' control sample for ChIP experiments"
