@@ -2,7 +2,7 @@
 
 Like most specialized fields, next-generation sequencing has inspired many an acronym. We are trying to keep track of those abbreviations that we heavily use. Do make us aware if something is unclear: deeptools@googlegroups.com
 
-If you are unfamiliar with  some of the [terminology](https://github.com/fidelram/deepTools/wiki/Glossary#terminology) or the file formats of next-generation sequencing data, do have a look [down below](https://github.com/fidelram/deepTools/wiki/Glossary#wiki-formats).
+If you are unfamiliar with  some of the [**terminology**](https://github.com/fidelram/deepTools/wiki/Glossary#terminology) or the **file formats** of next-generation sequencing data, do have a look [down below](https://github.com/fidelram/deepTools/wiki/Glossary#wiki-formats).
 
 Abbreviations <a name="abbreviations"></a>
 ---------------
