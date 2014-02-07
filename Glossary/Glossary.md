@@ -12,7 +12,7 @@ Reference genomes are usually referred to by their abbreviations, such as:
 * hg19 = human genome, version 19
 * mm9 = _Mus musculus_ genome, version 9
 * dm3 = _Drosophila melanogaster_, version 3
-* ce2 = _Caenorhabditis elegans_, version 2
+* ce10 = _Caenorhabditis elegans_, version 10
 
 for a more thorough list of available reference genomes and their abbreviations, see the [UCSC browser](http://hgdownload.soe.ucsc.edu/downloads.html).
 
