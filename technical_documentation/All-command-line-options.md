@@ -28,26 +28,26 @@ The texts here are adjusted for readability, they might not match the help text 
 
 #### Table of Content
 
-**[bamCorrelate](#bamCorrelate)**
+[**bamCorrelate**](#bamCorrelate)
 * [Mandatory parameters](#bamCorrelate_mand)
 * [Optional parameters](#bamCorrelate_opt)
 * [Parameters for read processing](#bamCorrelate_proc)
 * [Options for the heatmap](#bamCorrelate_hm)
 * [Additional output parameters](#bamCorrelate_optOut)
 
-**[bamFingerprint](#bamFingerprint)**
-
+[**bamFingerprint**](#bamFingerprint)
 * [Mandatory parameters](#bamFingerprint_mand)
 * [Optional parameters](#bamFingerprint_opt)
 * [Parameters for read processing](#bamFingerprint_proc)
 * [Output parameters](#bamFingerprint_output)
 
-**[bamCoverage](#bamCoverage)**
+[**bamCoverage**](#bamCoverage)
 * [Mandatory parameters](#bamCoverage_mand)
 * [Optional parameters](#bamCoverage_opt)
 * [Parameters for read processing](#bamCoverage_BAMtobw)
-* [Output parameters](#bamCoverage_output
-**[bamCompare](#bamCompare)**
+* [Output parameters](#bamCoverage_output)
+
+[**bamCompare**](#bamCompare)
 * [Mandatory parameters](#bamCompare_mand)
 * [Optional parameters](#bamCompare_opt)
 * [Parameters for read processing](#bamCompare_BAMtobw)
