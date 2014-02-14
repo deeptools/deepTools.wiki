@@ -5,6 +5,7 @@
 Here, you will find all the options available for the command line (almost all of them are also available in Galaxy, perhaps named slightly different).
 
 You can always see all available command-line options via --help:
+
     $ /deepTools/bin/bamCoverage --help
 
 A typical deepTools command could look like this:
