@@ -13,5 +13,4 @@
   * [Galaxy workflows](https://github.com/fidelram/deepTools/wiki/Galaxy#wiki-workflows)    
   * [deepTools Galaxy Tips and FAQ](https://github.com/fidelram/deepTools/wiki/Galaxy-related-FAQs)
  
-[FAQ](FAQ)
-[Glossary](Glossary)
+[FAQ](FAQ) || [Glossary](Glossary)

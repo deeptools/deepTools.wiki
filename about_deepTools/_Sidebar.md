@@ -4,6 +4,4 @@
 - [How we use deepTools](About-deepTools#wiki-howWe)
 - [Tools overview](About-deepTools#wiki-overview)
 
-[Glossary](Glossary)
-
-[FAQ](FAQ)
+[FAQ](FAQ) || [Glossary](Glossary)
