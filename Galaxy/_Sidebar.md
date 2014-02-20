@@ -12,3 +12,6 @@
       * [working with text files and tables](https://github.com/fidelram/deepTools/wiki/Galaxy#wiki-textfiles)
   * [Galaxy workflows](https://github.com/fidelram/deepTools/wiki/Galaxy#wiki-workflows)    
   * [deepTools Galaxy Tips and FAQ](https://github.com/fidelram/deepTools/wiki/Galaxy-related-FAQs)
+ 
+[FAQ](FAQ)
+[Glossary](Glossary)

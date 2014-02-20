@@ -22,3 +22,6 @@
 
 * [General tips](deepTools-usage)
 * [All command line options](All-command-line-options)
+
+[FAQ](FAQ)
+[Glossary](Glossary)

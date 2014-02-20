@@ -17,3 +17,6 @@
 
 
 * [**General tips**](deepTools-usage)
+
+[FAQ](FAQ)
+[Glossary](Glossary)

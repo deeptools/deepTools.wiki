@@ -13,3 +13,4 @@
 * [SAM](https://github.com/fidelram/deepTools/wiki/Glossary#wiki-sam "text file containing all information about aligned reads")
 
 [All tool options for the command line](All-command-line-options)
+[FAQ](FAQ)
