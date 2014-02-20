@@ -5,4 +5,5 @@
 - [Tools overview](About-deepTools#wiki-overview)
 
 [Glossary](Glossary)
+
 [FAQ](FAQ)
