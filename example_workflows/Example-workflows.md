@@ -33,8 +33,8 @@ There are many more ways in which you can use [deepTools Galaxy][] than those de
 > If you would like to try out the protocols with __sample data__, go to [deepTools Galaxy][]  &rarr; "Shared Data"  &rarr; "Data Libraries"  &rarr; "Sample Data". Use one file from each folder. E.g., import 1 BAM file from the folder "mapped reads", 1 bigwig file from the folder "normalized read coverages" (preferably "Dmel_log2ratio....bigwig", and the .bed file "Drosophila housekeeping genes" from the folder "annotation data" into your current Galaxy history. For testing our protocols via the command line, you can download the sample files to your computer by clicking on the triangle right next to the file name.
 
 ___________________________________
-
-#### I have downloaded/received a [BAM][] file - how do I generate a file I can look at in a Genome Browser?<a name="FASTQ2IGV"></a>
+<a name="FASTQ2IGV"></a>
+#### I have downloaded/received a [BAM][] file - how do I generate a file I can look at in a Genome Browser?
 
 * tool: [bamCoverage][]
 * input: your BAM file
@@ -46,8 +46,8 @@ Note: BAM files can also be viewed in Genome Browsers, however, they're large an
 </a>
 
 ___________________________________
-
-#### How can I assess the reproducibility of my sequencing replicates?<a name="repCorr"></a>
+<a name="repCorr"></a>
+#### How can I assess the reproducibility of my sequencing replicates?
 
 * tool: [bamCorrelate][]
 * input: BAM files
@@ -60,8 +60,8 @@ ___________________________________
 </a>
 
 ___________________________________
-
-#### How do I know whether my sample is GC biased? And if yes, how do I correct for it?<a name="GC"></a>
+<a name="GC"></a>
+#### How do I know whether my sample is GC biased? And if yes, how do I correct for it?
 
 * you need a BAM file of your sample in question
 * use the tool [computeGCbias][] on that BAM file (default settings, just make sure your reference genome and genome size are matching)
@@ -83,8 +83,8 @@ ___________________________________
 </a>
 
 ___________________________________
-
-#### How do I get an input-normalized ChIP-seq coverage file?<a name="InputNorm"></a>
+<a name="InputNorm"></a>
+#### How do I get an input-normalized ChIP-seq coverage file?
 
 * input: you need two BAM files, one for the input, one for the ChIP-seq experiment
 * tool: [bamCompare][] with ChIP = treatment, input = control sample
@@ -94,8 +94,8 @@ ___________________________________
 </a>
 
 ___________________________________
-
-#### How can I compare the ChIP strength for different ChIP experiments?<a name="fprint"></a>
+<a name="fprint"></a>
+#### How can I compare the ChIP strength for different ChIP experiments?
 
 * tool: [bamFingerprint][]
 * input: as many BAM files as you'd like to compare. Make sure you get all the labels right!
@@ -105,8 +105,8 @@ ___________________________________
 </a>
 
 ___________________________________
-
-#### How do I get a (clustered) heatmap of sequencing-depth-normalized read coverages around the transcription start site of all genes?<a name="HM"></a>
+<a name="HM"></a>
+#### How do I get a (clustered) heatmap of sequencing-depth-normalized read coverages around the transcription start site of all genes?
 
 * tools: [computeMatrix][], then [heatmapper][]
 * inputs:
@@ -133,8 +133,8 @@ ___________________________________
 </a>
 
 ___________________________________
-
-#### How can I compare the average signal for X- and autosomal genes for 2 or more different sequencing experiments?<a name="multiprofiler"></a>
+<a name="multiprofiler"></a>
+#### How can I compare the average signal for X- and autosomal genes for 2 or more different sequencing experiments?
 
 Make sure you're familiar with computeMatrix and profiler before using this protocol.
 
@@ -149,7 +149,7 @@ Make sure you're familiar with computeMatrix and profiler before using this prot
     * two BED files, one with X-chromosomal and one with autosomal genes
 ___________________________________
 
-##### How do obtain a BED file for X chromosomal and autosomal genes each
+##### How to obtain a BED file for X chromosomal and autosomal genes each
 
 1. download a full list of genes via "Get Data" &rarr; "UCSC main table browser" &rarr; group:"Genes and Gene Predictions" &rarr; tracks: (e.g.) "RefSeqGenes" &rarr; send to Galaxy
 
