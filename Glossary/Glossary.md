@@ -54,8 +54,15 @@ Follow the links for more information on the different tool collections mentione
 [deepTools](Home) | [samtools](http://samtools.sourceforge.net/http://samtools.sourceforge.net/) | [UCSCtools](http://hgdownload.cse.ucsc.edu/admin/exe/) | [BEDtools](http://bedtools.readthedocs.org/en/latest/) 
 
 ------------------------------------
+<a name="2bit"></a>
+###### 2bit
+* compressed, binary version of genome sequences that are often stored in [FASTA][] 
+* most genomes in 2bit format can be found [at UCSC](http://hgdownload.cse.ucsc.edu/gbdb/)]
+* [FASTA][] files can be converted to 2bit using the UCSC programm **faToTwoBit** available for different platforms at [UCSC](http://hgdownload.cse.ucsc.edu/admin/exe/)
+* more information can be found [here](http://jcomeau.freeshell.org/www/genome/2bitformat.html) or from [UCSC](http://genome.ucsc.edu/FAQ/FAQformat.html#format7)
 
-###### BAM <a name="bam"></a>
+<a name="bam"></a>
+###### BAM
 
 * typical file extension: .bam
 * *binary* file format (complement to [SAM][])
@@ -70,22 +77,37 @@ Follow the links for more information on the different tool collections mentione
 * to make a BAM file human-readable, one can, for example, use the program samtools view (from UCSC tools) 
 * for more information, see below for the definition of [SAM][] files
 
-
-###### bed <a name="bed"></a>
+<a name="bed"></a>
+###### bed
 
 * typical file extension: .bed
 * text file
 * used for genomic intervals, e.g. genes, peak regions etc.
 * actually, there is a rather strict definition of the format that can be found at [UCSC][]
 * for deepTools, the first 3 columns are important: chromosome, start position of the region, end position of the genome
-* do not confuse it with the bedGraph format (eventhough they are quite similar)
+* do not confuse it with the [bedGraph][] format (eventhough they are quite similar)
+* example lines from a BED file of mouse genes (note that the start position is 0-based, the end-position 1-based, following UCSC conventions for BED files):
+```
+chr1	3204562	3661579	NM_001011874	Xkr4	-	
+chr1	4481008	4486494	NM_011441	Sox17	-	
+chr1	4763278	4775807	NM_001177658	Mrpl15	-	
+chr1	4797973	4836816	NM_008866	Lypla1	+	
+```
 
-###### bedGraph <a name="bedgraph"></a>
+<a name="bedgraph"></a>
+###### bedGraph 
 
 * typical file extension: .bg, .bedgraph
 * text file
 * similar to BED file (not the same!), it can ONLY contain 4 columns and 4th column MUST be a score
 * again, read the [UCSC description](https://genome.ucsc.edu/FAQ/FAQformat.html#format1.8 "bedGraph definition at UCSC") for more details
+* 4  exemplary lines from a bedGraph file (like BED files following the UCSC convention, the start position is 0-based, the end-position 1-based in bedGraph files):
+```
+chr1 10 20 1.5
+chr1 20 30 1.7
+chr1 30 40 2.0
+chr1 40 50 1.8
+```
 
 ###### bigWig <a name="bigwig"></a>
 
@@ -95,12 +117,37 @@ Follow the links for more information on the different tool collections mentione
 * the score can be anything, e.g. an average read coverage
 * [UCSC description](https://genome.ucsc.edu/FAQ/FAQformat.html#format6.1 "bigWig definition at UCSC") for more details
 
+###### FASTA <a name="fasta"></a>
+
+* typical file extension: .fasta
+* text file, often gzipped (--> .fasta.gz)
+* very simple format for **DNA/RNA** or **protein** sequences, this can be anything from small pieces of DNA or proteins to entire genome information (most likely, you will get the genome sequence of your organism of interest in fasta format)
+* see the 2bit file format entry for a compressed alternative of the fasta format
+* example from [wikipedia](http://en.wikipedia.org/wiki/FASTA_format) showing exactly one sequence:
+```
+>gi|5524211|gb|AAD44166.1| cytochrome b [Elephas maximus maximus]
+LCLYTHIGRNIYYGSYLYSETWNTGIMLLLITMATAFMGYVLPWGQMSFWGATVITNLFSAIPYIGTNLV
+EWIWGGFSVDKATLNRFFAFHFILPFTMVALAGVHLTFLHETGSNNPLGLTSDSDKIPFHPYYTIKDFLG
+LLILILLLLLLALLSPDMLGDPDNHMPADPLNTPLHIKPEWYFLFAYAILRSVPNKLGGVLALFLSIVIL
+GLMPFLHTSKHRSMMLRPLSQALFWTLTMDLLTLTWIGSQPVEYPYTIIGQMASILYFSIILAFLPIAGX
+IENY
+```
+
 ###### FASTQ <a name="fastq"></a>
 
 * typical file extension: .fastq, fq
 * text file, often gzipped (--> .fastq.gz)
 * contains raw read information (e.g. base calls, sequencing quality measures etc.), but not information about where in the genome the read originated from
+* example from the [wikipedia page](http://en.wikipedia.org/wiki/Fastq)
+```
+A FASTQ file containing a single sequence might look like this:
+@SEQ_ID
+GATTTGGGGTTCAAAGCAGTATCGATCAAATAGTAAATCCATTTGTTCAACTCACAGTTT
++
+!''*((((***+))%%%++)(%%%%).1***-+*''))**55CCF>>>>>>CCCCCCC65
 
+The character '!' represents the lowest quality while '~' is the highest. 
+```
 ###### SAM <a name="sam"></a>
 
 * typical file extension: .sam
@@ -111,11 +158,15 @@ Follow the links for more information on the different tool collections mentione
  
 ------------------------------------------
 [UCSC]: http://genome.ucsc.edu/FAQ/FAQformat.html#format1 "File formats explained at UCSC"
-
-
+[2bit]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-2bit "binary file for storage of genome sequences"
 [BAM]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bam "binary version of a SAM file; contains all information about aligned reads"
 [bed]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bed "text file that usually contains gene information such as chromosome, gene start, gene end, gene name, strand information - can be used for any genomic region representation"
+[BED]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bed "text file that usually contains gene information such as chromosome, gene start, gene end, gene name, strand information - can be used for any genomic region representation"
 [bedGraph]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bedgraph "text file that contains genomic intervals and corresponding scores, e.g. average read numbers per 50 bp"
 [bigWig]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bigwig "binary version of a bedGraph file; contains genomic intervals and corresponding scores, e.g. average read numbers per 50 bp"
+[FASTA]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-fasta "simple text-file containing nucleotide or protein sequences"
 [FASTQ]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-fastq "text file of raw reads (almost straight out of the sequencer)"
 [SAM]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-sam "text file containing all information about aligned reads"
+[bin]: https://github.com/fidelram/deepTools/wiki/Glossary#terminology "typically a small region of the genome, used to 'store' a score; created by artificially dividing the genome"
+[read]: https://github.com/fidelram/deepTools/wiki/Glossary#terminology "the DNA piece that was actually sequenced  ("read") by the sequencing machine (usually between 30 to 100 bp long, depending on the read-length of the sequencing protocol)" 
+[input]: https://github.com/fidelram/deepTools/wiki/Glossary#terminology "confusing, albeit commonly used name for the 'no-antibody' control sample for ChIP experiments"
