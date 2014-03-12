@@ -72,6 +72,20 @@ computeGCbias will **first calculate the _expected_ GC profile** by counting the
 
 _( * ) The expected GC profile depends on the reference genome as different organisms have very different GC contents. For example, one would expect more fragments with GC fractions between 30% to 60% in mouse samples (GC content of the mouse genome: 45 %) than for genome fragments from Plasmodium falciparum (genome GC content P. falciparum: 20%)._
 
+#### Excluding regions from the read distribution calculation
+
+In some cases, it will make sense to exclude certain regions from the calculation of the read distributions to increase the accuracy of the computation. There are several kinds of regions that are either not expected to show a background read distribution or where the uncertainty of the reference genome might be too big. Please consider the following points:
+
+* **repetitive regions**: if multi-reads (reads that map to more than one genomic position) were excluded from the [BAM][] file, it will help to exclude known repetitive regions. You can get BED files of known repetitive regions from [UCSC Table Browser](http://genome.ucsc.edu/cgi-bin/hgTables?command=start) (see the screenshot below for an example of human repetitive elements).
+
+<a href="https://raw.github.com/fidelram/deepTools/master/examples/QC_GCregionexclusion_UCSCscreenshot.png" target="_blank">
+     <img src="https://raw.github.com/fidelram/deepTools/master/examples/QC_GCregionexclusion_UCSCscreenshot.png" Title="downloading BED file of repetitive regions from UCSC table browser" />
+</a>
+
+* **regions of low mappability**: these are regions where the mapping of the reads notoriously fails and we recommend to exclude known regions with mappability issues from the GC computation. You can download the mappability tracks for different read lengths from UCSC, e.g. for [mouse](http://hgdownload.cse.ucsc.edu/gbdb/mm9/bbi/) and [human](http://hgdownload.cse.ucsc.edu/gbdb/hg19/bbi). In the github deepTools folder "scripts", you can find a shell script called *mappabilityBigWig_to_unmappableBed.sh* which will turn the [bigWig][] mappability file from UCSC into a BED file.
+
+* **ChIP-seq peaks**: in ChIP-seq samples it is *expected* that certain regions *should* show more reads than expected based on the background distribution, therefore it makes absolute sense to exclude those regions from the GC bias calculation. We recommend to run a simple, non-conservative peak calling on the uncorrected [BAM][] file first to obtain a BED file of peak regions that should then subsequently be supplied to computeGCbias.
+
 #### Output files
 
   + __Diagnostic plot__
