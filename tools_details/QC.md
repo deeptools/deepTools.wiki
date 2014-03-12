@@ -23,6 +23,8 @@ In the _BED-file option_, the user supplies a list of genomic regions in [BED][]
 
 In addition to specifying the regions for which the [read][] numbers should be compared (random regions in the bins mode, selected regions in the BED-file mode), you can also specify what kind of correlation measure you would like to compute: Pearson or Spearman. In short, Pearson is an appropriate measure for data that follows a normal distribution while Spearman does not make this assumption and is generally less driven by outliers. As genome-wide sequencing data very rarely follows a normal distribution and we often encounter few regions that capture extremely high [read][] counts (= outlier), we tend to prefer the Spearman correlation coefficient.
 
+For an overview of all the available command line options, go [here](https://github.com/fidelram/deepTools/wiki/All-command-line-options), for an example command and results, see below.
+
 #### Output files:
   - __diagnostic plot__ the plot produced by bamCorrelate is a clustered heatmap displaying the values for each pair-wise correlation, see below for an example
   - __data matrix__ (optional) in case you want to plot the correlation values using a different program, e.g. R, this matrix can be used
@@ -37,7 +39,7 @@ Here is the result of running bamCorrelate. We supplied 4 [BAM][] files that wer
 
 You can supply any number of BAM files that you would like to compare. In Galaxy, you just click "Add BAM file", in the command line you simply list all files one after the other (you can give meaningful names via the --label option).
 
-Here's the command that was used with the command line version:
+This is the command that was used with the command line version:
 
     $ deepTools-1.5.2/bin/bamCorrelate bins --fragmentLength 200 \
     --bamfiles GSM798383_SLX-1201.250.s_4.bwa.homo_sapiens_f.bam \
@@ -85,8 +87,12 @@ In an ideal sample without GC bias, the ratio of observed/expected values should
 However, due to PCR (over)amplifications, the majority of ChIP samples usually shows a significant bias towards reads with high GC content (>50%) and a depletion of reads from GC-poor regions.
 
 #### Example figures
-Let's start with an ideal case. The following plots were generated with computeGCbias using simulated reads from the *Drosophila* genome.
+Let's start with an ideal case. The following plots were generated with computeGCbias using simulated reads from the *Drosophila* genome. The command looked like this (for more information on the individual command options, go to our page with [All command line options](https://github.com/fidelram/deepTools/wiki/All-command-line-options)):
 
+    $ deepTools-1.5.2/bin/computeGCBias -b simulatedReads.bam \
+    --effectiveGenomeSize 121400000 --genome dm3.2bit \
+    --fragmentLength 200 --biasPlot dm3_simulatedReads.png \
+    --GCbiasFrequenciesFile simulatedReads_frequencies.txt 
 
 <a href="https://raw.github.com/fidelram/deepTools/master/examples/GC_bias_simulated_reads_2L.png" target="_blank">
      <img src="https://raw.github.com/fidelram/deepTools/master/examples/GC_bias_simulated_reads_2L.png" Title="GC plot on simulated reads" />
