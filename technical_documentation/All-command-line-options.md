@@ -45,6 +45,11 @@ The texts here are adjusted for readability, they might not match the help text 
 * [Parameters for read processing](#bamFingerprint_proc)
 * [Output parameters](#bamFingerprint_output)
 
+[**computeGCbias**](#computeGCbias)
+* [Mandatory parameters](#computeGCbias_mand)
+* [Optional parameters](#computeGCbias_opt)
+* [Output parameters](#computeGCbias_output)
+
 [**bamCoverage**](#bamCoverage)
 * [Mandatory parameters](#bamCoverage_mand)
 * [Optional parameters](#bamCoverage_opt)
@@ -183,11 +188,48 @@ For details on bamCorrelate, see the [tool details](https://github.com/fidelram/
 | --plotFileFormat	| {png, emf, eps, pdf, svg} |image format type. If given, this option overrides the image format based on the plotFile ending. (default: None) |
 
 ----------------------------------------------------------------
+<a name="computeGCbias"/></a>
+## computeGCbias
+
+<a name="computeGCbias_mand"/></a>
+#### Mandatory arguments
+
+| Command | Expected Input | Explanation |
+|:----:|:----:|:----|
+| --bamfile | FILENAME	| Sorted [BAM][] file. (default: None) |
+| --effectiveGenomeSize | INT	| The effective genome size is the portion of the genome that is mappable. Large fractions of the genome are stretches of NNNN that should be discarded. This value is needed to detect enriched regions that, if not discarded, can bias the results. If repetitive regions were not included in the mapping of reads, the effective genome size needs to be adjusted accordingly. Common values are: mm9: 2150570000, hg19:2451960000, dm3:121400000 and ce10:93260000. See Table 2 of [this article](http://www.plosone.org/article/info:doi/10.1371/journal.pone.0030377) or [here](http://www.nature.com/nbt/journal/v27/n1/fig_tab/nbt.1518_T1.html) for several effective genome sizes. (default: None) |
+| --genome | FILENAME | Genome in [2bit][] format. Most genomes can be found [here](http://hgdownload.cse.ucsc.edu/gbdb/). Search for the .2bit ending. Otherwise, [FASTA][] files can be converted to [2bit][] using the UCSC programm called faToTwoBit available for different plattforms at http://hgdownload.cse.ucsc.edu/admin/exe/ (default: None) |
+| --fragmentLength | INT	| Fragment length used for the sequencing. If paired-end reads are used the fragment length is computed from the [BAM][] file (default: None) |
+
+<a name="computeGCbias_opt"/></a>
+#### computeGCbias: optional arguments
+
+| Command | Expected Input | Explanation |
+|:----:|:----:|:----|
+| --sampleSize | INT	| Define how many regions in the genome should be sampled for the calculation of the read distributions. (default: 50000000) |
+| --filterOut | FILENAME	| In some cases, it will make sense to exclude certain regions from the calculation of the read distributions. To tell computeGCbias where *not* to sample, please provide the path to a BED file of regions that should be excluded. See the entry on [computeGCbias](https://github.com/fidelram/deepTools/wiki/QC#computeGCbias) for further details.  (default: None) |
+| --extraSampling | FILENAME | BED file containing genomic regions for which extra sampling is required because they are underrepresented in the genome. This could be regions of extreme GC contents. (default: None) |
+| --version	| show program's version number and exit | |
+| --region | CHR:START:END	| Region of the genome to limit the operation to - this is useful when testing parameters to reduce the computing time. The format is chr:start:end, for example --region chr10 or --region chr10:456700:891000. (default: None) |
+| --numberOfProcessors | INT | Number of processors to use. Type "max/2" to use half the maximum number of processors or "max" to use all available processors. (default: max/2) |
+| --verbose|	| Set to see processing messages. (default: False) |
+
+<a name="computeGCbias_output"/></a>
+#### computeGCbias: output parameters
+
+| Command | Expected Input | Explanation |
+|:----:|:----:|:----|
+| --GCbiasFrequenciesFile | FILE	NAME | Indicate a file name where the observed and expected read frequencies per GC content can be saved in. This file will be needed to run the correctGCBias tool. This is a text file. (default: None) |
+| --plotFileFormat	| {png, emf, eps, pdf, svg} | image format type. If given, this option overrides the image format based on the plotFile ending. (default: None) |
+| --biasPlot | FILENAME	| found on the sample will be saved. (default: None) |
+| --regionSize | INT	| To plot the reads per GC over a region, the size of the region is required. By default, the region size is set to 300 bp, which is close to the standard fragment size for Illumina machines. However, if the depth of sequencing is low, a larger bin size will be required, otherwise many bins will not overlap with any read (default: 300) |
+
+-----------------------------------------------------------------
 
 <a name="bamCoverage"/></a>
 ## bamCoverage
 
-<a name="bamCverage_mand"/></a>
+<a name="bamCoverage_mand"/></a>
 #### Mandatory arguments
 
 | Command | Expected Input | Explanation |
@@ -195,7 +237,7 @@ For details on bamCorrelate, see the [tool details](https://github.com/fidelram/
 | --bam | FILENAME	| [BAM][] file to process (default: None) |
 | --bamIndex | FILENAME	| Index for the [BAM][] file. Default is to consider the path of the [BAM][] file adding the .bai suffix. (default: None) |
 | --scaleFactor | NUMBER	| Indicate a number that you would like to use as a fixed scaling factor instead of the scaling factor calculated by the --normalizeUsingSequencingDepth option. (default: 1) |
-| --normalizeTo1x |  NUMBER	| Report read coverage normalized to 1x sequencing depth (also known as **R**eads **P**er **G**enomic Content (RPGC)). Sequencing depth is defined as: (total number of mapped reads * fragment length) / effective genome size. To use this option, the effective genome size has to be indicated after the command**. The effective genome size is the portion of the genome that is mappable. Large fractions of the genome are stretches of NNNN that should be discarded. Also, if repetitive regions were not included in the mapping of reads, the effective genome size needs to be adjusted accordingly. Common values are: mouse/mm9: 2150570000, human/hg19:2451960000, _D.melanogaster_/dm3:121400000 and _C.elegans_/ce10:93260000. See Table 2 of http://www.plosone.org/article/info:doi/10.1371/journal.pone.0030377 or http://www.nature.com/nbt/journal/v27/n1/fig_tab/nbt.1518_T1.html for several effective genome sizes. (default: None) |
+| --normalizeTo1x |  NUMBER	| Report read coverage normalized to 1x sequencing depth (also known as **R**eads **P**er **G**enomic Content (RPGC)). Sequencing depth is defined as: (total number of mapped reads * fragment length) / effective genome size. To use this option, the effective genome size has to be indicated after the command**. The effective genome size is the portion of the genome that is mappable. Large fractions of the genome are stretches of NNNN that should be discarded. Also, if repetitive regions were not included in the mapping of reads, the effective genome size needs to be adjusted accordingly. Common values are: mouse/mm9: 2150570000, human/hg19:2451960000, _D.melanogaster_/dm3:121400000 and _C.elegans_/ce10:93260000. See Table 2 of [this article](http://www.plosone.org/article/info:doi/10.1371/journal.pone.0030377) or [here](http://www.nature.com/nbt/journal/v27/n1/fig_tab/nbt.1518_T1.html) for several effective genome sizes. (default: None) |
 | --normalizeUsingRPKM | 	| Use Reads Per Kilobase per Million reads to normalize the number of reads per bin. The formula is: **RPKM (per bin) = number of reads per [bin][] / ( number of mapped reads ( in millions) * [bin][] length (kb) )** (default: False) |
 | --ignoreForNormalization | LIST	| A list of chromosome names separated by comma and limited by quotes, containing those chromosomes that want to be excluded for computing the normalization. For example, --ignoreForNormalization "chrX, chrM" (default: None) |
 
@@ -287,12 +329,13 @@ For details on bamCorrelate, see the [tool details](https://github.com/fidelram/
 
 -----------------------------------------------------------------
 
----------------
+[2bit]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-2bit "binary file for storage of genome sequences"
 [BAM]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bam "binary version of a SAM file; contains all information about aligned reads"
 [bed]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bed "text file that usually contains gene information such as chromosome, gene start, gene end, gene name, strand information - can be used for any genomic region representation"
 [BED]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bed "text file that usually contains gene information such as chromosome, gene start, gene end, gene name, strand information - can be used for any genomic region representation"
 [bedGraph]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bedgraph "text file that contains genomic intervals and corresponding scores, e.g. average read numbers per 50 bp"
 [bigWig]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-bigwig "binary version of a bedGraph file; contains genomic intervals and corresponding scores, e.g. average read numbers per 50 bp"
+[FASTA]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-fasta "simple text-file containing nucleotide or protein sequences"
 [FASTQ]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-fastq "text file of raw reads (almost straight out of the sequencer)"
 [SAM]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-sam "text file containing all information about aligned reads"
 [bin]: https://github.com/fidelram/deepTools/wiki/Glossary#terminology "typically a small region of the genome, used to 'store' a score; created by artificially dividing the genome"
