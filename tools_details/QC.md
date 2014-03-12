@@ -23,6 +23,8 @@ In the _BED-file option_, the user supplies a list of genomic regions in [BED][]
 
 In addition to specifying the regions for which the [read][] numbers should be compared (random regions in the bins mode, selected regions in the BED-file mode), you can also specify what kind of correlation measure you would like to compute: Pearson or Spearman. In short, Pearson is an appropriate measure for data that follows a normal distribution while Spearman does not make this assumption and is generally less driven by outliers. As genome-wide sequencing data very rarely follows a normal distribution and we often encounter few regions that capture extremely high [read][] counts (= outlier), we tend to prefer the Spearman correlation coefficient.
 
+For an overview of all the available command line options, go [here](https://github.com/fidelram/deepTools/wiki/All-command-line-options), for an example command and results, see below.
+
 #### Output files:
   - __diagnostic plot__ the plot produced by bamCorrelate is a clustered heatmap displaying the values for each pair-wise correlation, see below for an example
   - __data matrix__ (optional) in case you want to plot the correlation values using a different program, e.g. R, this matrix can be used
@@ -37,7 +39,7 @@ Here is the result of running bamCorrelate. We supplied 4 [BAM][] files that wer
 
 You can supply any number of BAM files that you would like to compare. In Galaxy, you just click "Add BAM file", in the command line you simply list all files one after the other (you can give meaningful names via the --label option).
 
-Here's the command that was used with the command line version:
+This is the command that was used with the command line version:
 
     $ deepTools-1.5.2/bin/bamCorrelate bins --fragmentLength 200 \
     --bamfiles GSM798383_SLX-1201.250.s_4.bwa.homo_sapiens_f.bam \
@@ -70,6 +72,20 @@ computeGCbias will **first calculate the _expected_ GC profile** by counting the
 
 _( * ) The expected GC profile depends on the reference genome as different organisms have very different GC contents. For example, one would expect more fragments with GC fractions between 30% to 60% in mouse samples (GC content of the mouse genome: 45 %) than for genome fragments from Plasmodium falciparum (genome GC content P. falciparum: 20%)._
 
+#### Excluding regions from the read distribution calculation
+
+In some cases, it will make sense to exclude certain regions from the calculation of the read distributions to increase the accuracy of the computation. There are several kinds of regions that are either not expected to show a background read distribution or where the uncertainty of the reference genome might be too big. Please consider the following points:
+
+* **repetitive regions**: if multi-reads (reads that map to more than one genomic position) were excluded from the [BAM][] file, it will help to exclude known repetitive regions. You can get BED files of known repetitive regions from [UCSC Table Browser](http://genome.ucsc.edu/cgi-bin/hgTables?command=start) (see the screenshot below for an example of human repetitive elements).
+
+<a href="https://raw.github.com/fidelram/deepTools/master/examples/QC_GCregionexclusion_UCSCscreenshot.png" target="_blank">
+     <img src="https://raw.github.com/fidelram/deepTools/master/examples/QC_GCregionexclusion_UCSCscreenshot.png" Title="downloading BED file of repetitive regions from UCSC table browser" />
+</a>
+
+* **regions of low mappability**: these are regions where the mapping of the reads notoriously fails and we recommend to exclude known regions with mappability issues from the GC computation. You can download the mappability tracks for different read lengths from UCSC, e.g. for [mouse](http://hgdownload.cse.ucsc.edu/gbdb/mm9/bbi/) and [human](http://hgdownload.cse.ucsc.edu/gbdb/hg19/bbi). In the github deepTools folder "scripts", you can find a shell script called *mappabilityBigWig_to_unmappableBed.sh* which will turn the [bigWig][] mappability file from UCSC into a BED file.
+
+* **ChIP-seq peaks**: in ChIP-seq samples it is *expected* that certain regions *should* show more reads than expected based on the background distribution, therefore it makes absolute sense to exclude those regions from the GC bias calculation. We recommend to run a simple, non-conservative peak calling on the uncorrected [BAM][] file first to obtain a BED file of peak regions that should then subsequently be supplied to computeGCbias.
+
 #### Output files
 
   + __Diagnostic plot__
@@ -85,8 +101,12 @@ In an ideal sample without GC bias, the ratio of observed/expected values should
 However, due to PCR (over)amplifications, the majority of ChIP samples usually shows a significant bias towards reads with high GC content (>50%) and a depletion of reads from GC-poor regions.
 
 #### Example figures
-Let's start with an ideal case. The following plots were generated with computeGCbias using simulated reads from the *Drosophila* genome.
+Let's start with an ideal case. The following plots were generated with computeGCbias using simulated reads from the *Drosophila* genome. The command looked like this (for more information on the individual command options, go to our page with [All command line options](https://github.com/fidelram/deepTools/wiki/All-command-line-options)):
 
+    $ deepTools-1.5.2/bin/computeGCBias -b simulatedReads.bam \
+    --effectiveGenomeSize 121400000 --genome dm3.2bit \
+    --fragmentLength 200 --biasPlot dm3_simulatedReads.png \
+    --GCbiasFrequenciesFile simulatedReads_frequencies.txt 
 
 <a href="https://raw.github.com/fidelram/deepTools/master/examples/GC_bias_simulated_reads_2L.png" target="_blank">
      <img src="https://raw.github.com/fidelram/deepTools/master/examples/GC_bias_simulated_reads_2L.png" Title="GC plot on simulated reads" />

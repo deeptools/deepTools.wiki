@@ -27,6 +27,15 @@ The resulting [BAM][] files can be used in any downstream analyses, but __be awa
 #### output
  + __GC-normalized BAM file__
 
+#### Usage
+correctGCbias is based on the calculations done by [computeGCbias](https://github.com/fidelram/deepTools/wiki/QC#wiki-computeGCbias) and requires that you generated a "GC-bias frequency file". This file is a table indicating the expected numbers of reads per GC content. Once you've ran computeGCbias and you wish to correct your read distributions to match the expected values, correctGCbias can be run as follows (--effectiveGenomeSize, --genome and --fragmentLength should be the same as for computeGCbias):
+
+    $ /deepTools-1.5/bin/correctGCBias --bamfile myReads.bam \
+    --effectiveGenomeSize 2150570000 --genome mm9.2bit \
+    --fragmentLength 200 --GCbiasFrequenciesFile frequencies.txt \
+    --correctedFile myReads_GCcorrected.bam
+
+For more information about the individual parameters, see our page about [All command line options](https://github.com/fidelram/deepTools/wiki/All-command-line-options).
 
 <a name="bamCoverage"/></a>
 bamCoverage
@@ -51,7 +60,7 @@ Given a BAM file, this tool generates a [bigWig][] or [bedGraph][] file of fragm
 
 Here's an exemplary command to generate a single [bigWig][] file out of a single [BAM][] file via the command line:
 
-    $/deepTools-1.5/bin/bamCoverage --bam corrected_counts.bam \
+    $ /deepTools-1.5/bin/bamCoverage --bam corrected_counts.bam \
     --binSize 10 --normalizeTo1x 2150570000 --fragmentLength 200 \
     -o Coverage.GCcorrected.SeqDepthNorm.bw --ignoreForNormalization chrX
 
