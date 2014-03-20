@@ -11,16 +11,16 @@ bamCorrelate
 This tool is useful to assess the overall similarity of different [BAM][] files. A typical application is to check the correlation between replicates or published data sets.
 
 #### What it does
-The tool splits genomes into bins of a given length, which are definded by start and end position on the reference genome that was used for mapping. For each bin, the number of reads found in each BAM file is counted and the correlation of the [read][] coverages is computed for all pairs of BAM files.
+The tool splits genomes into bins of a given length, which are definded by start and end position within the reference genome that was used for mapping. For each bin, the number of reads found in each BAM file is counted and the correlation of the [read][] coverages is computed for all pairs of BAM files.
 
 #### Important parameters
-bamCorrelate can be run in 2 modes: _bins_ and _BED-file_.
+bamCorrelate has 2 modes: _bins_ and _BED-file_
 
-In the _bins_ mode, the correlation is computed based on bins of equal length, which consecutively cover the entire genome. The number of bins automatically results from the overall genome size divided by the bin length (10k bp by default) and may therefore vary depending on selected bin sizes or used data sets. By default, a filtering of extreme values above the 99.9 percentile is done before executing Pearson correlation, which is known to be easily skewed by outliers. The _bins_ mode is useful to assess the overall similarity of BAM files.
+In _bins_ mode, the correlation is computed based on bins of equal length, which consecutively cover the entire genome. The number of bins automatically results from the overall genome size divided by the bin length (10k bp by default). It may therefore vary depending on the selected bin size and data set. The _bins_ mode is useful to assess the overall similarity of BAM files.
 
-In the _BED-file option_, the user supplies a list of genomic regions in [BED][] format in addition to the BAM files. bamCorrelate subsequently uses this list to compare the [read][] coverages for these regions only. This can be used, for example, to compare the ChIP-seq coverages of two different samples for a set of peak regions.
+In _BED-file_ mode, the user has to supply a list of genomic regions in [BED][] format in addition to the BAM files. bamCorrelate subsequently uses this list to compare the [read][] coverages for these regions only. This can be used, for example, to compare ChIP-seq coverages of two different samples for a set of peak regions.
 
-In addition to specifying the regions for which the [read][] numbers should be compared (random regions in the bins mode, selected regions in the BED-file mode), you can also specify what kind of correlation measure you would like to compute: Pearson or Spearman. In short, Pearson is an appropriate measure for data that follows a normal distribution, while Spearman does not make this assumption and is generally less driven by outliers, but with the caveat of being less sensitive. 
+In addition to specifying the regions for which the [read][] numbers should be compared (equally sized consecutive regions in the bins mode, selected regions in the BED-file mode), you can also specify what kind of correlation measure you would like to compute: Pearson or Spearman. In short, Pearson is an appropriate measure for data that follows a normal distribution, while Spearman does not make this assumption and is generally less driven by outliers, but with the caveat of also being less sensitive. By default, a filtering of extreme values above the 99.9 percentile is done, when Pearson correlation is selected. The filtering is available as a user option for Spearman.
 
 For an overview of all the available command line options, go [here](https://github.com/fidelram/deepTools/wiki/All-command-line-options), for an example command and results, see below.
 
