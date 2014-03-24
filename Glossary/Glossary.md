@@ -157,7 +157,7 @@ The character '!' represents the lowest quality while '~' is the highest.
 * for more information, see the [SAM specification](http://samtools.sourceforge.net/SAMv1.pdf "Samtools documentation of the SAM file format")
 * two exemplary lines
     * each one corresponds to one read (named r001 and r002 here)
-    * the different columns contain various information about each read, e.g. which chromosome they were mapped to (here: chr1) and the left-most mapping position in the genome (here: 7 and 9 on chr1); the *flag* in the second column summarizes multiple information about each single read at once (in hexadecimal encoding) (see [below]() for more information on the flag)
+    * the different columns contain various information about each read, e.g. which chromosome they were mapped to (here: chr1) and the left-most mapping position in the genome (here: 7 and 9 on chr1); the *flag* in the second column summarizes multiple information about each single read at once (in hexadecimal encoding) (see below for more information on the flag)
 ```
 r001 163 chr1 7 30 8M2I4M1D3M = 37 39 TTAGATAAAGGATACTG *
 r002 0 chr1 9 30 3S6M1P1I4M * 0 0 AAAAGATAAGGATA *
