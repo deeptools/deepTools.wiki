@@ -5,36 +5,39 @@
 * [When should I exclude regions from computeGCbias?](#excludeGC)
 * [When should I use bamCoverage, when bamCompare?](#bamCompare_vs_bamCoverage)
 
-###### Heatmapper
+###### computeMatrix/heatmapper
+* [How does computeMatrix handle overlapping genome regions?](#compMatrix_overlap)
 * [How can I increase the resolution of the heatmap?](#hmresolution)
 * [How can I change the automatic labels of the clusters in a k-means clustered heatmap?](#hmlabels)
 
 ###### External data
+* [What do I have to pay attention to when working with a draft version of a genome?](#draftGenome)
 * [How do I calculate the effective genome size for an organism that's not in your list?](#effGenomeSize)
 * [Where can I download the 2bit genome files required for computeGCbias?](#2bit)
 
 ______________________________________________
-#### How does deepTools handle data from paired-end sequencing?<a name="PE"></a>
+<a name="PE"></a>
+#### How does deepTools handle data from paired-end sequencing?
 Generally, all the modules working with [BAM] files (_bamCorrelate, bamCoverage, bamCompare, bamFingerprint, computeGCbias_) recognize paired-end sequencing data. You can enforce to ignore the fragment length based on the mate pairs using the option _doNotExtendPairedEnds_ ("advanced options" in Galaxy).
 ______________________________________________
-
-#### How can I test a tool with little computation time? <a name="compTime"></a>
+<a name="compTime"></a>
+#### How can I test a tool with little computation time? 
 When you're playing around with the tools to see what kinds of results they will produce: limit the operation to one chromosome only to __save computation time__! ("advanced output options" &rarr; "Region of the genome to limit the operation to")
 
 ______________________________________________
-
-#### Does it speed up the computation if I limit bamCorrelate to one chromosome, but keep the same numbers and sizes of sampling bins?<a name="bamCorrelateLimit"></a>
+<a name="bamCorrelateLimit"></a>
+#### Does it speed up the computation if I limit bamCorrelate to one chromosome, but keep the same numbers and sizes of sampling bins?
 Yes. However, the way [bamCorrelate][] (and all the other deepTools handle the option "limit the computation to a specific region" is as follows: first, the _entire_ genome represented in the BAM file will be regarded and sampled, _then_ all the regions or sampled bins that do not overlap with the region indicated by the user will be discarded. This means that if you wanted 10,000 bins to be sampled and you focus on, let's say, chromosome 2, the final computation will not be performed on the whole set of 10,000 bins, but only on those bins that overlap with chromosome 2.
 ______________________________________________
-
-#### When should I exclude regions from computeGCbias? <a name="excludeGC"></a>
+ <a name="excludeGC"></a>
+#### When should I exclude regions from computeGCbias?
 In general, we recommend that you should only correct for GC bias (using [computeGCbias] followed by [correctGCbias]) if you observe that the majority of the genome (the region between 30-60%) is continuously GC-biased __and__ you want to compare this sample with another sample that is not GC-biased.
 
 Sometimes, a certain GC bias is expected, for example for ChIP samples of H3K4me3 in mammalian samples where GC-rich promoters are expected to be enriched. To not confound the GC bias caused by the library preparation with the inherent, expected GC bias, we incorporated the possibility to supply a file of regions to [computeGCbias] that will be excluded from the GC bias calculation. This file should typically contain those regions that one expects to be significantly enriched per se. This way, the [computeGCbias] will focus on background regions.
 
 _____________________________
-
-#### When should I use bamCoverage, when bamCompare? <a name="bamCompare_vs_bamCoverage"></a>
+<a name="bamCompare_vs_bamCoverage"></a>
+#### When should I use bamCoverage, when bamCompare?
 
 Both tools produce bigWig files, i.e. they translate the read-centered information from a [BAM][] file into scores for genomic regions of a fixed size. The only difference is the _number of BAM files_ that the tools use as input: while bamCoverage will only take one BAM file and produce a coverage file that is mostly normalized for sequencing depth, [bamCompare] will take _two_ [BAM][] files that can be compared with each other using several mathematical operations. [bamCompare] will always normalize for sequencing depth like bamCoverage, but then it will perform additional calculations depending on what the user chose, for example:
 
@@ -44,23 +47,78 @@ Both tools produce bigWig files, i.e. they translate the read-centered informati
    * Replicate 1 and Replicate 2  → obtain a bigWig file where the values from two BAM files are summed up  
 
 ______________________________________________
+<a name="compMatrix_overlap"></a>
+#### How does computeMatrix handle overlapping genome regions?
+If the [BED][] file supplied to computeMatrix contains regions that overlap, computeMatrix will report those regions and issue warnings, but they will just be taken as is. If you would like to avoid that overlapping regions are taken into account, you will need to clean the [BED][] file prior to using computeMatrix. There are several possibilities for modifying your [BED][] file.
+Let's say your file looks like this:
 
-#### The heatmap I generated looks very "coarse", I would like a much more fine-grained image. <a name="hmresolution"></a>
+```
+$ cat testBed.bed
+chr1	10	20	region1
+chr1	7	15	region2
+chr1	18	29	region3
+chr1	35	40	region4
+chr1	10	20	region1Duplicate
+
+```
+* if you just want to eliminate _identical_ entries (here: region1 and region1Duplicate), use sort and uniq in the shell (note that the label of the identical regions is different - as uniq can only ignore fields at the beginning of a file, use rev to revert the sorted file, then uniq with ignoring the first field (which is now the name column) and then revert back)
+```
+$ sort -k1,1 -k2,2n testBed.bed | rev | uniq -f1 | rev
+chr1	10	20	region1
+chr1	7	15	region2
+chr1	18	29	region3
+chr1	35	40	region4
+```
+* if you would like to _merge all overlapping regions_ to one big one, use the BEDtool mergeBed
+	* again, the BED file must be sorted first
+	* -n and -nms tell mergeBed to output the number of overlapping regions and the names of them
+	* in the resulting file, regions 1, 2 and 3 are merged
+
+```
+$ sort -k1,1 -k2,2n testBed.bed | mergeBed -i stdin -n -nms 
+chr1	7	29	region2;region1;region1Duplicate;region3	4
+chr1	35	40	region4	1
+```
+* if you would like to _keep only regions that do not overlap_ with any other region in the same [BED][] file, use the same mergeBed routine but subsequently filter out those regions where several regions were merged
+    * the awk command will check the last field of each line ($NF) and will print the original line ($0) only if the last field contained a number smaller than 2
+
+```
+$ sort -k1,1 -k2,2n testBed.bed | mergeBed -i stdin -n -nms | awk '$NF < 2 {print $0}'
+chr1	35	40	region4	1
+```
+
+______________________________________________
+<a name="hmresolution"></a>
+#### The heatmap I generated looks very "coarse", I would like a much more fine-grained image. 
 * decrease the __[bin][] size__ when generating the matrix using computeMatrix
   * go to "advanced options" &rarr; "Length, in base pairs, of the non-overlapping [bin][] for averaging the score over the regions length" &rarr; define a smaller value, e.g. 50 or 25 bp
 * make sure, however, that you used a sufficiently small [bin][] size when calculating the bigWig file, though (if generated with deepTools, you can check the option "[bin][] size")
 
 ______________________________________________
-
-#### How can I change the automatic labels of the clusters in a k-means clustered heatmap?<a name="hmlabels"></a>
+<a name="hmlabels"></a>
+#### How can I change the automatic labels of the clusters in a k-means clustered heatmap?
 Each cluster will get its own box, exactly the same way as different groups of regions. Therefore, you can use the same option to define the labels of the final heatmap: Heatmapper &rarr; "Advanced output options" &rarr; "Labels for the regions plotted in the heatmap".
 
 If you indicated 3 clusters for k-means clustering, enter here: C1, C2, C3 &rarr; instead of the full default label ("cluster 1"), the heatmap will be labeled with the abbreviations.
 ______________________________________________
-#### How do I calculate the effective genome size for an organism that's not in your list?<a name="effGenomeSize"></a>
-This is something you will have to find a solution outside of deepTools at the moment. We suggest to run faCount from UCSC tools. If you used multi-read alignment (e.g. with bowtie2), then you can use that tool to report the total number of bases as well as the number of unmapped bp, indicated by 'N'. The effective genome size is the total number of reads minus the number of 'N'.
+<a name="draftGenome"></a>
+#### What do I have to pay attention to when working with a draft version of a genome?
+If you are working with sequences from a genome that is not included in our standard descriptions, you need to pay attention to two sets of data that you might need using deepTools:
+
+1. __Effective genome size__ - this is mostly needed for bamCoverage and bamCompare, see [below](#effGenomeSize) for details
+2. __Reference genome sequence in 2bit format__ - this is needed for computeGCbias, see [below](#2bit) for details
+
 ______________________________________________
-#### Where can I download the 2bit genome files required for _computeGCbias_?<a name="2bit"></a>
+<a name="effGenomeSize"></a>
+#### How do I calculate the effective genome size for an organism that's not in your list?
+We plan on including a module that will calculate the effective genome size for you, but it's not ready yet, so you will have to find a solution outside of deepTools for the time being.
+
+The "real" effective genome size is the part of the genome that is _uniquely mappable_. This means that the value will depend on the genome properties (how many repetitive elements, quality of the assembly etc.) and the length of the sequenced reads as 100 million 36-bp-reads might cover less than 100 million 100-bp-reads. There is a tool that promises to calculate the mappability for any genome given the read length (k-mer length): [GEM-Mappability Calculator](http://algorithms.cnag.cat/wiki/Man:gem-mappability#Mappability.2Falignability). According to this reply [here ](https://groups.google.com/forum/#!topic/macs-announcement/-iIDkVwenn8), you can calculate the effective genome size after running this program by counting the numbers of "!" which stands for uniquely mappable regions. 
+
+On the other hand,[bowtie2][] reports multi-read alignments as a default setting. Using these reads, you can use **faCount from UCSC tools** to report the total number of bases as well as the number of unmapped bp, indicated by 'N'. The effective genome size would then be the total number of base pairs minus the number of 'N'.
+______________________________________________
+<a name="2bit"></a>
+#### Where can I download the 2bit genome files required for _computeGCbias_?
 The 2bit files of most genomes can be found [here](http://hgdownload.cse.ucsc.edu/gbdb/).
 Search for the .2bit ending. Otherwise, __fasta files can be converted to 2bit__ using the UCSC programm
 faToTwoBit (available for different platforms from [here](http://hgdownload.cse.ucsc.edu/admin/exe/)
