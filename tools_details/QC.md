@@ -11,17 +11,16 @@ bamCorrelate
 This tool is useful to assess the overall similarity of different [BAM][] files. A typical application is to check the correlation between replicates or published data sets.
 
 #### What it does
-The tool splits the genomes into bins of a given length. For each bin, the number of reads found in each BAM file is counted and a correlation of the [read][] coverages is computed for all pairs of BAM files.
+The tool splits genomes into bins of a given length, which are definded by start and end position within the reference genome that was used for mapping. For each bin, the number of reads found in each BAM file is counted and the correlation of the [read][] coverages is computed for all pairs of BAM files.
 
 #### Important parameters
-bamCorrelate can be run in 2 modes: _bins_ and _bed_.
+bamCorrelate has 2 modes: _bins_ and _BED-file_
 
-In the _bins_ mode, the correlation is computed based on __randomly sampled bins of equal length__. The user has to specify the _number_ of bins. This is useful to assess the overall similarity of BAM files,
-but  outliers, such as heavily biased regions have the potential to skew the correlation values.
+In _bins_ mode, the correlation is computed based on bins of equal length, which consecutively cover the entire genome. The number of bins automatically results from the overall genome size divided by the bin length (10k bp by default). It may therefore vary depending on the selected bin size and data set. The _bins_ mode is useful to assess the overall similarity of BAM files.
 
-In the _BED-file option_, the user supplies a list of genomic regions in [BED][] format in addition to (a) BAM file(s). bamCorrelate subsequently uses this list to compare the [read][] coverages for these regions only. This can be used, for example, to compare the ChIP-seq coverages of two different samples for a set of peak regions.
+In _BED-file_ mode, the user has to supply a list of genomic regions in [BED][] format in addition to the BAM files. bamCorrelate subsequently uses this list to compare the [read][] coverages for these regions only. This can be used, for example, to compare ChIP-seq coverages of two different samples for a set of peak regions.
 
-In addition to specifying the regions for which the [read][] numbers should be compared (random regions in the bins mode, selected regions in the BED-file mode), you can also specify what kind of correlation measure you would like to compute: Pearson or Spearman. In short, Pearson is an appropriate measure for data that follows a normal distribution while Spearman does not make this assumption and is generally less driven by outliers. As genome-wide sequencing data very rarely follows a normal distribution and we often encounter few regions that capture extremely high [read][] counts (= outlier), we tend to prefer the Spearman correlation coefficient.
+In addition to specifying the regions for which the [read][] numbers should be compared (equally sized consecutive regions in the _bins_ mode, selected regions in the _BED-file_ mode), you can also specify what kind of correlation measure you would like to compute: Pearson or Spearman. In short, Pearson is an appropriate measure for data that follows a normal distribution, while Spearman does not make this assumption and is generally less driven by outliers, but with the caveat of also being less sensitive. By default, a filtering of extreme values above the 99.9 percentile is done, when Pearson correlation is selected. The filtering is available as a user option for Spearman.
 
 For an overview of all the available command line options, go [here](https://github.com/fidelram/deepTools/wiki/All-command-line-options), for an example command and results, see below.
 
@@ -163,4 +162,5 @@ We chose these examples to show you how the nature of the ChIP signal (narrow an
 [bin]: https://github.com/fidelram/deepTools/wiki/Glossary#terminology "typically a small region of the genome, used to 'store' a score; created by artificially dividing the genome"
 [read]: https://github.com/fidelram/deepTools/wiki/Glossary#terminology "the DNA piece that was actually sequenced  ("read") by the sequencing machine (usually between 30 to 100 bp long, depending on the read-length of the sequencing protocol)" 
 [input]: https://github.com/fidelram/deepTools/wiki/Glossary#terminology "confusing, albeit commonly used name for the 'no-antibody' control sample for ChIP experiments"
+[bowtie2]: http://bowtie-bio.sourceforge.net/bowtie2/index.shtml "a popular read alignment program"
 

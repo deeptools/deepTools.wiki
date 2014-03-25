@@ -155,7 +155,27 @@ The character '!' represents the lowest quality while '~' is the highest.
 * each line = 1 mapped read, with information about its mapping quality, its sequence, its location in the genome etc.
 * it is recommended to generate the binary (compressed) version of this file format: [BAM][]
 * for more information, see the [SAM specification](http://samtools.sourceforge.net/SAMv1.pdf "Samtools documentation of the SAM file format")
- 
+* two exemplary lines
+    * each one corresponds to one read (named r001 and r002 here)
+    * the different columns contain various information about each read, e.g. which chromosome they were mapped to (here: chr1) and the left-most mapping position in the genome (here: 7 and 9 on chr1); the *flag* in the second column summarizes multiple information about each single read at once (in hexadecimal encoding) (see below for more information on the flag)
+```
+r001 163 chr1 7 30 8M2I4M1D3M = 37 39 TTAGATAAAGGATACTG *
+r002 0 chr1 9 30 3S6M1P1I4M * 0 0 AAAAGATAAGGATA *
+```
+* the flag contains the answer to several yes/no assessments that are encoded in a single number. The questions are the following ones:
+    * template having multiple segments in sequencing = Is the read part of a read pair?
+    * each segment properly aligned according to the aligner = Was the read properly paired?
+    * segment unmapped = Is the read unmapped?
+    * next segment in the template unmapped = Is the mate unmapped?
+    * reverse complemented = Did the read map to the reverse strand?
+    * next segment in the template is reversed  = Did the mate map to the reverse strand?
+    * the first segment in the template = Is this read the first one in the pair?
+    * the last segment in the template = Is this read the second one in the pair?
+    * secondary alignment = Is this not the primary (i.e. unique optimal) alignment for the read?
+    * not passing quality controls = Did the read not pass the quality control?
+    * PCR or optical duplicate = Was this read a PCR or optical duplicate?
+* for more details on the flag, see [this thorough explanation](http://ppotato.wordpress.com/2010/08/25/samtool-bitwise-flag-paired-reads/) or [this more technical explanation](http://blog.nextgenetics.net/?e=18)
+
 ------------------------------------------
 [UCSC]: http://genome.ucsc.edu/FAQ/FAQformat.html#format1 "File formats explained at UCSC"
 [2bit]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-2bit "binary file for storage of genome sequences"
