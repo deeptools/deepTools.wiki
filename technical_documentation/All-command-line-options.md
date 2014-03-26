@@ -17,7 +17,22 @@ A typical deepTools command could look like this:
     --ignoreDuplicates \
     --scaleFactor 0.5
 
-There are several types of options and parameters in the command. To tell a program to use a certain option (e.g. to ignore duplicate reads), you will have to give the option name preceded by two hyphens (e.g. --ignoreDuplicates). In the tables on this page, we try to list:
+
+There are several types of options and parameters in the command.
+
+#### general principles
++ output format of plots should be indicted by the file ending, e.g. MyPlot.pdf will return a pdf, MyPlot.png a png-file
++ all tools that produce plots can also output the underlying data - this can be useful in case you don’t like the deepTools visualization as you can then use the data matrices produced by deepTools with your favorite plotting module, e.g. R or Excel
+
+#### Parameters to decrease the run time
+  + numberOfProcessors 
+  + region - in case you're testing whether a certain plot works and gives you the output you're hoping for, you can speed things up by focusing on a certain genome region, e.g. chr4 or chr2:100000200000
+
+#### filtering BAMs while processing
+  + ignoreDuplicates
+  + minMappingQuality
+
+To tell a program to use a certain option (e.g. to ignore duplicate reads), you will have to give the option name preceded by two hyphens (e.g. --ignoreDuplicates). In the tables on this page, we try to list:
 
 * the option name as recognized by the program
 * the kind of value that is sometimes expected after the option name (see the annotated figure below)
@@ -27,7 +42,6 @@ There are several types of options and parameters in the command. To tell a prog
      <img src="https://raw.github.com/fidelram/deepTools/master/examples/technical_command.png" Title="Annotated deepTools command" />
 </a>
 
-
 The texts here are adjusted for readability, they might not match the help text that you see in the command line word by word.
 
 #### Table of Content
@@ -35,15 +49,15 @@ The texts here are adjusted for readability, they might not match the help text 
 [**bamCorrelate**](#bamCorrelate)
 * [Mandatory parameters](#bamCorrelate_mand)
 * [Optional parameters](#bamCorrelate_opt)
+* [Additional output parameters](#bamCorrelate_optOut)
 * [Parameters for read processing](#bamCorrelate_proc)
 * [Options for the heatmap](#bamCorrelate_hm)
-* [Additional output parameters](#bamCorrelate_optOut)
 
 [**bamFingerprint**](#bamFingerprint)
 * [Mandatory parameters](#bamFingerprint_mand)
+* [Output parameters](#bamFingerprint_output)
 * [Optional parameters](#bamFingerprint_opt)
 * [Parameters for read processing](#bamFingerprint_proc)
-* [Output parameters](#bamFingerprint_output)
 
 [**computeGCbias**](#computeGCbias)
 * [Mandatory parameters](#computeGCbias_mand)
@@ -52,15 +66,21 @@ The texts here are adjusted for readability, they might not match the help text 
 
 [**bamCoverage**](#bamCoverage)
 * [Mandatory parameters](#bamCoverage_mand)
+* [Output parameters](#bamCoverage_output)
 * [Optional parameters](#bamCoverage_opt)
 * [Parameters for read processing](#bamCoverage_BAMtobw)
-* [Output parameters](#bamCoverage_output)
 
 [**bamCompare**](#bamCompare)
 * [Mandatory parameters](#bamCompare_mand)
+* [Output parameters](#bamCompare_output)
 * [Optional parameters](#bamCompare_opt)
 * [Parameters for read processing](#bamCompare_BAMtobw)
-* [Output parameters](#bamCompare_output)
+
+[**computeMatrix**](#computeMatrix)
+* [Mandatory parameters](#computeMatrix_mand)
+* [Optional parameters](#computeMatrix_opt)
+* [Output parameters](#computeMatrix_output)
+
 
 ---------------------------------------------------------------------
 
@@ -123,6 +143,15 @@ For details on bamCorrelate, see the [tool details](https://github.com/fidelram/
 | --ignoreDuplicates	|  | If set, reads that have the same orientation and start position will be considered only once. If reads are paired, the mate position also has to coincide to ignore a read. (default: False) |
 | --minMappingQuality | INT	| If set, only reads that have a mapping quality score higher than --minMappingQuality are considered. (default: None) |
 
+<a name="bamCorrelate_optOut"/></a>
+#### bamCorrelate: optional arguments concerning the output
+
+| Command | Expected Input | Explanation |
+|:----:|:----:|:----|
+| --outFileCorMatrix | FILENAME	| Output file name for the correlation matrix (tabulated text file). (default: None) |
+| --outRawCounts	| FILENAME | Output file name to save the [bin][] counts (tabulated text file). (default: None) |
+| --plotFileFormat	| {png, emf, eps, pdf, svg} | If given, this option overrides the image format based on the ending given in --plotFile. (default: None) 
+
 <a name="bamCorrelate_hm"/></a>
 #### bamCorrelate: arguments for the heatmap display
 
@@ -132,39 +161,37 @@ For details on bamCorrelate, see the [tool details](https://github.com/fidelram/
 | --zMax | NUMBER| Maximum value for the heatmap intensities. If not specified the value is set automatically (default: None) |
 | --colorMap	 | {Spectral, summer, coolwarm, Set1, Set2, Set3, Dark2, hot, RdPu, YlGnBu, RdYlBu, gist_stern, cool, gray, GnBu, gist_ncar, gist_rainbow, CMRmap, bone, RdYlGn, spring, terrain, PuBu, spectral, gist_yarg, BuGn, bwr, cubehelix, YlOrRd, Greens, PRGn, gist_heat, Paired, hsv, Pastel2, Pastel1, BuPu, copper, OrRd, brg, gnuplot2, jet, gist_earth, Oranges, PiYG, YlGn, Accent, gist_gray, flag, BrBG, Reds, RdGy, PuRd, Blues, Greys, autumn, pink, binary, winter, gnuplot, RdBu, prism, YlOrBr, rainbow, seismic, Purples, ocean, PuOr, PuBuGn, afmhot} | Color map to use for the heatmap. For exemplary plots for all the color schemes, click [here](http://www.astro.lsa.umich.edu/~msshin/science/code/matplotlib_cm/) (default: Reds) |
 
-<a name="bamCorrelate_optOut"/></a>
-#### bamCorrelate: optional arguments concerning the output
-
-| Command | Expected Input | Explanation |
-|:----:|:----:|:----|
-| --outFileCorMatrix | FILENAME	| Output file name for the correlation matrix (tabulated text file). (default: None) |
-| --outRawCounts	| FILENAME | Output file name to save the [bin][] counts (tabulated text file). (default: None) |
-| --plotFileFormat	| {png, emf, eps, pdf, svg} | If given, this option overrides the image format based on the ending given in --plotFile. (default: None) |
-
-
 ----------------------------------------------------------------
 
 <a name="bamFingerprint"/></a>
 ## bamFingerprint
 
 <a name="bamFingerprint_mand"/></a>
-#### Mandatory arguments
+#### Mandatory argument
 
 | Command | Expected Input | Explanation |
 |:----:|:----:|:----|
 | --bamfiles | FILENAME	| List of sorted BAM files (default: None) |
-| --labels | LIST	| List of labels to use in the output. If not given the file names will be used instead. Separate the labels by space. (default: None) |
-| --binSize | INT	| Length in base pairs for a window used to sample the genome. (default: 500) |
-| --fragmentLength | INT	| Length of the average fragment size. (default: 200) |
-| --numberOfSamples | INT	| Number of bins, sampled from the genome to compute the average number of reads. (default: 500000) |
-| --skipZeros | | If set, then zero counts that happen for *all* BAM files given are ignored. This will result in a reduced number of read counts than the the specified in --numberOfSamples (default: False) |
 
+<a name="bamFingerprint_output"/></a>
+#### bamFingerprint: output options
+
+| Command | Expected Input | Explanation |
+|:----:|:----:|:----|
+| --plotFile | FILENAME	| File name to save the image file containing a plot of the fingerprint, for example MyPlot.png (default: None) |
+| --outRawCounts | FILENAME	| Output file name to save the [bin][] counts (default: None) |
+| --plotFileFormat	| {png, emf, eps, pdf, svg} |image format type. If given, this option overrides the image format based on the plotFile ending. (default: None) |
 
 <a name="bamFingerprint_opt"/></a>
 #### bamFingerprint: optional arguments
 
 | Command | Expected Input | Explanation |
 |:----:|:----:|:---|
+| --labels | LIST	| List of labels to use in the output. If not given the file names will be used instead. Separate the labels by space. (default: None) |
+| --binSize | INT	| Length in base pairs for a window used to sample the genome. (default: 500) |
+| --fragmentLength | INT	| Length of the average fragment size. (default: 200) |
+| --numberOfSamples | INT	| Number of bins, sampled from the genome to compute the average number of reads. (default: 500000) |
+| --skipZeros | | If set, then zero counts that happen for *all* BAM files given are ignored. This will result in a reduced number of read counts than the the specified in --numberOfSamples (default: False) |
 | --region | CHR:START:END	| Region of the genome to limit the operation to - this is useful when testing parameters to reduce the computing time. The format is chr:start:end, for example --region chr10 or --region chr10:456700:891000. (default: None) |
 | --numberOfProcessors | INT	 | Number of processors to use. Type "max/2" to use half the maximum number of processors or "max" to use all available processors. (default: max/2) |
 | --verbose| 	| Set to see processing messages. (default: False) |
@@ -177,15 +204,6 @@ For details on bamCorrelate, see the [tool details](https://github.com/fidelram/
 | --doNotExtendPairedEnds |	| If set, reads are not extended to match the fragment length reported in the BAM file, instead they will be extended to match the --fragmentLength. Default is to extend the reads if paired end information is available. (default: False) |
 | --ignoreDuplicates	| | If set, reads that have the same orientation and start position will be considered only once. If reads are paired, the mate position also has to coincide to ignore a read. (default: False) |
 | --minMappingQuality | INT	| If selected and accompanied by a number, only reads that have a mapping quality score higher than the given number are considered (e.g. --minMappingQuality 10)(default: None) |
-
-<a name="bamFingerprint_output"/></a>
-#### bamFingerprint: output options
-
-| Command | Expected Input | Explanation |
-|:----:|:----:|:----|
-| --plotFile | FILENAME	| File name to save the image file containing a plot of the fingerprint, for example MyPlot.png (default: None) |
-| --outRawCounts | FILENAME	| Output file name to save the [bin][] counts (default: None) |
-| --plotFileFormat	| {png, emf, eps, pdf, svg} |image format type. If given, this option overrides the image format based on the plotFile ending. (default: None) |
 
 ----------------------------------------------------------------
 <a name="computeGCbias"/></a>
@@ -201,6 +219,16 @@ For details on bamCorrelate, see the [tool details](https://github.com/fidelram/
 | --genome | FILENAME | Genome in [2bit][] format. Most genomes can be found [here](http://hgdownload.cse.ucsc.edu/gbdb/). Search for the .2bit ending. Otherwise, [FASTA][] files can be converted to [2bit][] using the UCSC programm called faToTwoBit available for different plattforms at http://hgdownload.cse.ucsc.edu/admin/exe/ (default: None) |
 | --fragmentLength | INT	| Fragment length used for the sequencing. If paired-end reads are used the fragment length is computed from the [BAM][] file (default: None) |
 
+<a name="computeGCbias_output"/></a>
+#### computeGCbias: output parameters
+
+| Command | Expected Input | Explanation |
+|:----:|:----:|:----|
+| --GCbiasFrequenciesFile | FILE	NAME | Indicate a file name where the observed and expected read frequencies per GC content can be saved in. This file will be needed to run the correctGCBias tool. This is a text file. (default: None) |
+| --plotFileFormat	| {png, emf, eps, pdf, svg} | image format type. If given, this option overrides the image format based on the plotFile ending. (default: None) |
+| --biasPlot | FILENAME	| found on the sample will be saved. (default: None) |
+| --regionSize | INT	| To plot the reads per GC over a region, the size of the region is required. By default, the region size is set to 300 bp, which is close to the standard fragment size for Illumina machines. However, if the depth of sequencing is low, a larger bin size will be required, otherwise many bins will not overlap with any read (default: 300) |
+
 <a name="computeGCbias_opt"/></a>
 #### computeGCbias: optional arguments
 
@@ -214,15 +242,6 @@ For details on bamCorrelate, see the [tool details](https://github.com/fidelram/
 | --numberOfProcessors | INT | Number of processors to use. Type "max/2" to use half the maximum number of processors or "max" to use all available processors. (default: max/2) |
 | --verbose|	| Set to see processing messages. (default: False) |
 
-<a name="computeGCbias_output"/></a>
-#### computeGCbias: output parameters
-
-| Command | Expected Input | Explanation |
-|:----:|:----:|:----|
-| --GCbiasFrequenciesFile | FILE	NAME | Indicate a file name where the observed and expected read frequencies per GC content can be saved in. This file will be needed to run the correctGCBias tool. This is a text file. (default: None) |
-| --plotFileFormat	| {png, emf, eps, pdf, svg} | image format type. If given, this option overrides the image format based on the plotFile ending. (default: None) |
-| --biasPlot | FILENAME	| found on the sample will be saved. (default: None) |
-| --regionSize | INT	| To plot the reads per GC over a region, the size of the region is required. By default, the region size is set to 300 bp, which is close to the standard fragment size for Illumina machines. However, if the depth of sequencing is low, a larger bin size will be required, otherwise many bins will not overlap with any read (default: 300) |
 
 -----------------------------------------------------------------
 
@@ -230,22 +249,30 @@ For details on bamCorrelate, see the [tool details](https://github.com/fidelram/
 ## bamCoverage
 
 <a name="bamCoverage_mand"/></a>
-#### Mandatory arguments
+#### Mandatory argument
 
 | Command | Expected Input | Explanation |
 |:----:|:----:|:----|
 | --bam | FILENAME	| [BAM][] file to process (default: None) |
-| --bamIndex | FILENAME	| Index for the [BAM][] file. Default is to consider the path of the [BAM][] file adding the .bai suffix. (default: None) |
-| --scaleFactor | NUMBER	| Indicate a number that you would like to use as a fixed scaling factor instead of the scaling factor calculated by the --normalizeUsingSequencingDepth option. (default: 1) |
-| --normalizeTo1x |  NUMBER	| Report read coverage normalized to 1x sequencing depth (also known as **R**eads **P**er **G**enomic Content (RPGC)). Sequencing depth is defined as: (total number of mapped reads * fragment length) / effective genome size. To use this option, the effective genome size has to be indicated after the command**. The effective genome size is the portion of the genome that is mappable. Large fractions of the genome are stretches of NNNN that should be discarded. Also, if repetitive regions were not included in the mapping of reads, the effective genome size needs to be adjusted accordingly. Common values are: mouse/mm9: 2150570000, human/hg19:2451960000, _D.melanogaster_/dm3:121400000 and _C.elegans_/ce10:93260000. See Table 2 of [this article](http://www.plosone.org/article/info:doi/10.1371/journal.pone.0030377) or [here](http://www.nature.com/nbt/journal/v27/n1/fig_tab/nbt.1518_T1.html) for several effective genome sizes. (default: None) |
-| --normalizeUsingRPKM | 	| Use Reads Per Kilobase per Million reads to normalize the number of reads per bin. The formula is: **RPKM (per bin) = number of reads per [bin][] / ( number of mapped reads ( in millions) * [bin][] length (kb) )** (default: False) |
-| --ignoreForNormalization | LIST	| A list of chromosome names separated by comma and limited by quotes, containing those chromosomes that want to be excluded for computing the normalization. For example, --ignoreForNormalization "chrX, chrM" (default: None) |
+
+<a name="bamCoverage_output"/></a>
+#### bamCoverage: output options
+
+| Command | Expected Input | Explanation |
+|:----:|:----:|:----|
+| --outFileName | FILENAME	| Output file name. (default: None) |
+| --outFileFormat | {bigwig,bedgraph}	| Output file type. |
 
 <a name="bamCoverage_opt"/></a>
 #### bamCoverage: optional arguments
 
 | Command | Expected Input | Explanation |
 |:----:|:----:|:----|
+| --bamIndex | FILENAME	| Index for the [BAM][] file. Default is to consider the path of the [BAM][] file adding the .bai suffix. (default: None) |
+| --scaleFactor | NUMBER	| Indicate a number that you would like to use as a fixed scaling factor instead of the scaling factor calculated by the --normalizeUsingSequencingDepth option. (default: 1) |
+| --normalizeTo1x |  NUMBER	| Report read coverage normalized to 1x sequencing depth (also known as **R**eads **P**er **G**enomic Content (RPGC)). Sequencing depth is defined as: (total number of mapped reads * fragment length) / effective genome size. To use this option, the effective genome size has to be indicated after the command**. The effective genome size is the portion of the genome that is mappable. Large fractions of the genome are stretches of NNNN that should be discarded. Also, if repetitive regions were not included in the mapping of reads, the effective genome size needs to be adjusted accordingly. Common values are: mouse/mm9: 2150570000, human/hg19:2451960000, _D.melanogaster_/dm3:121400000 and _C.elegans_/ce10:93260000. See Table 2 of [this article](http://www.plosone.org/article/info:doi/10.1371/journal.pone.0030377) or [here](http://www.nature.com/nbt/journal/v27/n1/fig_tab/nbt.1518_T1.html) for several effective genome sizes. (default: None) |
+| --normalizeUsingRPKM | 	| Use Reads Per Kilobase per Million reads to normalize the number of reads per bin. The formula is: **RPKM (per bin) = number of reads per [bin][] / ( number of mapped reads ( in millions) * [bin][] length (kb) )** (default: False) |
+| --ignoreForNormalization | LIST	| A list of chromosome names separated by comma and limited by quotes, containing those chromosomes that want to be excluded for computing the normalization. For example, --ignoreForNormalization "chrX, chrM" (default: None) |
 | --binSize | INT	| Size of the bins in bp for the output of the [bigWig][]/[bedGraph][] file. (default: 50) |
 | --region | CHR:START:END	| Region of the genome to limit the operation to - this is useful when testing parameters to reduce the computing time. The format is chr:start:end, for example --region chr10 or --region chr10:456700:891000. (default: None) |
 | --numberOfProcessors | INT 	| Number of processors to use. Type "max/2" to use half the maximum number of processors or "max" to use all available processors. (default: max/2) |
@@ -263,14 +290,6 @@ For details on bamCorrelate, see the [tool details](https://github.com/fidelram/
 | --ignoreDuplicates	 | | If set, reads that have the same orientation and start position will be considered only once. If reads are paired, the mate position also has to coincide to ignore a read. (default: False) |
 | --minMappingQuality | INT	| If set, only reads that have a mapping quality score higher than --minMappingQuality are considered. (default: None) |
 
-<a name="bamCoverage_output"/></a>
-#### bamCoverage: output options
-
-| Command | Expected Input | Explanation |
-|:----:|:----:|:----|
-| --outFileName | FILENAME	| Output file name. (default: None) |
-| --outFileFormat | {bigwig,bedgraph}	| Output file type. |
-
 ----------------------------------------------------------------
 
 <a name="bamCompare"/></a>
@@ -281,8 +300,22 @@ For details on bamCorrelate, see the [tool details](https://github.com/fidelram/
 | Command | Expected Input | Explanation |
 |:----:|:----:|:----|
 | --bamfile1 | FILENAME	| Sorted [BAM][] file 1. Usually the BAM file for the treatment. (default: None) |
-| --bamIndex1 | FILENAME 	| Index for the [BAM][] file 1. Default is to consider the path of the BAM file and adding the .bai suffix. (default: None) |
 | --bamfile2 | FILENAME	| Sorted [BAM][] file 2. Usually the BAM file for the control. (default: None) |
+
+<a name="bamCompare_output"/></a>
+#### bamCompare: output options
+
+| Command | Expected Input | Explanation |
+|:----:|:----:|:----|
+| --outFileName | FILENAME	| Output file name. (default: None) |
+| --outFileFormat | {bigwig, bedgraph}	| Output file type.  |
+
+<a name="bamCompare_opt"/></a>
+#### bamCompare: optional arguments
+
+| Command | Expected Input | Explanation |
+|:----:|:----:|:----|
+| --bamIndex1 | FILENAME 	| Index for the [BAM][] file 1. Default is to consider the path of the BAM file and adding the .bai suffix. (default: None) |
 | --bamIndex2 | FILENAME	| Index for the [BAM][] file 1. Default is to consider the path of the BAM file adding the .bai suffix. (default: None) |
 | --scaleFactorsMethod | {readCount,SES}	| Method for scaling the samples. SES is only recommended when signal and noise are well separated which can be seen in the bamFingerprint plot. (default: readCount) |
 | --sampleLength | INT	| Length in base pairs used to sample the genome and compute the size or scaling factors to compare the two [BAM][] files (default: 1000) |
@@ -294,14 +327,6 @@ For details on bamCorrelate, see the [tool details](https://github.com/fidelram/
 | --numberOfSamples | INT| How many times the genome should be sampled to compute the scaling factors (default: 100000) |
 | --missingDataAsZero | {yes,no}	 | This parameter determines if missing data should be treated as zeros. If set to "no", missing data will be ignored and not included in the output file. Missing data is defined as those regions for which both [BAM][] files have 0 reads. (default: yes) |
 | --ignoreForNormalization | LIST | A list of chromosome names separated by comma and limited by quotes, containing those chromosomes that you want to be excluded for computing the normalization. For example, --ignoreForNormalization "chrX, chrM" (default: None) |
-
-
-<a name="bamCompare_opt"/></a>
-#### bamCompare: optional arguments
-
-| Command | Expected Input | Explanation |
-|:----:|:----:|:----|
-| --version	 | | show program's version number and exit |
 | --binSize | INT	| Size of the bins in bp for the output of the [bigWig][]/[bedGraph][] file. (default: 50) |
 | --region | CHR:START:END | Region of the genome to limit the operation to - this is useful when testing parameters to reduce the computing time. The format is chr:start:end, for example --region chr10 or --region chr10:456700:891000. (default: None) |
 | --numberOfProcessors | INT | Number of processors to use. Type "max/2" to use half the maximum number of processors or "max" to use all available processors. (default: max/2) |
@@ -318,14 +343,63 @@ For details on bamCorrelate, see the [tool details](https://github.com/fidelram/
 | --ignoreDuplicates	| | If set, reads that have the same orientation and start position will be considered only once. If reads are paired, the mate position also has to coincide to ignore a read. (default: False) |
 | --minMappingQuality | INT	| If selected and accompanied by a number, only reads that have a mapping quality score higher than the given number are considered (e.g. --minMappingQuality 10)(default: None) |
 
+-----------------------------------------------------------------
 
-<a name="bamCompare_output"/></a>
-#### bamCompare: output options
+<a name="computeMatrix"/></a>
+## computeMatrix
+
+computeMatrix can be run in two modes: __scale-regions__ and __reference-point__.
+
+For details on the differences between the two modes, please check the tool details: [computeMatrix][]
+
+<a name="computeMatrix_mand"/></a>
+#### Mandatory arguments
 
 | Command | Expected Input | Explanation |
 |:----:|:----:|:----|
-| --outFileName | FILENAME	| Output file name. (default: None) |
-| --outFileFormat | {bigwig, bedgraph}	| Output file type.  |
+| --regionsFileName | FILENAME	| File should and contain the regions to plot in [BED][] or GFF format. (default: None) |
+| --scoreFileName | FILENAME	| [bigWig][] file with the scores to be visualized. BigWig files can be obtained by using the [bamCoverage][] or [bamCompare][] tools. |
+
+<a name="computeMatrix_opt"/></a>
+#### computeMatrix: Optional arguments
+
+>##### only for _scale-regions_ mode:
+>| Command | Expected Input | Explanation |
+|:----:|:----:|:----|
+| --regionBodyLength | INTEGER | Distance in bp to which all regions are going to be fitted. (default: 1000) |
+| --startLabel | NAME	| Label shown in the plot for the start of the region. Default is region start site, but this could be changed to anything, e.g. "peak start". (default: TSS) |
+| --endLabel | NAME	| Label shown in the plot for the region end. Default is the region end site. (default: TES) |
+
+>##### only for _reference-point_ mode:
+>| Command | Expected Input | Explanation |
+|:----:|:----:|:----|
+| --referencePoint | {TSS;TES;center}	| The reference point for the plotting could be either the region start (TSS), the region end (TES) or the center of the region. (default: TSS) |
+| --nanAfterEnd	| | If set, any values after the region end are discarded. This is useful to visualize the region end when not using the scale-regions mode and when the reference-point is set to the start of the region. (default: False) |
+
+| Command | Expected Input | Explanation |
+|:----:|:----:|:----|
+| --beforeRegionStartLength | INTEGER	| Distance upstream of the reference-point selected. (default: 500) |
+| --afterRegionStartLength | INTEGER	| Distance downstream of the reference-point selected. (default: 1500) |
+| --binSize | INTEGER	| Length, in base pairs, of the non-overlapping bin for averaging the score over the regions length. (default: 10) |
+| --sortRegions | {descend,ascend,no}	| Whether the output file should present the regions sorted. The default is to sort in descending order based on the mean value per region. (default: no) |
+| --sortUsing | {mean,median,max,min,sum,region_length}	| Indicate which method should be used for sorting. The value is computed for each row. (default: mean) |
+| --averageTypeBins | {mean,median,min,max,std,sum}	| Define the type of statistic that should be used over the bin size range. The options are: "mean", "median", "min", "max", "sum" and "std". The default is "mean". (default: mean) should be indicated as zeros. Default is to ignore such cases which will be depicted as black areas in the heatmap. (see --missingDataColor argument of the heatmapper for additional options). (default: False) |
+| --skipZeros	| | Whether regions with only scores of zero should be included or not. Default is to include them. (default: False) |
+| --minThreshold | NUMBER	| Numeric value. Any region containing a value that is equal or less than this numeric value will be skipped. This is useful to skip, for example, genes where the read count is zero for any of the bins. This could be the result of unmappable areas and can bias the overall results. (default: None) |
+| --maxThreshold | NUMBER	| Numeric value. Any region containing a value that is equal or higher that this numeric value will be skipped. The maxThreshold is useful to skip those few regions with very high read counts (e.g. major satellites) that may bias the average values. (default: None) |
+| --quiet| 	| Set to remove any warning or processing messages. (default: False) |
+| --scale | NUMBER	| If set, all values are multiplied by this number. (default: 1) |
+| --numberOfProcessors | INTEGER 	| Number of processors to use. Type "max/2" to use half the maximum number of processors or "max" to use all available processors. (default: max/2) |
+
+<a name="computeMatrix_output"/></a>
+#### computeMatrix: output options
+
+| Command | Expected Input | Explanation |
+|:----:|:----:|:----|
+| --outFileName | FILENAME	| File name to save the gzipped matrix file which will be used by [heatmapper][] and [profiler][]. (default: None) |
+| --outFileNameData | OUTFILENAMEDATA	| Name to save the averages per matrix column into a text file. This corresponds to the underlying data used to plot a summary profile. Example: myProfile.tab (default: None) |
+| --outFileNameMatrix | FILE	| If this option is given, then the matrix of values underlying the heatmap will be saved using the indicated name, e.g. IndividualValues.tab.This matrix can easily be loaded into R or other programs. (default: None) |
+| --outFileSortedRegions | BED	| File name in which the regions are saved after skiping zeros or min/max threshold values. The order of the regions in the file follows the sorting order selected. This is useful, for example, to generate other heatmaps keeping the sorting of the first heatmap. Example: Heatmap1sortedRegions.bed (default: None) |
 
 -----------------------------------------------------------------
 
@@ -341,3 +415,9 @@ For details on bamCorrelate, see the [tool details](https://github.com/fidelram/
 [bin]: https://github.com/fidelram/deepTools/wiki/Glossary#terminology "typically a small region of the genome, used to 'store' a score; created by artificially dividing the genome"
 [read]: https://github.com/fidelram/deepTools/wiki/Glossary#terminology "the DNA piece that was actually sequenced  ("read") by the sequencing machine (usually between 30 to 100 bp long, depending on the read-length of the sequencing protocol)" 
 [input]: https://github.com/fidelram/deepTools/wiki/Glossary#terminology "confusing, albeit commonly used name for the 'no-antibody' control sample for ChIP experiments"
+
+[bamCoverage]: https://github.com/fidelram/deepTools/wiki/Normalizations#wiki-bamCoverage "leave the options page, go to the tool description of bamCoverage"
+[bamCompare]: https://github.com/fidelram/deepTools/wiki/Normalizations#wiki-bamCompare "leave the options page, go to the tool description of bamCompare" 
+[heatmapper]: https://github.com/fidelram/deepTools/wiki/Visualizations#wiki-heatmapper "leave the options page, go to the tool description of heatmapper" 
+[profiler]: https://github.com/fidelram/deepTools/wiki/Visualizations#wiki-profiler "leave the options page, go to the tool description of profiler" 
+[computeMatrix]: https://github.com/fidelram/deepTools/wiki/Visualizations#wiki-computeMatrix "leave the options page, go to the tool description of computeMatrix"
