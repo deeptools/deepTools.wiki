@@ -18,8 +18,6 @@ A typical deepTools command could look like this:
     --scaleFactor 0.5
 
 
-There are several types of options and parameters in the command.
-
 #### general principles
 + output format of plots should be indicted by the file ending, e.g. MyPlot.pdf will return a pdf, MyPlot.png a png-file
 + all tools that produce plots can also output the underlying data - this can be useful in case you don’t like the deepTools visualization as you can then use the data matrices produced by deepTools with your favorite plotting module, e.g. R or Excel
