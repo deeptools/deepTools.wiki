@@ -16,7 +16,7 @@ Here, we are collecting issues we have encountered over the time. Feel free to c
 * [How can I change the automatic labels of the clusters in a kmeans clustered heatmap?](https://github.com/fidelram/deepTools/wiki/General-deepTools-FAQs#hmlabels)
 
 ###### External data
-* [What do I have to pay attention to when working with a draft version of a genome?](https://github.com/fidelram/deepTools/wiki/General-deepTools-FAQ#draftGenome)
+* [What do I have to pay attention to when working with a draft version of a genome?](https://github.com/fidelram/deepTools/wiki/General-deepTools-FAQs#draftGenome)
 * [How do I calculate the effective genome size for an organism that's not in your list?](https://github.com/fidelram/deepTools/wiki/General-deepTools-FAQs#effGenomeSize)
 * [Where can I download the 2bit genome files required for computeGCbias?](https://github.com/fidelram/deepTools/wiki/General-deepTools-FAQs#2bit)
 
