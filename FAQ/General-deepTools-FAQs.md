@@ -113,9 +113,37 @@ ______________________________________________
 #### How do I calculate the effective genome size for an organism that's not in your list?
 We plan on including a module that will calculate the effective genome size for you, but it's not ready yet, so you will have to find a solution outside of deepTools for the time being.
 
-The "real" effective genome size is the part of the genome that is _uniquely mappable_. This means that the value will depend on the genome properties (how many repetitive elements, quality of the assembly etc.) and the length of the sequenced reads as 100 million 36-bp-reads might cover less than 100 million 100-bp-reads. There is a tool that promises to calculate the mappability for any genome given the read length (k-mer length): [GEM-Mappability Calculator](http://algorithms.cnag.cat/wiki/Man:gem-mappability#Mappability.2Falignability). According to this reply [here ](https://groups.google.com/forum/#!topic/macs-announcement/-iIDkVwenn8), you can calculate the effective genome size after running this program by counting the numbers of "!" which stands for uniquely mappable regions. 
+The "real" effective genome size is the part of the genome that is _uniquely mappable_. This means that the value will depend on the genome properties (how many repetitive elements, quality of the assembly etc.) and the length of the sequenced reads as 100 million 36-bp-reads might cover less than 100 million 100-bp-reads. There is a tool that promises to calculate the mappability for any genome given the read length (k-mer length): [GEM-Mappability Calculator](http://algorithms.cnag.cat/wiki/Man:gem-mappability#Mappability.2Falignability). According to this reply [here](https://groups.google.com/forum/#!topic/macs-announcement/-iIDkVwenn8), you can calculate the effective genome size after running this program by counting the numbers of "!" which stands for uniquely mappable regions. 
 
-On the other hand,[bowtie2][] reports multi-read alignments as a default setting. Using these reads, you can use **faCount from UCSC tools** to report the total number of bases as well as the number of bases that are missing from the genome assembly indicated by 'N'. The effective genome size would then be the total number of base pairs minus the total number of 'N'. *NOTE*: this method only works if multi-reads are mapped randomly to their possible locations, in other words if repetitive regions are covered by reads in which case the effective genome size is the size of the genome discarding stretches of 'N's. 
+On the other hand,[bowtie2][] reports *multi*-read alignments (= including non-uniquely mapping reads) as a default setting. Using these reads, you can use **faCount from UCSC tools** to report the total number of bases as well as the number of bases that are missing from the genome assembly indicated by 'N'. The effective genome size would then be the total number of base pairs minus the total number of 'N'.
+Here's an example output of faCount on *D. melanogaster* genome version dm3:
+```
+$ UCSCtools/faCount dm3.fa
+#seq		len		A	C	G	 T	 N	 cpg
+chr2L		23011544	6699731	4811687	4815192	 6684734 200	 926264
+chr2LHet	368872		90881	58504	57899	 90588	 71000	 10958
+chr2R		21146708	6007371	4576037	4574750	 5988450 100	 917644
+chr2RHet	3288761		828553	537840	 529242	 826306	 566820	 99227
+chr3L		24543557	7113242	5153576	 5141498 7135141 100	 995078
+chr3LHet	2555491		725986	473888	 479000	 737434	139183	 89647
+chr3R		27905053	7979156	5995211	 5980227 7950459 0	 1186894
+chr3RHet	2517507		678829	447155	 446597	 691725	 253201	 84175
+chr4		1351857		430227	238155	 242039	 441336	 100	 43274
+chrU		10049037	2511952	1672330	 1672987 2510979 1680789 335241
+chrUextra	29004656	7732998	5109465	 5084891 7614402 3462900 986216
+chrX		22422827	6409325	4742952	 4748415 6432035 90100	 959534
+chrXHet		204112		61961	40017	 41813	 60321	0	 754
+chrYHet		347038		74566	45769	 47582	 74889	104232	 8441
+chrM		19517		8152	2003	 1479	 7883	0	 132
+total		168736537	47352930 33904589 33863611 47246682 6368725 6650479
+```
+In this example:
+Total no. bp = 168,736,537
+Total no. 'N' = 6,368,725
+
+*NOTE*: this method only works if multi-reads are mapped randomly to their possible locations, in other words if repetitive regions are covered by reads in which case the effective genome size is the size of the genome discarding stretches of 'N's.
+
+
 ______________________________________________
 <a name="2bit"></a>
 #### Where can I download the 2bit genome files required for _computeGCbias_?
