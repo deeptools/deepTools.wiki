@@ -19,13 +19,13 @@ Here, we are collecting issues we have encountered over the time. Feel free to c
 * [Where can I download the 2bit genome files required for computeGCbias?](https://github.com/fidelram/deepTools/wiki/General-deepTools-FAQs#2bit)
 
 #### [Galaxy-related questions|Galaxy-related-FAQs](https://github.com/fidelram/deepTools/wiki/Galaxy-related-FAQs)
-* [I've reached my quota - what can I do to save some space?]((https://github.com/fidelram/deepTools/wiki/Galaxy-related-FAQs#quota)
-* [Copying from one history to another doesn't work for me - the data set simply doesn't show up in the target history!]((https://github.com/fidelram/deepTools/wiki/Galaxy-related-FAQs#refresh)
-* [How can I use a published workflow within deepTools Galaxy?]((https://github.com/fidelram/deepTools/wiki/Galaxy-related-FAQs#workflow)
-* [I would like to use one of your workflows - not in the deepTools Galaxy, but in the local Galaxy instance provided by my institute. Is that possible?]((https://github.com/fidelram/deepTools/wiki/Galaxy-related-FAQs#workflow2)
-* [How can I have a look at the continuous read coverages from bigWig files? Which Genome Browser do you recommend?]((https://github.com/fidelram/deepTools/wiki/Galaxy-related-FAQs#browser)
-* [What is the best way to integrate the deepTools results with other downstream analyses (outside of Galaxy)?]((https://github.com/fidelram/deepTools/wiki/Galaxy-related-FAQs#integrate)
-* [How can I determine basic parameters of a BAM file?]((https://github.com/fidelram/deepTools/wiki/Galaxy-related-FAQs#BAMparams)
+* [I've reached my quota - what can I do to save some space?](https://github.com/fidelram/deepTools/wiki/Galaxy-related-FAQs#quota)
+* [Copying from one history to another doesn't work for me - the data set simply doesn't show up in the target history!](https://github.com/fidelram/deepTools/wiki/Galaxy-related-FAQs#refresh)
+* [How can I use a published workflow within deepTools Galaxy?](https://github.com/fidelram/deepTools/wiki/Galaxy-related-FAQs#workflow)
+* [I would like to use one of your workflows - not in the deepTools Galaxy, but in the local Galaxy instance provided by my institute. Is that possible?](https://github.com/fidelram/deepTools/wiki/Galaxy-related-FAQs#workflow2)
+* [How can I have a look at the continuous read coverages from bigWig files? Which Genome Browser do you recommend?](https://github.com/fidelram/deepTools/wiki/Galaxy-related-FAQs#browser)
+* [What is the best way to integrate the deepTools results with other downstream analyses (outside of Galaxy)?](https://github.com/fidelram/deepTools/wiki/Galaxy-related-FAQs#integrate)
+* [How can I determine basic parameters of a BAM file?](https://github.com/fidelram/deepTools/wiki/Galaxy-related-FAQs#BAMparams)
 
 ###### [Go to the general Galaxy help page](https://github.com/fidelram/deepTools/wiki/Galaxy)
 
