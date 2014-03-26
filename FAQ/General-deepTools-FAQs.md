@@ -136,6 +136,7 @@ faToTwoBit (available for different platforms from [here](http://hgdownload.cse.
 [MACS]: http://www.ncbi.nlm.nih.gov/pubmed/22936215 "How to use MACS, Nature Protocols"
 [CCAT]: http://www.ncbi.nlm.nih.gov/pubmed/20371496 "CCAT original publication"
 [SICER]: http://bioinformatics.oxfordjournals.org/content/25/15/1952.full "SICER original publication"
+[bowtie2]: http://bowtie-bio.sourceforge.net/bowtie2/index.shtml "bowtie2 - one of the most popular read alignment programs"
 
 [Galaxy]: http://galaxyproject.org/ "General Galaxy platform from Penn State"
 [GEO]: http://www.ncbi.nlm.nih.gov/geo/ "GEO database"
@@ -156,4 +157,3 @@ faToTwoBit (available for different platforms from [here](http://hgdownload.cse.
 [bin]: https://github.com/fidelram/deepTools/wiki/Glossary#terminology "typically a small region of the genome, used to 'store' a score; created by artificially dividing the genome"
 [read]: https://github.com/fidelram/deepTools/wiki/Glossary#terminology "the DNA piece that was actually sequenced  ("read") by the sequencing machine (usually between 30 to 100 bp long, depending on the read-length of the sequencing protocol)" 
 [input]: https://github.com/fidelram/deepTools/wiki/Glossary#terminology "confusing, albeit commonly used name for the 'no-antibody' control sample for ChIP experiments"
-
