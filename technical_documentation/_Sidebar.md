@@ -2,19 +2,19 @@
 
 [**INSTALLING deepTools:**](https://github.com/fidelram/deepTools/wiki/Installing-deepTools)
 
-* [Galaxy installation](Installing-deepTools#wiki-galaxy)
-* [Installation from source](Installing-deepTools#wiki-linux)
-* [Installation on a Mac](Installing-deepTools#wiki-mac)
-* [Troubleshooting](Installing-deepTools#wiki-trouble)
+* [Galaxy installation](https://github.com/fidelram/deepTools/wiki/Installing-deepTools#wiki-galaxy)
+* [Installation from source](https://github.com/fidelram/deepTools/wiki/Installing-deepTools#wiki-linux)
+* [Installation on a Mac](https://github.com/fidelram/deepTools/wiki/Installing-deepTools#wiki-mac)
+* [Troubleshooting](https://github.com/fidelram/deepTools/wiki/Installing-deepTools#wiki-trouble)
 
 **deepTools USAGE**:
 
-* [**All command line options**](All-command-line-options)
+* [**All command line options**](https://github.com/fidelram/deepTools/wiki/All-command-line-options)
   * [bamCorrelate options](https://github.com/fidelram/deepTools/wiki/All-command-line-options/wiki#bamCorrelate)
   * [bamFingerprint options](https://github.com/fidelram/deepTools/wiki/All-command-line-options/wiki#bamFingerprint)
   * [bamCoverage options](https://github.com/fidelram/deepTools/wiki/All-command-line-options/wiki#bamCoverage)
   * [bamCompare options](https://github.com/fidelram/deepTools/wiki/All-command-line-options/wiki#bamCompare)
-  * [computeMatrix options]((https://github.com/fidelram/deepTools/wiki/All-command-line-options/wiki#computeMatrix)
+  * [computeMatrix options](https://github.com/fidelram/deepTools/wiki/All-command-line-options/wiki#computeMatrix)
 
-[FAQ](FAQ) || [Glossary](Glossary)
+[FAQ](https://github.com/fidelram/deepTools/wiki/FAQ) || [Glossary](https://github.com/fidelram/deepTools/wiki/Glossary)
 [Tool details](https://github.com/fidelram/deepTools/wiki/Tools-details)
