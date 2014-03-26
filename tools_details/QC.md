@@ -164,3 +164,5 @@ We chose these examples to show you how the nature of the ChIP signal (narrow an
 [input]: https://github.com/fidelram/deepTools/wiki/Glossary#terminology "confusing, albeit commonly used name for the 'no-antibody' control sample for ChIP experiments"
 [bowtie2]: http://bowtie-bio.sourceforge.net/bowtie2/index.shtml "a popular read alignment program"
 
+[Benjamini and Speed]: http://nar.oxfordjournals.org/content/40/10/e72 "Nucleic Acids Research (2012)"
+[Diaz et al.]: http://www.degruyter.com/view/j/sagmb.2012.11.issue-3/1544-6115.1750/1544-6115.1750.xml "Stat. Appl. Gen. Mol. Biol. (2012)"
