@@ -16,7 +16,7 @@ The tool splits genomes into bins of a given length, which are definded by start
 #### Important parameters
 bamCorrelate has 2 modes: _bins_ and _BED-file_
 
-In _bins_ mode, the correlation is computed based on bins of equal length, which consecutively cover  the entire genome, virtually (discarding the usually shortened last bin of each chromosome). The number of bins automatically results from the overall genome size divided by the bin length (10k bp by default). It may therefore vary depending on the selected bin size and data set. The _bins_ mode is useful to assess the overall similarity of BAM files.
+In _bins_ mode, the correlation is computed based on bins of equal length, which consecutively cover  the entire genome, virtually (discarding the usually shortened last bin of each chromosome). The number of bins automatically results from the overall genome size divided by the bin length (10k bp by default). It may therefore vary depending on the selected bin size and data set. The _bins_ mode is useful to assess the overall similarity of [BAM][] files.
 
 In _BED-file_ mode, the user has to supply a list of genomic regions in [BED][] format in addition to the BAM files. bamCorrelate subsequently uses this list to compare the [read][] coverages for these regions only. This can be used, for example, to compare ChIP-seq coverages of two different samples for a set of peak regions.
 
@@ -30,7 +30,7 @@ For an overview of all the available command line options, go [here](https://git
 
 #### Example Figures
 
-Here is the result of running bamCorrelate. We supplied 4 [BAM][] files that were generated from 2 patients - for each patient, there is an control (called "input") and a ChIP-seq sample (from [GSE32222](http://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE32222 "GEO series")).
+Here is the result of running bamCorrelate. We supplied 4 [BAM][] files that were generated from 2 patients - for each patient, there is an control (called "[input][]") and a ChIP-seq sample (from [GSE32222](http://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE32222 "GEO series")).
  
 <a href="https://raw.github.com/fidelram/deepTools/master/examples/QC_bamCorrelate_humanSamples.png" target="_blank">
      <img src="https://raw.github.com/fidelram/deepTools/master/examples/QC_bamCorrelate_humanSamples.png" Title="bamCorrelate result" />
