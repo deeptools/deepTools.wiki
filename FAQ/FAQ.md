@@ -11,14 +11,16 @@ Here, we are collecting issues we have encountered over the time. Feel free to c
 * [When should I use bamCoverage, when bamCompare?](https://github.com/fidelram/deepTools/wiki/General-deepTools-FAQs#bamCompare_vs_bamCoverage)
 
 ###### Heatmapper
+* [How does computeMatrix handle overlapping genome regions?](https://github.com/fidelram/deepTools/wiki/General-deepTools-FAQs#compMatrix_overlap)
 * [How can I increase the resolution of the heatmap?](https://github.com/fidelram/deepTools/wiki/General-deepTools-FAQs#hmresolution)
 * [How can I change the automatic labels of the clusters in a kmeans clustered heatmap?](https://github.com/fidelram/deepTools/wiki/General-deepTools-FAQs#hmlabels)
 
 ###### External data
+* [What do I have to pay attention to when working with a draft version of a genome?](https://github.com/fidelram/deepTools/wiki/General-deepTools-FAQ#draftGenome)
 * [How do I calculate the effective genome size for an organism that's not in your list?](https://github.com/fidelram/deepTools/wiki/General-deepTools-FAQs#effGenomeSize)
 * [Where can I download the 2bit genome files required for computeGCbias?](https://github.com/fidelram/deepTools/wiki/General-deepTools-FAQs#2bit)
 
-#### [Galaxy-related questions|Galaxy-related-FAQs](https://github.com/fidelram/deepTools/wiki/Galaxy-related-FAQs)
+#### [Galaxy-related questions](https://github.com/fidelram/deepTools/wiki/Galaxy-related-FAQs)
 * [I've reached my quota - what can I do to save some space?](https://github.com/fidelram/deepTools/wiki/Galaxy-related-FAQs#quota)
 * [Copying from one history to another doesn't work for me - the data set simply doesn't show up in the target history!](https://github.com/fidelram/deepTools/wiki/Galaxy-related-FAQs#refresh)
 * [How can I use a published workflow within deepTools Galaxy?](https://github.com/fidelram/deepTools/wiki/Galaxy-related-FAQs#workflow)
