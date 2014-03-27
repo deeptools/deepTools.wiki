@@ -15,13 +15,15 @@
 <a name="hmDNase"></a>
 ## DNase accessibility at enhancers in murine ES cells
 
+The following image demonstrates that enhancer regions are typically small stretches of highly accessible chromatin. 
+
 <a href="https://raw.github.com/fidelram/deepTools/master/gallery/hm_DNase.png"><img src="https://raw.github.com/fidelram/deepTools/master/gallery/hm_DNase.png"/ Title="Heatmap of TATA scores around mouse gene TSS"></a> 
 
 | Fast Facts | |
 |---|----|
 | computeMatrix mode| reference-point |
-| regions file | [BED][] file with typical enhancer regions from [Whyte et al., 2013][] |
-| signal file | [bigWig][] file with DNase signal [from UCSC][] |
+| regions file | [BED][] file with typical enhancer regions from [Whyte et al., 2013][], you can download it [here](https://raw.github.com/fidelram/deepTools/master/gallery/Whyte_TypicalEnhancers_ESC.bed) |
+| signal file | [bigWig][] file with DNase signal [from UCSC][] (wgEncodeUwDnaseEscj7S129ME0SigRep1.bw) |
 | heatmap cosmetics | labels, titles, color for missing data was set to white, heatmap height |
 
 #### Command
