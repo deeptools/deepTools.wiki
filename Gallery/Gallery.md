@@ -24,7 +24,7 @@ The following image demonstrates that enhancer regions are typically small stret
 | computeMatrix mode| reference-point |
 | regions file | [BED][] file with typical enhancer regions from [Whyte et al., 2013][] (download [here](https://raw.github.com/fidelram/deepTools/master/gallery/Whyte_TypicalEnhancers_ESC.bed)) |
 | signal file | [bigWig][] file with [DNase signal from UCSC][] |
-| heatmap cosmetics | labels, titles, color for missing data was set to white, heatmap height |
+| heatmap cosmetics | labels, titles, heatmap height |
 
 #### Command
 ```
@@ -44,22 +44,48 @@ $ deepTools-1.5.7/bin/heatmapper \
  --plotTitle 'DNase signal' \
 ```
 
-
-
 <a name="hmTATA"></a>
 ## TATA
 
 <a href="https://raw.github.com/fidelram/deepTools/master/gallery/hm_TATA.png"><img src="https://raw.github.com/fidelram/deepTools/master/gallery/hm_TATA.png"/ Title="Heatmap of TATA scores around mouse gene TSS"></a> 
 
+| Fast Facts | |
+|---|----|
+| computeMatrix mode| reference-point |
+| regions file | [BED][] file with all mouse genes (from UCSC table browser) |
+| signal file | [bigWig][] file of TATA psem scores |
+| heatmap cosmetics | color scheme, labels, titles, color for missing data was set to grey, heatmap height |
+
 <a name="hmGC"></a>
 ## GC content
+
+<a href="https://raw.github.com/fidelram/deepTools/master/gallery/hm_GC.png"><img src="https://raw.github.com/fidelram/deepTools/master/gallery/hm_GC.png"/ Title="Heatmaps of GCcontent for fly and mouse genes"></a> 
+
+| Fast Facts | |
+|---|----|
+| computeMatrix mode| scale-regions |
+| regions files | [BED][] files with mouse and fly genes (from UCSC table browser) |
+| signal file | [bigWig][] files with GC content |
+| heatmap cosmetics | color scheme, labels, titles, color for missing data was set to white, heatmap height |
+
 
 <a name="hmCpG"></a>
 ## CpG methylation
 
+<a href="https://raw.github.com/fidelram/deepTools/master/gallery/hm_CpG.png"><img src="https://raw.github.com/fidelram/deepTools/master/gallery/hm_CpG.png"/ Title="Heatmaps CpG methylation percentages around the TSS of ESC-active genes"></a> 
+
+| Fast Facts | |
+|---|----|
+| computeMatrix mode| rerence-point |
+| regions files | [BED][] file mouse genes expressed in ES cells |
+| signal file | [bigWig][] files with fraction of methylated cytosins (from [Stadler et al., 2011][]) |
+| heatmap cosmetics | color scheme, labels, titles, color for missing data was set to customized color, y-axis of profiles were changed, heatmap height |
+
+
 ------------------------------------
 [Whyte et al., 2013]: http://dx.doi.org/10.1016/j.cell.2013.03.035 "Master Transcription Factors and Mediator Establish Super-Enhancers at Key Cell Identity Genes"
 [DNase signal from UCSC]: http://hgdownload.cse.ucsc.edu/goldenPath/mm9/encodeDCC/wgEncodeUwDnase/wgEncodeUwDnaseEscj7S129ME0SigRep1.bigWig "download DNase sample from UCSC"
+[Stadler et al., 2011]:  http://dx.doi.org/10.1038/nature10716 "DNA-binding factors shape the mouse methylome at distal regulatory regions"
 
 [bamCorrelate]: https://github.com/fidelram/deepTools/wiki/QC
 [bamFingerprint]: https://github.com/fidelram/deepTools/wiki/QC
