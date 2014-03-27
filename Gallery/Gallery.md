@@ -54,7 +54,28 @@ $ deepTools-1.5.7/bin/heatmapper \
 | computeMatrix mode| reference-point |
 | regions file | [BED][] file with all mouse genes (from UCSC table browser) |
 | signal file | [bigWig][] file of TATA psem scores |
-| heatmap cosmetics | color scheme, labels, titles, color for missing data was set to grey, heatmap height |
+| heatmap cosmetics | color scheme, labels, titles, color for missing data was set to grey, heatmap height, regions sorted ascendingly, only showing heatmap + colorbar |
+
+The [bigWig][] file of motif scores was generated using the [TRAP][] suite.
+
+```
+$ deepTools-1.5.7/bin/computeMatrix reference-point \
+ -S TATA_01_pssm.bw \
+ -R RefSeq_genes.bed \
+ --referencePoint TSS \
+ -a 100 -b 100 \
+ --binSize 5 \
+
+$ deepTools-1.5.7/bin/heatmapper \
+ -m matrix_Genes_TATA.tab.gz  \
+ -out hm_allGenes_TATA.png \
+ --colorMap hot_r \
+ --missingDataColor .4 \
+ --heatmapHeight 7 \
+ --plotTitle 'TATA motif' \
+ --whatToShow 'heatmap and colorbar' \
+ --sortRegions ascend
+```
 
 <a name="hmGC"></a>
 ## GC content
@@ -68,24 +89,81 @@ $ deepTools-1.5.7/bin/heatmapper \
 | signal file | [bigWig][] files with GC content |
 | heatmap cosmetics | color scheme, labels, titles, color for missing data was set to white, heatmap height |
 
+Fly and mouse genes were scaled to different sizes due to the different median sizes of the two species' genes (genes of *D.melanogaster* contain much fewer introns and are considerably shorter than mammalian genes). Thus, computeMatrix had to be run with slightly different parameters while the heatmapper commands were virtually identical (except for the labels).
+```
+$ deepTools-1.5.7/bin/computeMatrix scale-regions \
+ -S GCcontent_Mm9_50_5.bw \
+ -R RefSeq_genes_uniqNM.bed \
+ -bs 50 
+ -m 10000 -b 3000 -a 3000 \ 
+ -out matrix_GCcont_Mm9_scaledGenes.tab.gz \
+ --skipZeros \
+ --missingDataAsZero  
+
+$ deepTools-1.5.7/bin/computeMatrix scale-regions \
+ -S GCcontent_Dm3_50_5.bw \
+ -R Dm530.genes.bed \ 
+ -bs 50
+ -m 3000 -b 1000 -a 1000 \
+ -out matrix_GCcont_Dm3_scaledGenes.tab.gz \
+ --skipZeros --missingDataAsZero
+
+$ deepTools-1.5.7/bin/heatmapper \
+ -m matrix_GCcont_Dm3_scaledGenes.tab.gz \
+ -out hm_GCcont_Dm3_scaledGenes.png \
+ --colorMap YlGnBu \
+ --regionsLabel 'fly genes' \
+ --heatmapHeight 15 \
+ --plotTitle 'GC content fly' &
+
+$ deepTools-1.5.7/bin/heatmapper \
+ -m matrix_GCcont_Mm9_scaledGenes.tab.gz \
+ -out hm_GCcont_Mm9_scaledGenes.png \
+ --colorMap YlGnBu \
+ --regionsLabel 'mouse genes' \
+ --heatmapHeight 15 \
+ --plotTitle 'GC content mouse' &
+```
+
 
 <a name="hmCpG"></a>
-## CpG methylation
+## Visualizing CpG methylation around murine transcription start sites in two different cell types
+
 
 <a href="https://raw.github.com/fidelram/deepTools/master/gallery/hm_CpG.png"><img src="https://raw.github.com/fidelram/deepTools/master/gallery/hm_CpG.png"/ Title="Heatmaps CpG methylation percentages around the TSS of ESC-active genes"></a> 
 
 | Fast Facts | |
 |---|----|
-| computeMatrix mode| rerence-point |
+| computeMatrix mode| reference-point |
 | regions files | [BED][] file mouse genes expressed in ES cells |
 | signal file | [bigWig][] files with fraction of methylated cytosins (from [Stadler et al., 2011][]) |
 | heatmap cosmetics | color scheme, labels, titles, color for missing data was set to customized color, y-axis of profiles were changed, heatmap height |
 
+The commands for the bigWig files from the ES cell and NP cell sample were the same:
 
+```
+$ deepTools-1.5.7/bin/computeMatrix reference-point \
+ -S GSE30202_ES_CpGmeth.bw \
+ -R activeGenes_ESConly.bed \
+ --referencePoint TSS \
+ -a 2000 -b 2000 \
+ -out matrix_Genes_ES_CpGmeth.tab.gz
+
+$ deepTools-1.5.7/bin/heatmapper \
+ -m matrix_Genes_ES_CpGmeth.tab.gz \
+ -out hm_activeESCGenes_CpG_ES_indSort.png \
+ --colorMap jet \
+ --missingDataColor "#FFF6EB" \
+ --heatmapHeight 15 \
+ --yMin 0 --yMax 100 \
+ --plotTitle 'ES cells' \
+ --regionsLabel 'genes active in ESC' 
+```
 ------------------------------------
 [Whyte et al., 2013]: http://dx.doi.org/10.1016/j.cell.2013.03.035 "Master Transcription Factors and Mediator Establish Super-Enhancers at Key Cell Identity Genes"
 [DNase signal from UCSC]: http://hgdownload.cse.ucsc.edu/goldenPath/mm9/encodeDCC/wgEncodeUwDnase/wgEncodeUwDnaseEscj7S129ME0SigRep1.bigWig "download DNase sample from UCSC"
 [Stadler et al., 2011]:  http://dx.doi.org/10.1038/nature10716 "DNA-binding factors shape the mouse methylome at distal regulatory regions"
+[TRAP]: http://www.mybiosoftware.com/sequence-analysis/3894 "Transcription Factor Affinity Prediction"
 
 [bamCorrelate]: https://github.com/fidelram/deepTools/wiki/QC
 [bamFingerprint]: https://github.com/fidelram/deepTools/wiki/QC
