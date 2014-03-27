@@ -15,15 +15,15 @@
 <a name="hmDNase"></a>
 ## DNase accessibility at enhancers in murine ES cells
 
-The following image demonstrates that enhancer regions are typically small stretches of highly accessible chromatin. 
+The following image demonstrates that enhancer regions are typically small stretches of highly accessible chromatin. Yellow and blue color tiles indicate  large numbers of reads that were sequenced, black spots indicate missing data points. An appropriate labeling of the y-axis was neglected.
 
 <a href="https://raw.github.com/fidelram/deepTools/master/gallery/hm_DNase.png"><img src="https://raw.github.com/fidelram/deepTools/master/gallery/hm_DNase.png"/ Title="Heatmap of TATA scores around mouse gene TSS"></a> 
 
 | Fast Facts | |
 |---|----|
 | computeMatrix mode| reference-point |
-| regions file | [BED][] file with typical enhancer regions from [Whyte et al., 2013][], you can download it [here](https://raw.github.com/fidelram/deepTools/master/gallery/Whyte_TypicalEnhancers_ESC.bed) |
-| signal file | [bigWig][] file with DNase signal [from UCSC][] (wgEncodeUwDnaseEscj7S129ME0SigRep1.bw) |
+| regions file | [BED][] file with typical enhancer regions from [Whyte et al., 2013][] (download [here](https://raw.github.com/fidelram/deepTools/master/gallery/Whyte_TypicalEnhancers_ESC.bed)) |
+| signal file | [bigWig][] file with [DNase signal from UCSC][] |
 | heatmap cosmetics | labels, titles, color for missing data was set to white, heatmap height |
 
 #### Command
@@ -59,7 +59,7 @@ $ deepTools-1.5.7/bin/heatmapper \
 
 ------------------------------------
 [Whyte et al., 2013]: http://dx.doi.org/10.1016/j.cell.2013.03.035 "Master Transcription Factors and Mediator Establish Super-Enhancers at Key Cell Identity Genes"
-[from UCSC]: http://hgdownload.cse.ucsc.edu/goldenPath/mm9/encodeDCC/wgEncodeUwDgf/ "download page for various mouse data sets stored at UCSC"
+[DNase signal from UCSC]: http://hgdownload.cse.ucsc.edu/goldenPath/mm9/encodeDCC/wgEncodeUwDnase/wgEncodeUwDnaseEscj7S129ME0SigRep1.bigWig "download DNase sample from UCSC"
 
 [bamCorrelate]: https://github.com/fidelram/deepTools/wiki/QC
 [bamFingerprint]: https://github.com/fidelram/deepTools/wiki/QC
