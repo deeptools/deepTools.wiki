@@ -48,10 +48,12 @@ $ deepTools-1.5.7/bin/heatmapper \
 <a name="hmTATA"></a>
 ## TATA box enrichments around the TSS of mouse genes
 
-Using the [TRAP][] suite, we produced a bigWig file that contained TRAP scores for the well-known TATA box motif along the mouse genome (note that the heatmap shows _all_ mouse RefSeq genes, so ca. 15,000 genes!). The TRAP score is a measure for strength of a protein-DNA interaction at a given DNA sequence. The higher the score, the closer the motif is to the consensus motif sequence. The following heatmap demonstrates that:
+Using the [TRAP][] suite, we produced a bigWig file that contained TRAP scores for the well-known TATA box motif along the mouse genome. The TRAP score is a measure for the strength of a protein-DNA interaction at a given DNA sequence; the higher the score, the closer the motif is to the consensus motif sequence. The following heatmap demonstrates that:
 * TATA-like motifs occur quite frequently
 * there is an obvious clustering of TATA motifs slightly upstream of the TSS of many mouse genes
 * there are many genes that do not contain TATA-like motifs at their promoter
+
+Note that the heatmap shows _all_ mouse RefSeq genes, so ca. 15,000 genes!
 
 <a href="https://raw.github.com/fidelram/deepTools/master/gallery/hm_TATApsem.png"><img src="https://raw.github.com/fidelram/deepTools/master/gallery/hm_TATApsem.png"/ Title="Heatmap of TATA scores around mouse gene TSS" width="400"></a>
 
