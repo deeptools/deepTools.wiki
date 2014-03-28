@@ -11,7 +11,9 @@
 </div>
 
 ----------------------------------------------
+> If you have a nice deepTools plot that you'd like to share, we'd be happy to ad it to our Gallery! Just send us an email: deeptools@googlegroups.com 
 
+----------------------------------------------
 <a name="hmDNase"></a>
 ## DNase accessibility at enhancers in murine ES cells
 
