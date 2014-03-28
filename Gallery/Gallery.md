@@ -6,7 +6,7 @@
 
 <a href="https://github.com/fidelram/deepTools/wiki/Gallery#hmGC"><img src="https://raw.github.com/fidelram/deepTools/master/gallery/hm_GC_thumb.png"/ Title="GC content for fly and mouse genes"></a>
 
-<a href="https://github.com/fidelram/deepTools/wiki/Gallery#CpG"><img src="https://raw.github.com/fidelram/deepTools/master/gallery/hm_CpG_thumb.png"/ Title="GC content for fly and mouse genes"></a>
+<a href="https://github.com/fidelram/deepTools/wiki/Gallery#hmCpG"><img src="https://raw.github.com/fidelram/deepTools/master/gallery/hm_CpG_thumb.png"/ Title="GC content for fly and mouse genes"></a>
 
 </div>
 
