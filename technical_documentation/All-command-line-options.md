@@ -93,9 +93,8 @@ A typical command would like this:
     --BED myRegionsOfInterest.bed \
     --bamfiles myAlignedReads_Sample1.bam myAlignedReads_Sample2.bam \
     --plotFile correlation_plot.png \
-    --corMethod pearson
+    --corMethod spearman
     
-
 For details on bamCorrelate, see the [tool details](https://github.com/fidelram/deepTools/wiki/QC#wiki-bamcorrelate).
 
 
@@ -106,7 +105,7 @@ For details on bamCorrelate, see the [tool details](https://github.com/fidelram/
 |:----:|:----:|:----|
 |--bamfiles | FILENAMES	| List of indexed BAM files separated by space (default: None) |
 | --plotFile | FILENAME	| File name to save the file containing the heatmap of the correlation. The file ending will be used to determine the image format, for example, if correlation.pdf is provided, the heatmap will be saved in pdf format. Available file format options are: .png, .emf, .eps, .pdf and .svg. (default: None) |
-| --corMethod | {pearson, spearman}	| Choose the method for the correlation calculation (default: None) |
+| --corMethod | {spearman, pearson}	| Choose the method for the correlation calculation (default: None) |
 
 
 <a name="bamCorrelate_opt"/></a>
@@ -121,7 +120,8 @@ For details on bamCorrelate, see the [tool details](https://github.com/fidelram/
 >| Command | Expected Input | Explanation |
 |:----:|:----:|:----|
 | --binSize | INT	| Length in base pairs for a window used to sample the genome.  (default: 10000) |
-| --numberOfSamples | INT	| Number of random genome places to count reads for the correlation computation.   (default: 1000000) |
+|--distanceBetweenBins | INT | By default, bamCorrelate considers consecutive bins of the specified --binSize. However, to reduce the computation time, a larger distance between bins can by given. Larger distances result in less bins being considered. (default: 0)|
+|--doNotRemoveOutliers | |By default, bins with very large counts are removed. By setting this option outliers will not be removed. Bins with abnormally high reads counts artificially increase pearson correlation; that's why, by default, bamCorrelate tries to remove outliers using the median absolute deviation (MAD) method applying a threshold of 200 to only consider extremely large deviations from the median. Information about regions with unusually high counts can be found here: https://sites.google.com/site/anshulkundaje/projects/blacklists 
 
 | Command | Expected Input | Explanation |
 |:----:|:----:|:----|
