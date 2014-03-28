@@ -121,7 +121,7 @@ For details on bamCorrelate, see the [tool details](https://github.com/fidelram/
 |:----:|:----:|:----|
 | --binSize | INT	| Length in base pairs for a window used to sample the genome.  (default: 10000) |
 |--distanceBetweenBins | INT | By default, bamCorrelate considers consecutive bins of the specified --binSize. However, to reduce the computation time, a larger distance between bins can by given. Larger distances result in less bins being considered. (default: 0)|
-|--doNotRemoveOutliers | |By default, bins with very large counts are removed. By setting this option outliers will not be removed. Bins with abnormally high reads counts artificially increase pearson correlation; that's why, by default, bamCorrelate tries to remove outliers using the median absolute deviation (MAD) method applying a threshold of 200 to only consider extremely large deviations from the median. Information about regions with unusually high counts can be found here: https://sites.google.com/site/anshulkundaje/projects/blacklists 
+|--doNotRemoveOutliers | |By default, bins with very large counts are removed. By setting this option outliers will not be removed. Bins with abnormally high reads counts artificially increase pearson correlation; that's why, by default, bamCorrelate tries to remove outliers using the median absolute deviation ([MAD][]) method applying a threshold of 200 to only consider extremely large deviations from the median. [ENCODE blacklist][] page contains useful information about regions with unusually high counts.
 
 | Command | Expected Input | Explanation |
 |:----:|:----:|:----|
@@ -419,3 +419,5 @@ For details on the differences between the two modes, please check the tool deta
 [heatmapper]: https://github.com/fidelram/deepTools/wiki/Visualizations#wiki-heatmapper "leave the options page, go to the tool description of heatmapper" 
 [profiler]: https://github.com/fidelram/deepTools/wiki/Visualizations#wiki-profiler "leave the options page, go to the tool description of profiler" 
 [computeMatrix]: https://github.com/fidelram/deepTools/wiki/Visualizations#wiki-computeMatrix "leave the options page, go to the tool description of computeMatrix"
+[MAD]: http://en.wikipedia.org/wiki/Median_absolute_deviation
+[ENCODE blacklist]: https://sites.google.com/site/anshulkundaje/projects/blacklists
