@@ -1,4 +1,4 @@
-
+<a name="pageTop"></a>
 <div style="text-align: center">
 <a href="https://github.com/fidelram/deepTools/wiki/Gallery#hmDNase"><img src="https://raw.github.com/fidelram/deepTools/master/gallery/hm_DNase_thumb.png"/ Title="DNase signal for mouse enhancers"></a>
 
@@ -15,9 +15,9 @@
 <a name="hmDNase"></a>
 ## DNase accessibility at enhancers in murine ES cells
 
-The following image demonstrates that enhancer regions are typically small stretches of highly accessible chromatin. Yellow and blue color tiles indicate  large numbers of reads that were sequenced, black spots indicate missing data points. An appropriate labeling of the y-axis was neglected.
+The following image demonstrates that enhancer regions are typically small stretches of highly accessible chromatin (more information on enhancers can be found, for example, [here](http://dx.doi.org/doi:10.1038/nature07829)). In the heatmap, yellow and blue color tiles indicate  large numbers of reads that were sequenced (which is indicative of open chromatin), black spots indicate missing data points. An appropriate labeling of the y-axis was neglected.
 
-<a href="https://raw.github.com/fidelram/deepTools/master/gallery/hm_DNase.png"><img src="https://raw.github.com/fidelram/deepTools/master/gallery/hm_DNase.png"/ Title="Heatmap of TATA scores around mouse gene TSS"></a> 
+<a href="https://raw.github.com/fidelram/deepTools/master/gallery/hm_DNase.png"><img src="https://raw.github.com/fidelram/deepTools/master/gallery/hm_DNase.png"/ Title="Heatmap of TATA scores around mouse gene TSS"  width="400"></a> 
 
 | Fast Facts | |
 |---|----|
@@ -43,11 +43,12 @@ $ deepTools-1.5.7/bin/heatmapper \
  --regionsLabel enhancers \
  --plotTitle 'DNase signal' \
 ```
+[go to top][]
 
 <a name="hmTATA"></a>
 ## TATA
 
-<a href="https://raw.github.com/fidelram/deepTools/master/gallery/hm_TATA.png"><img src="https://raw.github.com/fidelram/deepTools/master/gallery/hm_TATA.png"/ Title="Heatmap of TATA scores around mouse gene TSS"></a> 
+<a href="https://raw.github.com/fidelram/deepTools/master/gallery/hm_TATA.png"><img src="https://raw.github.com/fidelram/deepTools/master/gallery/hm_TATA.png"/ Title="Heatmap of TATA scores around mouse gene TSS" width="400"></a>
 
 | Fast Facts | |
 |---|----|
@@ -76,11 +77,16 @@ $ deepTools-1.5.7/bin/heatmapper \
  --whatToShow 'heatmap and colorbar' \
  --sortRegions ascend
 ```
+[go to top][]
 
 <a name="hmGC"></a>
-## GC content
+## Visualizing the GC content for mouse and fly genes
 
-<a href="https://raw.github.com/fidelram/deepTools/master/gallery/hm_GC.png"><img src="https://raw.github.com/fidelram/deepTools/master/gallery/hm_GC.png"/ Title="Heatmaps of GCcontent for fly and mouse genes"></a> 
+It is well known that different species have different genome GC contents. Here, we used two bigWig files where the GC content was calculated for 50 bp windows along the genome of mice and flies and visualized the scores for gene regions. You can find the bigWig files in our [Galaxy's data library](http://deeptools.ie-freiburg.mpg.de/library).
+
+The images nicely illustrate the completely opposite GC distributions in flies and mice: while the gene starts of mammalian genomes are enriched for CpGs, fly promoters show depletion of GC content.
+
+<a href="https://raw.github.com/fidelram/deepTools/master/gallery/hm_GC.png"><img src="https://raw.github.com/fidelram/deepTools/master/gallery/hm_GC.png"/ Title="Heatmaps of GCcontent for fly and mouse genes"  width="400"></a> 
 
 | Fast Facts | |
 |---|----|
@@ -124,13 +130,17 @@ $ deepTools-1.5.7/bin/heatmapper \
  --heatmapHeight 15 \
  --plotTitle 'GC content mouse' &
 ```
-
+[go to top][]
 
 <a name="hmCpG"></a>
-## Visualizing CpG methylation around murine transcription start sites in two different cell types
+## CpG methylation around murine transcription start sites in two different cell types
 
+In addition to the methylation of histone tails, the cytosine of DNA itself can also be methylated (for more information on CpG methylation, read [here][http://www.nature.com/scitable/topicpage/the-role-of-methylation-in-gene-expression-1070]). In mammalian genomes, roughly 80% of CpG occurrences are methylated except for gene promoters that need to be kept unmethylated to show full transcriptional activity. In the following heatmaps, we used genes that were determined to be expressed primarily in ES cells and checked the percentages of methylated cytosines around their transcription start sites. The blue signal indicates that very few methylated cytosines are found. When you compare the CpG methylation signal between ES cells and NP cells, you can see that the majority of genes remains unmethylated, but the general amount of CpG methylation around the TSSs increases as indicated by the stronger red signal and the slight elevation in the summary plot. 
 
-<a href="https://raw.github.com/fidelram/deepTools/master/gallery/hm_CpG.png"><img src="https://raw.github.com/fidelram/deepTools/master/gallery/hm_CpG.png"/ Title="Heatmaps CpG methylation percentages around the TSS of ESC-active genes"></a> 
+DNA methyltransferases
+70-80% CpG cytosines are methylated
+generally CpGs occur less frequently than expected which has been proposed to be an evolutionary response to the increased risk of spontaenous deamination (which will produce a thymine in place of a )
+<a href="https://raw.github.com/fidelram/deepTools/master/gallery/hm_CpG.png"><img src="https://raw.github.com/fidelram/deepTools/master/gallery/hm_CpG.png"/ Title="Heatmaps CpG methylation percentages around the TSS of ESC-active genes"  width="400"></a> 
 
 | Fast Facts | |
 |---|----|
@@ -159,12 +169,14 @@ $ deepTools-1.5.7/bin/heatmapper \
  --plotTitle 'ES cells' \
  --regionsLabel 'genes active in ESC' 
 ```
+[go to top][]
 ------------------------------------
 [Whyte et al., 2013]: http://dx.doi.org/10.1016/j.cell.2013.03.035 "Master Transcription Factors and Mediator Establish Super-Enhancers at Key Cell Identity Genes"
 [DNase signal from UCSC]: http://hgdownload.cse.ucsc.edu/goldenPath/mm9/encodeDCC/wgEncodeUwDnase/wgEncodeUwDnaseEscj7S129ME0SigRep1.bigWig "download DNase sample from UCSC"
 [Stadler et al., 2011]:  http://dx.doi.org/10.1038/nature10716 "DNA-binding factors shape the mouse methylome at distal regulatory regions"
 [TRAP]: http://www.mybiosoftware.com/sequence-analysis/3894 "Transcription Factor Affinity Prediction"
 
+[go to top]: https://github.com/fidelram/deepTools/wiki/Gallery#pageTop
 [bamCorrelate]: https://github.com/fidelram/deepTools/wiki/QC
 [bamFingerprint]: https://github.com/fidelram/deepTools/wiki/QC
 [computeGCBias]: https://github.com/fidelram/deepTools/wiki/QC
