@@ -42,7 +42,7 @@ bamCoverage
 ------------
 
 #### What it does
-Given a BAM file, this tool generates a [bigWig][] or [bedGraph][] file of fragment or read coverages. The way the method works is by first calculating all the number of reads (either extended to match the fragment length or not) that overlap each bin in the genome. Bins with zero counts are skipped, i.e. not added to the output file. The resulting [read][] counts can be normalized using either a given scaling factor, the RPKM formula or to get a 1x depth of coverage (RPGC).
+Given a BAM file, this tool generates a [bigWig][] or [bedGraph][] file of fragment or read coverages. The way the method works is by first calculating all the number of reads (either extended to match the fragment length or not) that overlap each bin in the genome. Bins with zero counts are skipped, i.e. not added to the output file. The resulting [read][] counts can be normalized using either a given scaling factor, the RPKM formula or to get a 1x depth of coverage (RPGC). In the case of paired-end mapping each read mate is treated independently to avoid a bias when a mixture of concordant and discordant pairs is present. This means that **each end** will be extended to match the fragment length.
 
 * RPKM:
    * reads per kilobase per million reads
@@ -84,7 +84,20 @@ bamCompare
 
 ### What it does
 
-This tool compares **two** BAM files based on the number of mapped reads. To compare the BAM files, the genome is partitioned into bins of equal size, the reads are counted for each [bin][] and each BAM file and finally, a summarizing value is reported.This value can be the ratio of the number of reads per bin, the log2 of the ratio or the difference. This tool can normalize the number of reads on each BAM file using the SES method proposed by [Diaz et al.][] Normalization based on read counts is also available. If paired-end reads are present, the fragment length reported in the BAM file is used by default.
+This tool compares **two** BAM files based on the number of mapped reads. To
+compare the BAM files, the genome is partitioned into bins of equal size, then
+the number of reads found in each BAM file is counted for such [bin][]s and
+finally a summarizing value is reported. This value can be the ratio of the
+number of reads per bin, the log2 of the ratio or the difference. This tool
+can normalize the number of reads on each BAM file using the SES method
+proposed by [Diaz et al.][] Normalization based on read counts is also available. The
+output is either a [bedgraph][] or a [bigwig][] file containing the bin location and
+the resulting comparison values. By default, if reads are mated, the fragment
+length reported in the BAM file is used. In the case of paired-end mapping
+each read mate is treated independently to avoid a bias when a mixture of
+concordant and discordant pairs is present. This means that **each end** will be
+extended to match the fragment length. bamCompare only uses the common chromosomes
+between the two BAM files. The --verbose option shows the common chromosomes used. 
 
 ### output file
   + same as for bamCoverage, except that you now obtain __1__ coverage file that is based on __2__ [BAM][] files.
