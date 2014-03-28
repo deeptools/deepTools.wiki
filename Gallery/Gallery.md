@@ -2,7 +2,7 @@
 <div style="text-align: center">
 <a href="https://github.com/fidelram/deepTools/wiki/Gallery#hmDNase"><img src="https://raw.github.com/fidelram/deepTools/master/gallery/hm_DNase_thumb.png"/ Title="DNase signal for mouse enhancers"></a>
 
-<a href="https://github.com/fidelram/deepTools/wiki/Gallery#hmTATA"><img src="https://raw.github.com/fidelram/deepTools/master/gallery/hm_TATA_thumb.png"/ Title="Heatmap of TATA scores around mouse gene TSS"></a>
+<a href="https://github.com/fidelram/deepTools/wiki/Gallery#hmTATA"><img src="https://raw.github.com/fidelram/deepTools/master/gallery/hm_TATApsem_thumb.png"/ Title="Heatmap of TATA scores around mouse gene TSS"></a>
 
 <a href="https://github.com/fidelram/deepTools/wiki/Gallery#hmGC"><img src="https://raw.github.com/fidelram/deepTools/master/gallery/hm_GC_thumb.png"/ Title="GC content for fly and mouse genes"></a>
 
@@ -46,18 +46,21 @@ $ deepTools-1.5.7/bin/heatmapper \
 [go to top][]
 
 <a name="hmTATA"></a>
-## TATA
+## TATA box enrichments around the TSS of mouse genes
 
-<a href="https://raw.github.com/fidelram/deepTools/master/gallery/hm_TATA.png"><img src="https://raw.github.com/fidelram/deepTools/master/gallery/hm_TATA.png"/ Title="Heatmap of TATA scores around mouse gene TSS" width="400"></a>
+Using the [TRAP][] suite, we produced a bigWig file that contained TRAP scores for the well-known TATA box motif along the mouse genome (note that the heatmap shows _all_ mouse RefSeq genes, so ca. 15,000 genes!). The TRAP score is a measure for strength of a protein-DNA interaction at a given DNA sequence. The higher the score, the closer the motif is to the consensus motif sequence. The following heatmap demonstrates that:
+* TATA-like motifs occur quite frequently
+* there is an obvious clustering of TATA motifs slightly upstream of the TSS of many mouse genes
+* there are many genes that do not contain TATA-like motifs at their promoter
+
+<a href="https://raw.github.com/fidelram/deepTools/master/gallery/hm_TATApsem.png"><img src="https://raw.github.com/fidelram/deepTools/master/gallery/hm_TATApsem.png"/ Title="Heatmap of TATA scores around mouse gene TSS" width="400"></a>
 
 | Fast Facts | |
 |---|----|
 | computeMatrix mode| reference-point |
 | regions file | [BED][] file with all mouse genes (from UCSC table browser) |
 | signal file | [bigWig][] file of TATA psem scores |
-| heatmap cosmetics | color scheme, labels, titles, color for missing data was set to grey, heatmap height, regions sorted ascendingly, only showing heatmap + colorbar |
-
-The [bigWig][] file of motif scores was generated using the [TRAP][] suite.
+| heatmap cosmetics | color scheme, labels, titles, heatmap height, only showing heatmap + colorbar |
 
 ```
 $ deepTools-1.5.7/bin/computeMatrix reference-point \
