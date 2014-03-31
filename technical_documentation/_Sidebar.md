@@ -17,4 +17,5 @@
   * [computeMatrix options](https://github.com/fidelram/deepTools/wiki/All-command-line-options/wiki#computeMatrix)
 
 [FAQ](https://github.com/fidelram/deepTools/wiki/FAQ) || [Glossary](https://github.com/fidelram/deepTools/wiki/Glossary)
+
 [Tool details](https://github.com/fidelram/deepTools/wiki/Tools-details)
