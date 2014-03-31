@@ -39,26 +39,28 @@ For an overview of all the available command line options, go [here](https://git
 
 #### Example Figures
 
-Here is the result of running bamCorrelate. We supplied 4 [BAM][] files that were generated from 2 patients - for each patient, there is an control (called "[input][]") and a ChIP-seq sample (from [GSE32222](http://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE32222 "GEO series")).
+Here is a result of running bamCorrelate: heatmaps where the pairwise correlation coefficients are depicted by varying color intensities and are clustered using hierarchical clustering.
+
+For the two example plots below, we supplied [BAM][] files of RNA-seq data from different human cell lines that we had downloaded from the [ENCODE project](https://genome.ucsc.edu/ENCODE/dataMatrix/encodeDataMatrixHuman.html) and a list of genes from RefSeq (Note that you can supply any number of BAM files that you would like to compare. In Galaxy, you just click "Add BAM file", in the command line you simply list all files one after the other, giving meaningful names via the --label option). We then calculated the pair-wise correlations of read numbers for the different genes, once with Spearman correlation, once with Pearson correlation.
  
-<a href="https://raw.github.com/fidelram/deepTools/master/examples/QC_bamCorrelate_humanSamples.png" target="_blank">
-     <img src="https://raw.github.com/fidelram/deepTools/master/examples/QC_bamCorrelate_humanSamples.png" Title="bamCorrelate result" />
+<a href="https://raw.github.com/fidelram/deepTools/master/examples/QC_bamCorrelate_RNAseq.png" target="_blank">
+     <img src="https://raw.github.com/fidelram/deepTools/master/examples/QC_bamCorrelate_RNAseq.png" Title="bamCorrelate result for RNA-seq samples" />
 </a>
 
-You can supply any number of BAM files that you would like to compare. In Galaxy, you just click "Add BAM file", in the command line you simply list all files one after the other (you can give meaningful names via the --label option).
+As you can see, both correlation calculations more or less agree which samples are nearly identical (the replicates, indicated by 1 or 2 at the end of the label). The Spearman correlation, however, seems to be more robust and meets our expectations more closely as the two different cell types (HUVEC and IMR90) are clearly separated.
 
-This is the command that was used with the command line version:
+This is the command that was used to generate the plot on the left-hand side:
 
-    $ deepTools-1.5.2/bin/bamCorrelate bins --fragmentLength 200 \
-    --bamfiles GSM798383_SLX-1201.250.s_4.bwa.homo_sapiens_f.bam \
-    GSM798384_SLX-1881.334.s_1.bwa.homo_sapiens_f.bam \
-    GSM798406_SLX-1202.250.s_1.bwa.homo_sapiens_f.bam \
-    GSM798407_SLX-1880.337.s_8.bwa.homo_sapiens_f.bam \
-    --labels "ChIP p1" "ChIP p2" "Input p1" "Input p2" \
-    --plotFile bamCorrelate_result.pdf --corMethod pearson
+   	$ deepTools-1.5.7/bin/bamCorrelate BED-file \
+    --BED RefSeq_Genes.bed \
+    --bamfiles wgEncodeCshlLongRnaSeqImr90CellPapAlnRep1.bam wgEncodeCshlLongRnaSeqImr90CellPapAlnRep2.bam wgEncodeCshlLongRnaSeqImr90CellTotalAlnRep1.bam	wgEncodeCshlLongRnaSeqImr90CellTotalAlnRep2.bam  wgEncodeCshlLongRnaSeqHuvecCellPapAlnRep1.bam wgEncodeCshlLongRnaSeqHuvecCellPapAlnRep2.bam wgEncodeCshlLongRnaSeqHuvecCytosolPapAlnRep3.bam wgEncodeCshlLongRnaSeqHuvecCytosolPapAlnRep4.bam \
+	--labels IMR90_WC1 IMR90_WC2 IMR90_WC_totalRNA1 IMR90_WC_totalRNA2 HUVEC_WC1 HUVEC_WC2 HUVEC_Cytosol1 HUVEC_Cytosol2 \
+	--binSize 1000 --corMethod spearman -f 200 \
+    --colorMap Reds --zMin 0.5 --zMax 1 \
+	-o correlation_spearman.pdf
   
 
-Here is another example of ChIP samples for two different histone marks (the histone marks are abbreviated H3K27me3 and H3K27ac and have been shown to mark inactive and active chromatin, respectively. For our example, H3K27ac was ChIPed by the same experimentator for different cell populations while H3K27me3 was performed with the same antibody, but at different times. You can see that the correlation between the H3K27ac replicates is much higher than for the H3K27me3 samples, however, for both histone marks, the ChIP-seq experiments are more similar to each other than to the other ChIP or to the input. In fact, the signals of H3K27ac and H3K27me3 are almost not correlated at all which supports the notion that their biological function is also quite opposing.
+Here is another example, this time for ChIP-seq samples of two different histone marks (the histone marks are abbreviated H3K27me3 and H3K27ac and have been shown to mark inactive and active chromatin, respectively. For our example, H3K27ac was ChIPed by the same experimentator for different cell populations while H3K27me3 was performed with the same antibody, but at different times. You can see that the correlation between the H3K27ac replicates is much higher than for the H3K27me3 samples, however, for both histone marks, the ChIP-seq experiments are more similar to each other than to the other ChIP or to the control (the [input][] sample). In fact, the signals of H3K27ac and H3K27me3 are almost not correlated at all which supports the notion that their biological function is also quite opposing.
 
 
 <a href="https://raw.github.com/fidelram/deepTools/master/examples/QC_bamCorrelate_RoadmapData.png" target="_blank">
