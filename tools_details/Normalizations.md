@@ -32,7 +32,7 @@ correctGCbias is based on the calculations done by [computeGCbias](https://githu
 
     $ /deepTools-1.5/bin/correctGCBias --bamfile myReads.bam \
     --effectiveGenomeSize 2150570000 --genome mm9.2bit \
-    --fragmentLength 200 --GCbiasFrequenciesFile frequencies.txt \
+    --GCbiasFrequenciesFile frequencies.txt \
     --correctedFile myReads_GCcorrected.bam
 
 For more information about the individual parameters, see our page about [All command line options](https://github.com/fidelram/deepTools/wiki/All-command-line-options).
