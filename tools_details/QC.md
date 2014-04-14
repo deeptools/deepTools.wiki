@@ -8,21 +8,22 @@ The following tools will allow you to inspect your [BAM][] files more closely.
 bamCorrelate
 -------------
 
-This tool is useful to assess the overall similarity of different [BAM][] files. A typical application is to check the correlation between replicates and to identify possible sample swaps. For some cases it is also useful to test the similarity between samples, for example ChIP-seq for different transcription or histone marks that occupy similar genomic locations will appear correlated.
+This tool is useful to assess the overall similarity of different [BAM][] files. A typical application is to check the correlation between replicates or published data sets, but really, you can apply it to any inquiry that boils down to the question: "How (dis)similar are these BAM files?".
 
 #### What it does
-bamCorrelate computes the overall similarity between **two or more** BAM
-files based on [read][] coverage (number of reads) within genomic regions.
-The correlation analysis is performed for the entire genome by running
-the program in 'bins' mode, or for certain user selected regions in 'BED-file'
-mode. Pearson or Spearman methods are available to compute correlation
-coefficients. In short, Pearson is an appropriate measure for data that follows a normal distribution, while Spearman does not make this assumption and is generally less driven by outliers, but with the caveat of also being less sensitive. By default, a filtering of extreme is done, when "bins" mode is selected. 
+bamCorrelate computes the overall similarity between **two or more** BAM files based on [read][] coverage (number of reads) within genomic regions, i.e. for each *pair* of BAM files reads overlapping with the same genomic intervals are counted and the counts are correlated. The result is a table of correlation coefficients that will be visualized as a heatmap. The correlation coefficient indicates how "strong" the relationship between the two samples is and it will consist of numbers between -1 and 1. (-1 indicates perfect anticorrelation, 1 perfect correlation.) 
 
-**NOTE:** bamCorrelate usually takes a long time to finish, thus it 
-is advisable to run the tool for a tiny region (using the --region option)
-to adjust plotting parameters like colors and labels before running the
-whole computation.
+<a href="https://raw.github.com/fidelram/deepTools/master/examples/QC_bamCorrelate_intro.png" target="_blank">
+     <img src="https://raw.github.com/fidelram/deepTools/master/examples/QC_bamCorrelate_intro.png" Title="bamCorrelate result for RNA-seq samples" />
+</a>
 
+We offer two different functions for the correlation computation: Pearson or Spearman.
+
+The Pearson method measures the metric differences between samples and is therefore influenced by outliers. The Spearman method is based on rankings. If you imagine a race with 3 participants where the winner and runner-up are very close together while the third person broke his leg and comes in way, way after the first two, then Pearson would be strongly influenced by the fact that the third person had a great distance to the first ones while Spearman would only care about the fact that person 1 came in first, person 2 came in second and person 3 got the third rank.
+
+In short, Pearson is an appropriate measure for data that follows a normal distribution, while Spearman does not make this assumption and is generally less driven by outliers, but with the caveat of also being less sensitive.
+
+**NOTE:** bamCorrelate usually takes a long time to finish, thus it is advisable to run the tool for a tiny region (using the --region option) to adjust plotting parameters like colors and labels before running the whole computation.
 
 #### Important parameters
 bamCorrelate has 2 modes: _bins_ and _BED-file_

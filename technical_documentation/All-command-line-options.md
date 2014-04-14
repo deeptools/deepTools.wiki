@@ -57,10 +57,15 @@ The texts here are adjusted for readability, they might not match the help text 
 * [Optional parameters](#bamFingerprint_opt)
 * [Parameters for read processing](#bamFingerprint_proc)
 
-[**computeGCbias**](#computeGCbias)
-* [Mandatory parameters](#computeGCbias_mand)
-* [Optional parameters](#computeGCbias_opt)
-* [Output parameters](#computeGCbias_output)
+[**computeGCBias**](#computeGCBias)
+* [Mandatory parameters](#computeGCBias_mand)
+* [Optional parameters](#computeGCBias_opt)
+* [Output parameters](#computeGCBias_output)
+
+[**correctGCbias**](#correctGCbias)
+* [Mandatory parameters](#correctGCBias_mand)
+* [Optional parameters](#correctGCBias_opt)
+* [Output parameters](#correctGCBias_output)
 
 [**bamCoverage**](#bamCoverage)
 * [Mandatory parameters](#bamCoverage_mand)
@@ -79,6 +84,11 @@ The texts here are adjusted for readability, they might not match the help text 
 * [Optional parameters](#computeMatrix_opt)
 * [Output parameters](#computeMatrix_output)
 
+[**heatmapper**](#heatmapper)
+* [Mandatory parameters](#heatmapper_mand)
+* [Optional parameters](#heatmapper_opt)
+	* [Clustering options](#heatmapper_clust) 
+* [Output parameters](#heatmapper_output)
 
 ---------------------------------------------------------------------
 
@@ -119,15 +129,15 @@ For details on bamCorrelate, see the [tool details](https://github.com/fidelram/
 >##### only for _bins_ mode:
 >| Command | Expected Input | Explanation |
 |:----:|:----:|:----|
-| --binSize | INT	| Length in base pairs for a window used to sample the genome.  (default: 10000) |
-|--distanceBetweenBins | INT | By default, bamCorrelate considers consecutive bins of the specified --binSize. However, to reduce the computation time, a larger distance between bins can by given. Larger distances result in less bins being considered. (default: 0)|
+| --binSize | INTEGER	| Length in base pairs for a window used to sample the genome.  (default: 10000) |
+|--distanceBetweenBins | INTEGER | By default, bamCorrelate considers consecutive bins of the specified --binSize. However, to reduce the computation time, a larger distance between bins can by given. Larger distances result in less bins being considered. (default: 0)|
 |--doNotRemoveOutliers | |By default, bins with very large counts are removed. By setting this option outliers will not be removed. Bins with abnormally high reads counts artificially increase pearson correlation; that's why, by default, bamCorrelate tries to remove outliers using the median absolute deviation ([MAD][]) method applying a threshold of 200 to only consider extremely large deviations from the median. [ENCODE blacklist][] page contains useful information about regions with unusually high counts.
 
 | Command | Expected Input | Explanation |
 |:----:|:----:|:----|
 | --includeZeros	| | If set, then zero counts that happen for *all* BAM files are included. The default behavior is to ignore those cases (default: False) |
 | --region | CHR:START:END 	| Region of the genome to limit the operation to - this is useful when testing parameters to reduce the computing time. The format is chr:start:end, for example: --region chr10 or --region chr10:456700:891000. (default: None) |
-| --numberOfProcessors | INT 	| Number of processors to use. Type "max/2" to use half the maximum number of processors or "max" to use all available processors. (default: max/2) |
+| --numberOfProcessors | INTEGER	| Number of processors to use. Type "max/2" to use half the maximum number of processors or "max" to use all available processors. (default: max/2) |
 | --verbose| | Set to see processing messages. (default: False) |
 
 
@@ -136,10 +146,10 @@ For details on bamCorrelate, see the [tool details](https://github.com/fidelram/
 
 | Command | Expected Input | Explanation |
 |:----:|:----:|:----|
-| --fragmentLength | INT	 | Length of the average fragment size. Reads will be extended to match this length unless they are paired-end, in which case they will be extended to match the fragment length. If this value is set to the read length or smaller, the read will not be extended. *Warning* the fragment length affects the normalization to 1x (see --normalizeUsingSequencingDepth). The formula to normalize using the sequencing depth is genomeSize/(number of mapped reads * fragmentLength). *NOTE*: If the BAM files contain mated and unmated paired-end reads, unmated reads will be extended to match the --fragmentLength. (default: 200) |
+| --fragmentLength | INTEGER	 | Length of the average fragment size. Reads will be extended to match this length unless they are paired-end, in which case they will be extended to match the fragment length. If this value is set to the read length or smaller, the read will not be extended. *Warning* the fragment length affects the normalization to 1x (see --normalizeUsingSequencingDepth). The formula to normalize using the sequencing depth is genomeSize/(number of mapped reads * fragmentLength). *NOTE*: If the BAM files contain mated and unmated paired-end reads, unmated reads will be extended to match the --fragmentLength. (default: 200) |
 | --doNotExtendPairedEnds |	| If set, reads are not extended to match the fragment length reported in the BAM file, instead they will be extended to match the --fragmentLength. Default is to extend the reads if paired-end information is available. (default: False) |
 | --ignoreDuplicates	|  | If set, reads that have the same orientation and start position will be considered only once. If reads are paired, the mate position also has to coincide to ignore a read. (default: False) |
-| --minMappingQuality | INT	| If set, only reads that have a mapping quality score higher than --minMappingQuality are considered. (default: None) |
+| --minMappingQuality | INTEGER	| If set, only reads that have a mapping quality score higher than --minMappingQuality are considered. (default: None) |
 
 <a name="bamCorrelate_optOut"/></a>
 #### bamCorrelate: optional arguments concerning the output
@@ -186,12 +196,12 @@ For details on bamCorrelate, see the [tool details](https://github.com/fidelram/
 | Command | Expected Input | Explanation |
 |:----:|:----:|:---|
 | --labels | LIST	| List of labels to use in the output. If not given the file names will be used instead. Separate the labels by space. (default: None) |
-| --binSize | INT	| Length in base pairs for a window used to sample the genome. (default: 500) |
-| --fragmentLength | INT	| Length of the average fragment size. (default: 200) |
-| --numberOfSamples | INT	| Number of bins, sampled from the genome to compute the average number of reads. (default: 500000) |
+| --binSize | INTEGER	| Length in base pairs for a window used to sample the genome. (default: 500) |
+| --fragmentLength | INTEGER	| Length of the average fragment size. (default: 200) |
+| --numberOfSamples | INTEGER	| Number of bins, sampled from the genome to compute the average number of reads. (default: 500000) |
 | --skipZeros | | If set, then zero counts that happen for *all* BAM files given are ignored. This will result in a reduced number of read counts than the the specified in --numberOfSamples (default: False) |
 | --region | CHR:START:END	| Region of the genome to limit the operation to - this is useful when testing parameters to reduce the computing time. The format is chr:start:end, for example --region chr10 or --region chr10:456700:891000. (default: None) |
-| --numberOfProcessors | INT	 | Number of processors to use. Type "max/2" to use half the maximum number of processors or "max" to use all available processors. (default: max/2) |
+| --numberOfProcessors | INTEGER	 | Number of processors to use. Type "max/2" to use half the maximum number of processors or "max" to use all available processors. (default: max/2) |
 | --verbose| 	| Set to see processing messages. (default: False) |
 
 <a name="bamFingerprint_proc"/></a>
@@ -201,44 +211,77 @@ For details on bamCorrelate, see the [tool details](https://github.com/fidelram/
 |:----:|:----:|:----|
 | --doNotExtendPairedEnds |	| If set, reads are not extended to match the fragment length reported in the BAM file, instead they will be extended to match the --fragmentLength. Default is to extend the reads if paired end information is available. (default: False) |
 | --ignoreDuplicates	| | If set, reads that have the same orientation and start position will be considered only once. If reads are paired, the mate position also has to coincide to ignore a read. (default: False) |
-| --minMappingQuality | INT	| If selected and accompanied by a number, only reads that have a mapping quality score higher than the given number are considered (e.g. --minMappingQuality 10)(default: None) |
+| --minMappingQuality | INTEGER	| If selected and accompanied by a number, only reads that have a mapping quality score higher than the given number are considered (e.g. --minMappingQuality 10)(default: None) |
 
 ----------------------------------------------------------------
-<a name="computeGCbias"/></a>
-## computeGCbias
+<a name="computeGCBias"/></a>
+## computeGCBias
 
-<a name="computeGCbias_mand"/></a>
+<a name="computeGCBias_mand"/></a>
 #### Mandatory arguments
 
 | Command | Expected Input | Explanation |
 |:----:|:----:|:----|
 | --bamfile | FILENAME	| Sorted [BAM][] file. (default: None) |
-| --effectiveGenomeSize | INT	| The effective genome size is the portion of the genome that is mappable. Large fractions of the genome are stretches of NNNN that should be discarded. This value is needed to detect enriched regions that, if not discarded, can bias the results. If repetitive regions were not included in the mapping of reads, the effective genome size needs to be adjusted accordingly. Common values are: mm9: 2150570000, hg19:2451960000, dm3:121400000 and ce10:93260000. See Table 2 of [this article](http://www.plosone.org/article/info:doi/10.1371/journal.pone.0030377) or [here](http://www.nature.com/nbt/journal/v27/n1/fig_tab/nbt.1518_T1.html) for several effective genome sizes. (default: None) |
+| --effectiveGenomeSize | INTEGER	| The effective genome size is the portion of the genome that is mappable. Large fractions of the genome are stretches of NNNN that should be discarded. This value is needed to detect enriched regions that, if not discarded, can bias the results. If repetitive regions were not included in the mapping of reads, the effective genome size needs to be adjusted accordingly. Common values are: mm9: 2150570000, hg19:2451960000, dm3:121400000 and ce10:93260000. See Table 2 of [this article](http://www.plosone.org/article/info:doi/10.1371/journal.pone.0030377) or [here](http://www.nature.com/nbt/journal/v27/n1/fig_tab/nbt.1518_T1.html) for several effective genome sizes. (default: None) |
 | --genome | FILENAME | Genome in [2bit][] format. Most genomes can be found [here](http://hgdownload.cse.ucsc.edu/gbdb/). Search for the .2bit ending. Otherwise, [FASTA][] files can be converted to [2bit][] using the UCSC programm called faToTwoBit available for different plattforms at http://hgdownload.cse.ucsc.edu/admin/exe/ (default: None) |
-| --fragmentLength | INT	| Fragment length used for the sequencing. If paired-end reads are used the fragment length is computed from the [BAM][] file (default: None) |
+| --fragmentLength | INT	EGER| Fragment length used for the sequencing. If paired-end reads are used the fragment length is computed from the [BAM][] file (default: None) |
 
-<a name="computeGCbias_output"/></a>
-#### computeGCbias: output parameters
+<a name="computeGCBias_output"/></a>
+#### computeGCBias: output parameters
 
 | Command | Expected Input | Explanation |
 |:----:|:----:|:----|
 | --GCbiasFrequenciesFile | FILE	NAME | Indicate a file name where the observed and expected read frequencies per GC content can be saved in. This file will be needed to run the correctGCBias tool. This is a text file. (default: None) |
 | --plotFileFormat	| {png, emf, eps, pdf, svg} | image format type. If given, this option overrides the image format based on the plotFile ending. (default: None) |
 | --biasPlot | FILENAME	| found on the sample will be saved. (default: None) |
-| --regionSize | INT	| To plot the reads per GC over a region, the size of the region is required. By default, the region size is set to 300 bp, which is close to the standard fragment size for Illumina machines. However, if the depth of sequencing is low, a larger bin size will be required, otherwise many bins will not overlap with any read (default: 300) |
+| --regionSize | INT	EGER| To plot the reads per GC over a region, the size of the region is required. By default, the region size is set to 300 bp, which is close to the standard fragment size for Illumina machines. However, if the depth of sequencing is low, a larger bin size will be required, otherwise many bins will not overlap with any read (default: 300) |
 
-<a name="computeGCbias_opt"/></a>
-#### computeGCbias: optional arguments
+<a name="computeGCBias_opt"/></a>
+#### computeGCBias: optional arguments
 
 | Command | Expected Input | Explanation |
 |:----:|:----:|:----|
-| --sampleSize | INT	| Define how many regions in the genome should be sampled for the calculation of the read distributions. (default: 50000000) |
-| --filterOut | FILENAME	| In some cases, it will make sense to exclude certain regions from the calculation of the read distributions. To tell computeGCbias where *not* to sample, please provide the path to a BED file of regions that should be excluded. See the entry on [computeGCbias](https://github.com/fidelram/deepTools/wiki/QC#computeGCbias) for further details.  (default: None) |
+| --sampleSize | INTEGER 	| Define how many regions in the genome should be sampled for the calculation of the read distributions. (default: 50000000) |
+| --filterOut | FILENAME	| In some cases, it will make sense to exclude certain regions from the calculation of the read distributions. To tell computeGCBias where *not* to sample, please provide the path to a BED file of regions that should be excluded. See the entry on [computeGCBias](https://github.com/fidelram/deepTools/wiki/QC#computeGCbias) for further details.  (default: None) |
 | --extraSampling | FILENAME | BED file containing genomic regions for which extra sampling is required because they are underrepresented in the genome. This could be regions of extreme GC contents. (default: None) |
 | --version	| show program's version number and exit | |
 | --region | CHR:START:END	| Region of the genome to limit the operation to - this is useful when testing parameters to reduce the computing time. The format is chr:start:end, for example --region chr10 or --region chr10:456700:891000. (default: None) |
-| --numberOfProcessors | INT | Number of processors to use. Type "max/2" to use half the maximum number of processors or "max" to use all available processors. (default: max/2) |
+| --numberOfProcessors | INTEGER | Number of processors to use. Type "max/2" to use half the maximum number of processors or "max" to use all available processors. (default: max/2) |
 | --verbose|	| Set to see processing messages. (default: False) |
+
+-----------------------------------------------------------------
+
+<a name="correctGCBias"/></a>
+## correctGCBias
+
+<a name="correctGCBias_mand"/></a>
+#### Mandatory arguments
+
+| Command | Expected Input | Explanation |
+|:----:|:----:|:----|
+| --bamfile | FILENAME	| Sorted [BAM][] file that whose read counts should be corrected for GCbias according to the expected GC profile of the reference genome (calculated with [computeGCBias]). (default: None) |
+| --effectiveGenomeSize | INTEGER	| The effective genome size is the portion of the genome that is mappable. Large fractions of the genome are stretches of NNNN that should be discarded. Also, if repetitive regions were not included in the mapping of reads, the effective genome size needs to be adjusted accordingly. Common values are: mm9: 2150570000, hg19:2451960000, dm3:121400000 and ce10:93260000. See Table 2 of http://www.plosone.org/article/info:doi/10. 1371/journal.pone.0030377 or http://www.nature.com/nbt /journal/v27/n1/fig_tab/nbt.1518_T1.html for several effective genome sizes. This value is needed to detect enriched regions that, if not d
+iscarded can bias the results. (default: None) |
+| --genome | FILENAME| Genome in 2bit format. Most genomes can be found [here:](http://hgdownload.cse.ucsc.edu/gbdb/). Search for the **.2bit** ending. Otherwise, fasta files can be converted to 2bit using the UCSC programm called faToTwoBit available for different plattforms at http://hgdownload.cse.ucsc.edu/admin/exe/ (default: None) |
+| --GCbiasFrequenciesFile | FILENAME	| Indicate the **output file from computeGCBias** that contains the observed and expected read frequencies per GC content. (default: None) |
+
+<a name="correctGCBias_opt"/></a>
+#### correctGCBias: optional arguments
+
+| Command | Expected Input | Explanation |
+|:----:|:----:|:----|
+| --binSize | INTEGER | If you choose to output a [bedGraph][] or [bigWig][] file instead of a [BAM][] file, then here is the place to define the size of the genomic [bin][]s (in bp) for which the overlapping reads should be counted. The information about the fragment length is stored in the frequencies table.
+| --region | CHR:START:END	| Region of the genome to limit the operation to - this is useful when testing parameters to reduce the computing time. The format is chr:start:end, for example --region chr10 or --region chr10:456700:891000. (default: None) |
+| --numberOfProcessors | INTEGER	| Number of processors to use. Type "max/2" to use half the maximum number of processors or "max" to use all available processors. (default: max/2) |
+| --verbose| | Set to see processing messages. (default: False) |
+
+<a name="correctGCBias_output"/></a>
+#### correctGCBias: output parameters
+
+| Command | Expected Input | Explanation |
+|:----:|:----:|:----|
+| --correctedFile | FILENAME	| Name of the corrected file. The ending will be used to decide the output file format. The options are ".bam", ".bw" for a [bigWig][] file, ".bg" for a [bedGraph][] file. NOTE: If you choose to output a bigWig or bedGraph file, be aware that these files will *not* be normalized for sequencing depth! If you would like to further normalize your read coverage (in addition to GC), we recommend to obtain a [BAM][] file. (default: None) |
 
 
 -----------------------------------------------------------------
@@ -271,9 +314,9 @@ For details on bamCorrelate, see the [tool details](https://github.com/fidelram/
 | --normalizeTo1x |  NUMBER	| Report read coverage normalized to 1x sequencing depth (also known as **R**eads **P**er **G**enomic Content (RPGC)). Sequencing depth is defined as: (total number of mapped reads * fragment length) / effective genome size. To use this option, the effective genome size has to be indicated after the command**. The effective genome size is the portion of the genome that is mappable. Large fractions of the genome are stretches of NNNN that should be discarded. Also, if repetitive regions were not included in the mapping of reads, the effective genome size needs to be adjusted accordingly. Common values are: mouse/mm9: 2150570000, human/hg19:2451960000, _D.melanogaster_/dm3:121400000 and _C.elegans_/ce10:93260000. See Table 2 of [this article](http://www.plosone.org/article/info:doi/10.1371/journal.pone.0030377) or [here](http://www.nature.com/nbt/journal/v27/n1/fig_tab/nbt.1518_T1.html) for several effective genome sizes. (default: None) |
 | --normalizeUsingRPKM | 	| Use Reads Per Kilobase per Million reads to normalize the number of reads per bin. The formula is: **RPKM (per bin) = number of reads per [bin][] / ( number of mapped reads ( in millions) * [bin][] length (kb) )** (default: False) |
 | --ignoreForNormalization | LIST	| A list of chromosome names separated by comma and limited by quotes, containing those chromosomes that want to be excluded for computing the normalization. For example, --ignoreForNormalization "chrX, chrM" (default: None) |
-| --binSize | INT	| Size of the bins in bp for the output of the [bigWig][]/[bedGraph][] file. (default: 50) |
+| --binSize | INTEGER	| Size of the bins in bp for the output of the [bigWig][]/[bedGraph][] file. (default: 50) |
 | --region | CHR:START:END	| Region of the genome to limit the operation to - this is useful when testing parameters to reduce the computing time. The format is chr:start:end, for example --region chr10 or --region chr10:456700:891000. (default: None) |
-| --numberOfProcessors | INT 	| Number of processors to use. Type "max/2" to use half the maximum number of processors or "max" to use all available processors. (default: max/2) |
+| --numberOfProcessors | INTEGER 	| Number of processors to use. Type "max/2" to use half the maximum number of processors or "max" to use all available processors. (default: max/2) |
 | --verbose| | Set to see processing messages. (default: False) |
 
 
@@ -282,11 +325,11 @@ For details on bamCorrelate, see the [tool details](https://github.com/fidelram/
 
 | Command | Expected Input | Explanation |
 |:----:|:----:|:----|
-| --fragmentLength | INT	| Length of the average fragment size. Reads will be extended to match this length unless they are paired- end, in which case they will be extended to match the fragment length. If this value is set to the read length or smaller, the read will not be extended. *Warning* the fragment length affects the normalization to 1x (see --normalizeUsingSequencingDepth). The formula to normalize using the sequencing depth is genomeSize/(number of mapped reads * fragmentLength). *NOTE*: If the BAM files contain mated and unmated paired-end reads, unmated reads will be extended to match the --fragmentLength. (default: 200) |
-| --smoothLength | INT	| The smooth length defines a window, larger than the binSize, to average the number of reads. For example, if the --binSize is set to 20 bp and the --smoothLength is set to 60 bp, then, for each binSize the average of it and its left and right neighbors is considered. Any value smaller than the --binSize will be ignored and no smoothing will be applied. (default: None) |
+| --fragmentLength | INTEGER	| Length of the average fragment size. Reads will be extended to match this length unless they are paired- end, in which case they will be extended to match the fragment length. If this value is set to the read length or smaller, the read will not be extended. *Warning* the fragment length affects the normalization to 1x (see --normalizeUsingSequencingDepth). The formula to normalize using the sequencing depth is genomeSize/(number of mapped reads * fragmentLength). *NOTE*: If the BAM files contain mated and unmated paired-end reads, unmated reads will be extended to match the --fragmentLength. (default: 200) |
+| --smoothLength | INTEGER	| The smooth length defines a window, larger than the binSize, to average the number of reads. For example, if the --binSize is set to 20 bp and the --smoothLength is set to 60 bp, then, for each binSize the average of it and its left and right neighbors is considered. Any value smaller than the --binSize will be ignored and no smoothing will be applied. (default: None) |
 | --doNotExtendPairedEnds |	| If set, reads are not extended to match the fragment length reported in the [BAM][] file, instead they will be extended to match the --fragmentLength. Default is to extend the reads if paired end information is available. (default: False) |
 | --ignoreDuplicates	 | | If set, reads that have the same orientation and start position will be considered only once. If reads are paired, the mate position also has to coincide to ignore a read. (default: False) |
-| --minMappingQuality | INT	| If set, only reads that have a mapping quality score higher than --minMappingQuality are considered. (default: None) |
+| --minMappingQuality | INTEGER	| If set, only reads that have a mapping quality score higher than --minMappingQuality are considered. (default: None) |
 
 ----------------------------------------------------------------
 
@@ -316,18 +359,18 @@ For details on bamCorrelate, see the [tool details](https://github.com/fidelram/
 | --bamIndex1 | FILENAME 	| Index for the [BAM][] file 1. Default is to consider the path of the BAM file and adding the .bai suffix. (default: None) |
 | --bamIndex2 | FILENAME	| Index for the [BAM][] file 1. Default is to consider the path of the BAM file adding the .bai suffix. (default: None) |
 | --scaleFactorsMethod | {readCount,SES}	| Method for scaling the samples. SES is only recommended when signal and noise are well separated which can be seen in the bamFingerprint plot. (default: readCount) |
-| --sampleLength | INT	| Length in base pairs used to sample the genome and compute the size or scaling factors to compare the two [BAM][] files (default: 1000) |
+| --sampleLength | INTEGER	| Length in base pairs used to sample the genome and compute the size or scaling factors to compare the two [BAM][] files (default: 1000) |
 | --scaleFactors | NUMBER:NUMBER	| Set this parameter to avoid the computation of scaleFactors. The format is scaleFactor1:scaleFactor2. For example 0.7:1 to scale the first [BAM][] file by 0.7 while not scaling the second [BAM][] file (default: None) |
 | --pseudocount | NUMBER | small number to avoid log2(x/0) (default: 1) |
 | --ratio | {log2, ratio, subtract, add, reciprocal_ratio}	| The default is to output the log2ratio between the two samples. The reciprocal ratio returns the the negative of the inverse of the ratio if the ratio is less than 0. The resulting values are interpreted as negative fold changes. (default: log2) |
 | --normalizeUsingRPKM | *only to be set when --ratio subtract is selected*	| If you would like to get the difference between 2 BAM files (and hence set --ratio subtract), the final score will be normalized for sequencing depth so that the file can be compared to other samples from different sequencing runs, too. The default normalization method is **R** **P**er **K**ilobase per **M**illion reads. The formula is: **RPKM (per bin) = #reads per [bin][] / ( # of mapped reads (millions) * [bin][] length (KB)**). Example usage: --normalizeUsingRPKM |
 | --normalizeTo1x | NUMBER 	(*only when --ratio subtract*) | The difference will be reported normalized for sequencing depth. The default method is RPKM (see above). If you would like to report the normalized coverage to 1x sequencing depth, set this option and indicate the effective genome size. Sequencing depth is defined as the total number of mapped reads*fragment length / effective genome size. To use this option, the effective genome size has to be given. Common values are: mouse/mm9: 2150570000, human/hg19:2451960000, _D.melanogaster_/dm3:121400000 and _C.elegans_/ce10:93260000. Example usage: --normalizeTo1x 2150570000 |
-| --numberOfSamples | INT| How many times the genome should be sampled to compute the scaling factors (default: 100000) |
+| --numberOfSamples | INTEGER| How many times the genome should be sampled to compute the scaling factors (default: 100000) |
 | --missingDataAsZero | {yes,no}	 | This parameter determines if missing data should be treated as zeros. If set to "no", missing data will be ignored and not included in the output file. Missing data is defined as those regions for which both [BAM][] files have 0 reads. (default: yes) |
 | --ignoreForNormalization | LIST | A list of chromosome names separated by comma and limited by quotes, containing those chromosomes that you want to be excluded for computing the normalization. For example, --ignoreForNormalization "chrX, chrM" (default: None) |
-| --binSize | INT	| Size of the bins in bp for the output of the [bigWig][]/[bedGraph][] file. (default: 50) |
+| --binSize | INTEGER| Size of the bins in bp for the output of the [bigWig][]/[bedGraph][] file. (default: 50) |
 | --region | CHR:START:END | Region of the genome to limit the operation to - this is useful when testing parameters to reduce the computing time. The format is chr:start:end, for example --region chr10 or --region chr10:456700:891000. (default: None) |
-| --numberOfProcessors | INT | Number of processors to use. Type "max/2" to use half the maximum number of processors or "max" to use all available processors. (default: max/2) |
+| --numberOfProcessors | INTEGER | Number of processors to use. Type "max/2" to use half the maximum number of processors or "max" to use all available processors. (default: max/2) |
 | --verbose| 	| Set to see processing messages.|
 
 <a name="bamCompare_BAMtobw"/></a>
@@ -335,11 +378,11 @@ For details on bamCorrelate, see the [tool details](https://github.com/fidelram/
 
 | Command | Expected Input | Explanation |
 |:----:|:----:|:----|
-| --fragmentLength | INT	| Length of the average fragment size. Reads will be extended to match this length unless they are paired- end, in which case they will be extended to match the fragment length. If this value is set to the [read][] length or smaller, the read will not be extended. *Warning* the fragment length affects the normalization to 1x (see --normalizeUsingSequencingDepth). The formula to normalize using the sequencing depth is genomeSize/(number of mapped reads * fragmentLength). *NOTE*: If the [BAM][] files contain mated and unmated paired-end reads, unmated reads will be extended to match the --fragmentLength. (default: 200) |
-| --smoothLength | INT	| The smooth length defines a window, larger than the binSize, to average the number of reads. For example, if the --binSize is set to 20 bp and the --smoothLength is set to 60 bp, then, for each binSize the average of it and its left and right neighbors is considered. Any value smaller than the --binSize will be ignored and no smoothing will be applied. (default: None) |
+| --fragmentLength | INTEGER 	| Length of the average fragment size. Reads will be extended to match this length unless they are paired- end, in which case they will be extended to match the fragment length. If this value is set to the [read][] length or smaller, the read will not be extended. *Warning* the fragment length affects the normalization to 1x (see --normalizeUsingSequencingDepth). The formula to normalize using the sequencing depth is genomeSize/(number of mapped reads * fragmentLength). *NOTE*: If the [BAM][] files contain mated and unmated paired-end reads, unmated reads will be extended to match the --fragmentLength. (default: 200) |
+| --smoothLength | INTEGER | The smooth length defines a window, larger than the binSize, to average the number of reads. For example, if the --binSize is set to 20 bp and the --smoothLength is set to 60 bp, then, for each binSize the average of it and its left and right neighbors is considered. Any value smaller than the --binSize will be ignored and no smoothing will be applied. (default: None) |
 | --doNotExtendPairedEnds |	| If set, reads are not extended to match the fragment length reported in the BAM file, instead they will be extended to match the --fragmentLength. Default is to extend the reads if paired end information is available. (default: False) |
 | --ignoreDuplicates	| | If set, reads that have the same orientation and start position will be considered only once. If reads are paired, the mate position also has to coincide to ignore a read. (default: False) |
-| --minMappingQuality | INT	| If selected and accompanied by a number, only reads that have a mapping quality score higher than the given number are considered (e.g. --minMappingQuality 10)(default: None) |
+| --minMappingQuality | INTEGER	| If selected and accompanied by a number, only reads that have a mapping quality score higher than the given number are considered (e.g. --minMappingQuality 10)(default: None) |
 
 -----------------------------------------------------------------
 
@@ -399,6 +442,69 @@ For details on the differences between the two modes, please check the tool deta
 | --outFileNameMatrix | FILE	| If this option is given, then the matrix of values underlying the heatmap will be saved using the indicated name, e.g. IndividualValues.tab.This matrix can easily be loaded into R or other programs. (default: None) |
 | --outFileSortedRegions | BED	| File name in which the regions are saved after skiping zeros or min/max threshold values. The order of the regions in the file follows the sorting order selected. This is useful, for example, to generate other heatmaps keeping the sorting of the first heatmap. Example: Heatmap1sortedRegions.bed (default: None) |
 
+--------------------------------------------------
+<a name="heatmapper"/></a>
+## heatmapper
+
+To run heatmapper in default mode, all you need is a zipped table of values calculated with [computeMatrix][]. You cannot change from reference-point to scale-regions mode wihtin heatmapper s this influences the value calculation and would have to be done with [computeMatrix][]. However, there are numerous heatmapper options to optimize the **graphical output**.
+
+Do get a better understanding of the power of the different heatmapper parameters, do pay our [Gallery][] a visit.
+
+<a name="heatmapper_mand"/></a>
+#### Mandatory arguments
+
+| Command | Expected Input | Explanation |
+|:----:|:----:|:----|
+| --matrixFile | FILENAME	| Matrix file (gzipped table of values) from the computeMatrix tool. (default: None) |
+| --outFileName | FILENAME	| File name to save the image. The file ending will be used to determine the image format. The available options are: "png", "emf", "eps", "pdf" and "svg", e. g. MyHeatmap.png. (default: None) |
+
+<a name="heatmaper_opt"/></a>
+#### heatmapper: Optional arguments
+
+| Command | Expected Input | Explanation |
+|:----:|:----:|:----|
+| --sortRegions | {descend, ascend, no}	| Whether (and how) the heatmap should present the regions in a aprticular order. The default is to sort in *descending* order based on the mean value per region. (default: descend) |
+| --sortUsing | {mean, median, max, min, sum, region_length} | Indicate which method should be used for sorting. The method is computed for each row. (default: mean) |
+| --averageTypeSummaryPlot | {mean, median, min, max, std, sum} | Define the type of statistic that should be visualized in the *summary plot* above the heatmap. (default: mean) |
+| --missingDataColor | COLOR | Oftentimes, some regions in the genome will *not* have a score attached to them within the bigWig file used with [computeMatrix][]. If --missingDataAsZero is not set, these cases will be colored in **black** by default. Depending on your intent, changing the color of these uncovered regions to a more (or less) compelling color might be useful (see [this example](https://raw.github.com/fidelram/deepTools/master/examples/GalHow_clustHM03.png) from the [Example workflows](https://github.com/fidelram/deepTools/wiki/Example-workflows#HM) or this [heatmap in the Gallery](https://github.com/fidelram/deepTools/wiki/Gallery#hmCpG)). Using this parameter, you can specify a different color using 3 approaches: 1) A value between 0 and 1 will be used for a **gray scale* (black is 0); 2) You can give a **color name** listed [here](http://packages.python.or g/ete2/reference/reference_svgcolors.html). or 3) specify a color using the **#rrggbb notation**. (default: black) |
+| --colorMap | {Spectral, summer, coolwarm, Set1, Set2, Set3, Dark2, hot, RdPu, YlGnBu, RdYlBu, gist_stern, cool, gray, GnBu, gist_ncar, gist_rainbow, CMRmap, bone, RdYlGn, spring, terrain, PuBu, spectral, gist_yarg, BuGn, bwr, cubehelix, YlOrRd, Greens, PRGn, gist_heat, Paired, hsv, Pastel2, Pastel1, BuPu, copper, OrRd, brg, gnuplot2, jet, gist_earth, Oranges, PiYG, YlGn, Accent, gist_gray, flag, BrBG, Reds, RdGy, PuRd, Blues, Greys, autumn, pink, binary, winter, gnuplot, RdBu, prism, YlOrBr, rainbow, seismic, Purples, ocean, PuOr, PuBuGn, afmhot}	| Choose the color scheme for the heatmap. Check them out [here](http://www.astro.lsa.umich.edu/~msshin/s cience/code/matplotlib_cm/). (default: RdYlBu) |
+| --zMin | NUMBER | Minimum value for the **heatmap intensities**. (default: None) |
+| --zMax | NUMBER| Maximum value for the **heatmap intensities**. (default: None) |
+| --heatmapHeight | NUMBER	| Height of the heatmap in cm. The minimum value is 3 and the maximum is 100. (default: 25) |
+| --heatmapWidth | NUMBER	| Width of the heatmap in cm. The minimum value is 1 and the maximum is 100. (default: 7.5) |
+| --whatToShow | {"plot and heatmap", "heatmap only", "colorbar only", "heatmap and colorbar", "plot, heatmap and colorbar"}| Configure the panels that should be included in the output figure. The default is to include a summary plot on top of the heatmap and a colorbar indicating which scores got which colors next to the heatmap. (default: plot, heatmap and colorbar) |
+| --startLabel | LABEL | [only for scale-regions mode] Label shown in the plot for the start of the region. Default is TSS (transcription start site), but could be changed to anything, e.g. "peak start".Same for the --endLabel option. See below. (default: TSS) |
+| --endLabel | LABEL	| [only for scale-regions mode] Label shown in the plot for the region end. Default is TES (transcription end site). (default: TES) |
+| --refPointLabel | LABEL	| [only for reference-point mode] Label shown in the plot for the reference-point. Default is the same as the reference point selected (e.g. TSS), but could be anything, e.g. "peak start". (default: TSS) |
+| --regionsLabel | LABEL	| Labels for the regions plotted in the heatmap. If more than one region is being plotted a list of lables separated by comma and limited by quotes, is requires. For example, --regionsLabel "label1, label2". Default is "genes". (default: genes) |
+| --plotTitle | LABEL	| Title of the plot, to be printed on top of the generated image. Leave blank for no title. (default: ) |
+| --xAxisLabel | LABEL	| Description for the x-axis label. (default: gene distance (bp)) |
+| --yAxisLabel | LABEL	| Description for the y-axis label for the top panel. (default: ) |
+| --yMin | NUMBER	| Minimum value for the Y-axis of the summary plot. (default: None) |
+| --yMax | NUMBER	| Maximum value for the Y-axis of the summary plot. (default: None) |
+| --onePlotPerGroup	|| When the region file contains groups separated by "#", the default is to plot the averages for the distinct plots in one plot. If this option is set, each group will get its own plot, stacked on top of each other. (default: False) |
+| --plotFileFormat	| {png, emf, eps, pdf, svg}| Image format type. If given, this option overrides the image format based on the plotFile ending. (default: None) |
+| --verbose	|| If set, warning messages and addition information are given. (default: False) |
+
+
+<a name="heatmapper_clust"/></a>
+###### heatmapper: clustering parameters
+
+ Please use the clustering only if you supplied just **1 group of regions** to [computeMatrix][].
+
+| Command | Expected Input | Explanation |
+|:----:|:----:|:----|
+| --kmeans | INTEGER | When this option is set, then the matrix is split into the number of indicated clusters using the kmeans algorithm. This will *only* work for data that is not grouped, otherwise only the first group will be clustered. If more specific clustering methods are required, it is advisable to save the underlying matrix (--outFileNameMatrix) and run the clustering using other software. The plotting of the clustering may fail (Error: Segmentation fault) if a cluster has very few members compared to the total number or regions. (default: None) |
+
+<a name="heatmapper_output"/></a>
+#### heatmapper: Output parameters
+
+| Command | Expected Input | Explanation |
+|:----:|:----:|:----|
+| --outFileNameData | FILENAME| File name to save the data underlying the **values for the average profile**, e.g. myProfile.tab. This could be used to recreate the summary plot that is usually shown on top of the heatmap (or produced via [profiler][]. (default: None) |
+| --outFileSortedRegions | FILENAME	| File name in which the **regions** are saved after skipping zeros or min/max threshold values (will be a [BED][] file). The order of the regions in the file is the same as in the heatmap. This is useful, for example, to generate other heatmaps that should have the same sorting of the first heatmap (you could run [computeMatrix][] using this sorted [BED][] file and another [bigWig] file). Example: Heatmap1sortedRegions.bed (default: None) |
+| --outFileNameMatrix | FILE	| If this option is given, then the **matrix of values** underlying the heatmap will be saved using this name, e.g. MyMatrix.tab. (default: None) |
+
 -----------------------------------------------------------------
 
 [2bit]: https://github.com/fidelram/deepTools/wiki/Glossary#wiki-2bit "binary file for storage of genome sequences"
@@ -421,3 +527,5 @@ For details on the differences between the two modes, please check the tool deta
 [computeMatrix]: https://github.com/fidelram/deepTools/wiki/Visualizations#wiki-computeMatrix "leave the options page, go to the tool description of computeMatrix"
 [MAD]: http://en.wikipedia.org/wiki/Median_absolute_deviation
 [ENCODE blacklist]: https://sites.google.com/site/anshulkundaje/projects/blacklists
+[correctGCBias]: https://github.com/fidelram/deepTools/wiki/Normalizations#correctGCbias "leave the options page, to go the tool description of correctGCBias"
+[Gallery]: https://github.com/fidelram/deeptools/wiki/Gallery "leave the options page and go to the Gallery of figures generated with deepTools"
