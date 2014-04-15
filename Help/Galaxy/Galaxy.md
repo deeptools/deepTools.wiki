@@ -1,5 +1,4 @@
-[**WIKI-START**](Home) > [**deepTools Galaxy**](Galaxy)
-
+--------------------------------
 Using deepTools within Galaxy
 =============================
 
@@ -51,7 +50,7 @@ The start site contains 4 main features:
 
   * __Top menu__: will lead you to other sections of Galaxy (away from the actual analysis part), such as workflows (registered users only) and content shared with you by other users such as sample data sets, pages and workflows
   * __Tool panel__ "What can be done": this lists all the _tools_ installed in this Galaxy instance
-  * __Main frame__ "What am I doing?": the center frame is your main working space where input will be required from you once you use a tool. In addition, you will always find general information about the tool here.
+  * __Main frame__ "What am I doing?": the center frame is your main working space where input will be required from you once you use a tool. In addition, you will always find general information about the tool here
   * __History panel__ "What did I do?": here you can find all _files_ that one produces or uploads
       * the history is like a log book: everything you ever did is recorded here (unless you deleted things permanently)
       * histories can be shared with other users, they can also be downloaded

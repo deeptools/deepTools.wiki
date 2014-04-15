@@ -1,6 +1,3 @@
-Frequently asked questions
-===========================
-
 Here, we are collecting issues we have encountered over the time. Feel free to contribute your questions via deeptools@googlegroups.com
 
 #### [General deepTools-related questions](https://github.com/fidelram/deepTools/wiki/General-deepTools-FAQs)
@@ -31,6 +28,6 @@ Here, we are collecting issues we have encountered over the time. Feel free to c
 
 ###### [Go to the general Galaxy help page](https://github.com/fidelram/deepTools/wiki/Galaxy)
 
-###### For more information on the individual tools, see the [detailed descriptions](https://github.com/fidelram/deepTools/wiki/Tools-details)
+###### For more information on the individual tools, see the [detailed descriptions](https://github.com/fidelram/deepTools/wiki/Tools-details).
 
  
