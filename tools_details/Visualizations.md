@@ -28,7 +28,7 @@ Please see the [example figures](#examples) down below for explanations of param
 The heatmapper depicts values extracted from the [bigWig][] file for each genomic region individually.
 It requires the output from computeMatrix and most of its options are related to tweaking the visualization only. The values calculated by computeMatrix are not changed.
 
-Definitely check the example at the bottom of the page to get a feeling for how many things you can tune.
+Definitely check the examples at the bottom of the page to get a feeling for how many things you can tune. In our [Gallery][] of images generated with deepTools, you might find additional insights into the possible use-cases of heatmapper and profiler.
 
 <a name="profiler"/></a>
 ## profiler
@@ -207,3 +207,4 @@ To have a better control on the clustering it is recommended to load the matrix 
 [bin]: https://github.com/fidelram/deepTools/wiki/Glossary#terminology "typically a small region of the genome, used to 'store' a score; created by artificially dividing the genome"
 [read]: https://github.com/fidelram/deepTools/wiki/Glossary#terminology "the DNA piece that was actually sequenced  ("read") by the sequencing machine (usually between 30 to 100 bp long, depending on the read-length of the sequencing protocol)" 
 [input]: https://github.com/fidelram/deepTools/wiki/Glossary#terminology "confusing, albeit commonly used name for the 'no-antibody' control sample for ChIP experiments"
+[Gallery]: https://github.com/fidelram/deepTools/wiki/Gallery "go to the collection of deepTools-generated images"
