@@ -11,7 +11,9 @@ bamCorrelate
 This tool is useful to assess the overall similarity of different [BAM][] files. A typical application is to check the correlation between replicates or published data sets, but really, you can apply it to any inquiry that boils down to the question: "How (dis)similar are these BAM files?".
 
 #### What it does
-bamCorrelate computes the overall similarity between **two or more** BAM files based on [read][] coverage (number of reads) within genomic regions, i.e. for each *pair* of BAM files reads overlapping with the same genomic intervals are counted and the counts are correlated. The result is a table of correlation coefficients that will be visualized as a heatmap. The correlation coefficient indicates how "strong" the relationship between the two samples is and it will consist of numbers between -1 and 1. (-1 indicates perfect anticorrelation, 1 perfect correlation.) 
+bamCorrelate computes the overall similarity between **two or more** BAM files based on [read][] coverage (number of reads) within genomic regions, i.e. for each *pair* of BAM files, the reads overlapping with the same genomic intervals are counted. Then, the correlation methods are used to determine how similar the counts are for the pairs of BAM files, i.e. if a region contains many reads in file A, does it also contain many reads in file B (see the image below)?
+
+The result of the correlation computation is a **table of correlation coefficients** that will be visualized as a heatmap. The correlation coefficient indicates how "strong" the relationship between the two samples is and it will consist of numbers between -1 and 1. (-1 indicates perfect anti-correlation, 1 perfect correlation.) 
 
 <a href="https://raw.github.com/fidelram/deepTools/master/examples/QC_bamCorrelate_intro.png" target="_blank">
      <img src="https://raw.github.com/fidelram/deepTools/master/examples/QC_bamCorrelate_intro.png" Title="bamCorrelate result for RNA-seq samples" />
@@ -19,7 +21,7 @@ bamCorrelate computes the overall similarity between **two or more** BAM files b
 
 We offer two different functions for the correlation computation: Pearson or Spearman.
 
-The Pearson method measures the metric differences between samples and is therefore influenced by outliers. The Spearman method is based on rankings. If you imagine a race with 3 participants where the winner and runner-up are very close together while the third person broke his leg and comes in way, way after the first two, then Pearson would be strongly influenced by the fact that the third person had a great distance to the first ones while Spearman would only care about the fact that person 1 came in first, person 2 came in second and person 3 got the third rank.
+The **Pearson method** measures the **metric differences** between samples and is therefore influenced by outliers. The **Spearman method** is based on **rankings**. If you imagine a race with 3 participants where the winner and runner-up are very close together while the third person broke her leg and comes in way, way after the first two, then Pearson would be strongly influenced by the fact that the third person had a great distance to the first ones while Spearman would only care about the fact that person 1 came in first, person 2 came in second and person 3 got the third rank, the distances between them are ignored.
 
 In short, Pearson is an appropriate measure for data that follows a normal distribution, while Spearman does not make this assumption and is generally less driven by outliers, but with the caveat of also being less sensitive.
 
@@ -28,9 +30,9 @@ In short, Pearson is an appropriate measure for data that follows a normal distr
 #### Important parameters
 bamCorrelate has 2 modes: _bins_ and _BED-file_
 
-In _bins_ mode, the correlation is based on read coverage over consecutive bins of equal size (10k bp by default). This mode is useful to assess the overall similarity of [BAM][] files. The bin size and the distance between bins can be adjusted.
+In _bins_ mode, the correlation is based on read coverage over **consecutive bins of equal size** (10k bp by default). This mode is useful to assess the overall similarity of [BAM][] files. The bin size and the distance between bins can be adjusted.
 
-In _BED-file_ mode, the user has to supply a list of genomic regions in [BED][] format in addition to the BAM files. bamCorrelate subsequently uses this list to compare the [read][] coverages for these regions only. This can be used, for example, to compare ChIP-seq coverages of two different samples for a set of peak regions.
+In _BED-file_ mode, the user has to supply a **list of genomic regions** in [BED][] format in addition to the BAM files. bamCorrelate subsequently uses this list to compare the [read][] coverages for these regions only. This can be used, for example, to compare ChIP-seq coverages of two different samples for a set of peak regions.
 
 For an overview of all the available command line options, go [here](https://github.com/fidelram/deepTools/wiki/All-command-line-options), for an example command and results, see below.
 
@@ -48,7 +50,7 @@ For the two example plots below, we supplied [BAM][] files of RNA-seq data from 
      <img src="https://raw.github.com/fidelram/deepTools/master/examples/QC_bamCorrelate_RNAseq.png" Title="bamCorrelate result for RNA-seq samples" />
 </a>
 
-As you can see, both correlation calculations more or less agree which samples are nearly identical (the replicates, indicated by 1 or 2 at the end of the label). The Spearman correlation, however, seems to be more robust and meets our expectations more closely as the two different cell types (HUVEC and IMR90) are clearly separated.
+As you can see, both correlation calculations more or less agree on which samples are nearly identical (the replicates, indicated by 1 or 2 at the end of the label). The Spearman correlation, however, seems to be more robust and meets our expectations more closely as the two different cell types (HUVEC and IMR90) are clearly separated.
 
 This is the command that was used to generate the plot on the left-hand side:
 
@@ -61,7 +63,7 @@ This is the command that was used to generate the plot on the left-hand side:
 	-o correlation_spearman.pdf
   
 
-Here is another example, this time for ChIP-seq samples of two different histone marks (the histone marks are abbreviated H3K27me3 and H3K27ac and have been shown to mark inactive and active chromatin, respectively. For our example, H3K27ac was ChIPed by the same experimentator for different cell populations while H3K27me3 was performed with the same antibody, but at different times. You can see that the correlation between the H3K27ac replicates is much higher than for the H3K27me3 samples, however, for both histone marks, the ChIP-seq experiments are more similar to each other than to the other ChIP or to the control (the [input][] sample). In fact, the signals of H3K27ac and H3K27me3 are almost not correlated at all which supports the notion that their biological function is also quite opposing.
+Here is another example, this time for ChIP-seq samples of two different histone marks (the histone marks are abbreviated H3K27me3 and H3K27ac and have been shown to be indicative of inactive and active chromatin, respectively). For our example, H3K27ac was ChIPed by the same experimentator for different cell populations while H3K27me3 was performed with the same antibody, but at different times. You can see that the correlation between the H3K27ac replicates is much higher than for the H3K27me3 samples, however, for both histone marks, the ChIP-seq experiments are more similar to each other than to the other ChIP or to the control (the [input][] sample). In fact, the signals of H3K27ac and H3K27me3 are almost not correlated at all which supports the notion that their biological function is also quite opposing.
 
 
 <a href="https://raw.github.com/fidelram/deepTools/master/examples/QC_bamCorrelate_RoadmapData.png" target="_blank">
@@ -79,9 +81,9 @@ This tool computes the GC bias using the method proposed by [Benjamini and Speed
 #### What it does
 The basic assumption of the GC bias diagnosis is that an ideal sample should show a uniform distribution of sequenced reads across the genome, i.e. all regions of the genome should have similar numbers of reads, regardless of their base-pair composition. In reality, the DNA polymerases used for PCR-based amplifications during the library preparation of the sequencing protocols prefer GC-rich regions. This will influence the outcome of the sequencing as there will be more reads for GC-rich regions just because of the DNA polymerase's preference.
 
-computeGCbias will **first calculate the _expected_ GC profile** by counting the number of DNA fragments of a fixed size per GC fraction (GC fraction is defined as the number of G's or C's in a genome region of a given length) ( * ). This profile is then **compared to the _observed_ GC profile** by counting the number of sequenced reads per GC fraction.
+computeGCbias will **first calculate the _expected_ GC profile** by counting the number of DNA fragments of a fixed size per GC fraction (GC fraction is defined as the number of G's or C's in a genome region of a given length) (a). This profile is then **compared to the _observed_ GC profile** by counting the number of sequenced reads per GC fraction.
 
-_( * ) The expected GC profile depends on the reference genome as different organisms have very different GC contents. For example, one would expect more fragments with GC fractions between 30% to 60% in mouse samples (GC content of the mouse genome: 45 %) than for genome fragments from Plasmodium falciparum (genome GC content P. falciparum: 20%)._
+_(a) The expected GC profile depends on the reference genome as different organisms have very different GC contents. For example, one would expect more fragments with GC fractions between 30% to 60% in mouse samples (average GC content of the mouse genome: 45 %) than for genome fragments from Plasmodium falciparum (average genome GC content P. falciparum: 20%)._
 
 #### Excluding regions from the read distribution calculation
 
@@ -124,7 +126,7 @@ Let's start with an ideal case. The following plots were generated with computeG
 </a>
 
 
-As you can see, both plots based on **simulated reads** do not show enrichments or depletions for specific GC content bins, there is an almost flat line at log2ratio of 0 (= ratio of 1). The fluctuations on the ends of the x axis are due to the fact that only very, very few regions in the genome have such extreme GC fractions so that the number of fragments that are picked up in the random sampling can vary.
+As you can see, both plots based on **simulated reads** do not show enrichments or depletions for specific GC content bins, there is an almost flat line at log2ratio of 0 (= ratio(observed/expected) of 1). The fluctuations on the ends of the x axis are due to the fact that only very, very few regions in the *Drosophila* genome have such extreme GC fractions so that the number of fragments that are picked up in the random sampling can vary.
 
 Now, let's have a look at **real-life data** from genomic DNA sequencing. Panels A and B can be clearly distinguished and the major change that took place between the experiments underlying the plots was that the samples in panel A were prepared with too many PCR cycles and a standard polymerase whereas the samples of panel B were subjected to very few rounds of amplification using a high fidelity DNA polymerase.
 
@@ -142,15 +144,14 @@ This quality control will most likely be of interest for you if you are dealing 
 #### What it does
 This tool is based on a method developed by [Diaz et al.][] and it determines how well the signal in the ChIP-seq sample can be differentiated from the background distribution of reads in the control sample. For factors that will enrich well-defined, rather narrow regions (e.g. transcription factors such as p300), the resulting plot can be used to assess the strength of a ChIP, but the broader the enrichments are to be expected, the less clear the plot will be. Vice versa, if you do not know what kind of signal to expect, the bamFingerprint plot will give you a straight-forward indication of how careful you will have to be during your downstream analyses to separate biological noise from meaningful signal.
 
-The tool first samples indexed [BAM][] files and counts all reads overlapping a window (bin) of specified length. These counts are then sorted according to their rank and the cumulative sum of [read][] counts is plotted.
+Similar to [bamCorrelate](https://github.com/fidelram/deepTools/wiki/QC#bamCorrelate), bamFingerprint randomly samples genome regions (bins) of a specified length and counts the reads from indexed [BAM][] files that overlap with those regions. These counts are then sorted according to their rank and the cumulative sum of read counts is plotted. These counts are then sorted according to their rank and the cumulative sum of [read][] counts is plotted.
 
 ####	Output files: 
   + __Diagnostic plot__
   + __Data matrix__ of raw counts (optional)
 
 #### What the plots tell you
-An ideal [input][] with perfect uniform distribution of reads along the genome (i.e. without enrichments in open chromatin etc.) should generate a straight diagonal line. A very specific and strong ChIP enrichment will be indicated by a prominent and steep rise of the cumulative sum towards the highest rank. This means that a big chunk
-of reads from the ChIP sample is located in few bins which corresponds to high, narrow enrichments seen for transcription factors.
+An ideal [input][] with perfect uniform distribution of reads along the genome (i.e. without enrichments in open chromatin etc.) should generate a straight diagonal line. A very specific and strong ChIP enrichment will be  indicated by a prominent and steep rise of the cumulative sum towards the highest rank. This means that a big chunk of reads from the ChIP sample is located in few bins which corresponds to high, narrow enrichments seen for  transcription factors.
 
 #### Example figures
 

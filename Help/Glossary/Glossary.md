@@ -18,12 +18,14 @@ for a more thorough list of available reference genomes and their abbreviations,
 |---------	|----------------------------	|-----------|
 | <ANYTHING>-seq| -sequencing  |indicates that an experiment was completed by DNA sequencing using NGS	|
 | ChIP-seq	| chromatin immunoprecipitation sequencing | NGS technique for detecting transcription factor binding sites and histone modifications (see entry "Input" for more information) |
-| DNase		| deoxyribonuclease				|micrococcal nuclease				|
+| DNase		| deoxyribonuclease	I			| DNase I digestion is used to determine active ("open") chromatin regions|
 | HTS		| high-throughput sequencing	|next-generation sequencing, massive parallel short read sequencing, deep sequencing	|
-| MNase		| micrococcal nuclease			|DNase								|
+| MNase		| micrococcal nuclease			| MNase digestion is used to determine sites with nucleosomes	|
 | NGS		| next-generation sequencing	|high-throughput (DNA) sequencing, massive parallel short read sequencing, deep sequencing |
 | RPGC | reads per genomic content | used to normalize read numbers (also: normalize to 1x sequencing depth), sequencing depth is defined as: (total number of mapped reads * fragment length) / effective genome size. |
 | RPKM | reads per kilobase per million reads |used to normalize read numbers, the following formula is used by bamCoverage: RPKM (per bin) = number of reads per bin / ( number of mapped reads (in millions) * bin length (kb))|
+
+For a review of popular *-seq applications, see [Zentner and Henikoff, 2012][]
 
 <a name="terminology"></a>
 NGS terminology
@@ -99,7 +101,7 @@ chr1	4797973	4836816	NM_008866	Lypla1	+
 
 * typical file extension: .bg, .bedgraph
 * text file
-* similar to BED file (not the same!), it can ONLY contain 4 columns and 4th column MUST be a score
+* similar to BED file (not the same!), it can *only* contain 4 columns and the 4th column *must* be a score
 * again, read the [UCSC description](https://genome.ucsc.edu/FAQ/FAQformat.html#format1.8 "bedGraph definition at UCSC") for more details
 * 4  exemplary lines from a bedGraph file (like BED files following the UCSC convention, the start position is 0-based, the end-position 1-based in bedGraph files):
 ```
@@ -109,7 +111,8 @@ chr1 30 40 2.0
 chr1 40 50 1.8
 ```
 
-###### bigWig <a name="bigwig"></a>
+<a name="bigwig"></a>
+###### bigWig 
 
 * typical file extension: .bw, .bigwig
 * *binary* version of a [bedGraph][] file
@@ -117,7 +120,8 @@ chr1 40 50 1.8
 * the score can be anything, e.g. an average read coverage
 * [UCSC description](https://genome.ucsc.edu/FAQ/FAQformat.html#format6.1 "bigWig definition at UCSC") for more details
 
-###### FASTA <a name="fasta"></a>
+<a name="fasta"></a>
+###### FASTA 
 
 * typical file extension: .fasta
 * text file, often gzipped (--> .fasta.gz)
@@ -132,8 +136,8 @@ LLILILLLLLLALLSPDMLGDPDNHMPADPLNTPLHIKPEWYFLFAYAILRSVPNKLGGVLALFLSIVIL
 GLMPFLHTSKHRSMMLRPLSQALFWTLTMDLLTLTWIGSQPVEYPYTIIGQMASILYFSIILAFLPIAGX
 IENY
 ```
-
-###### FASTQ <a name="fastq"></a>
+<a name="fastq"></a>
+###### FASTQ
 
 * typical file extension: .fastq, fq
 * text file, often gzipped (--> .fastq.gz)
@@ -148,7 +152,9 @@ GATTTGGGGTTCAAAGCAGTATCGATCAAATAGTAAATCCATTTGTTCAACTCACAGTTT
 
 The character '!' represents the lowest quality while '~' is the highest. 
 ```
-###### SAM <a name="sam"></a>
+
+<a name="sam"></a>
+###### SAM 
 
 * typical file extension: .sam
 * should be the result of an alignment of sequenced reads to a reference genome
@@ -169,7 +175,8 @@ r002 0 chr1 9 30 3S6M1P1I4M * 0 0 AAAAGATAAGGATA *
     * next segment in the template unmapped = Is the mate unmapped?
     * reverse complemented = Did the read map to the reverse strand?
     * next segment in the template is reversed  = Did the mate map to the reverse strand?
-    * the first segment in the template = Is this read the first one in the pair?
+    * the first seg
+    * ment in the template = Is this read the first one in the pair?
     * the last segment in the template = Is this read the second one in the pair?
     * secondary alignment = Is this not the primary (i.e. unique optimal) alignment for the read?
     * not passing quality controls = Did the read not pass the quality control?
@@ -190,3 +197,5 @@ r002 0 chr1 9 30 3S6M1P1I4M * 0 0 AAAAGATAAGGATA *
 [bin]: https://github.com/fidelram/deepTools/wiki/Glossary#terminology "typically a small region of the genome, used to 'store' a score; created by artificially dividing the genome"
 [read]: https://github.com/fidelram/deepTools/wiki/Glossary#terminology "the DNA piece that was actually sequenced  ("read") by the sequencing machine (usually between 30 to 100 bp long, depending on the read-length of the sequencing protocol)" 
 [input]: https://github.com/fidelram/deepTools/wiki/Glossary#terminology "confusing, albeit commonly used name for the 'no-antibody' control sample for ChIP experiments"
+
+[Zentner and Henikoff, 2012]: http://genomebiology.com/2012/13/10/250 

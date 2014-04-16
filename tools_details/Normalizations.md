@@ -28,7 +28,7 @@ The resulting [BAM][] files can be used in any downstream analyses, but __be awa
  + __GC-normalized BAM file__
 
 #### Usage
-correctGCbias is based on the calculations done by [computeGCbias](https://github.com/fidelram/deepTools/wiki/QC#wiki-computeGCbias) and requires that you generated a "GC-bias frequency file". This file is a table indicating the expected numbers of reads per GC content. Once you've ran computeGCbias and you wish to correct your read distributions to match the expected values, correctGCbias can be run as follows (--effectiveGenomeSize, --genome and --fragmentLength should be the same as for computeGCbias):
+correctGCbias is based on the calculations done by [computeGCbias](https://github.com/fidelram/deepTools/wiki/QC#wiki-computeGCbias) and requires that you generated a "GC-bias frequency file". This file is a table indicating the expected numbers of reads per GC content. Once you've ran computeGCbias and you wish to correct your read distributions to match the expected values, correctGCbias can be run as follows (--effectiveGenomeSize and --genome should be the same as for computeGCbias):
 
     $ /deepTools-1.5/bin/correctGCBias --bamfile myReads.bam \
     --effectiveGenomeSize 2150570000 --genome mm9.2bit \
