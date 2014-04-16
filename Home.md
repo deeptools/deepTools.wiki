@@ -8,7 +8,7 @@ This wiki accompanies the code of deepTools that is continuously being developed
 
 ## Quick navigation
 
-| [About deepTools][]         | [The Tools][]          |   [Example Usages][]   |    [Technical Documentation][]            |    [Help][]           |
+| [ABOUT deepTools][]         | [THE TOOLS][]          |   [EXAMPLE USAGES][]   |    [TECHNICAL DOCUMENTATION][]            |    [HELP][]           |
 |:--------------------:|:--------------------:|:------------------------:|:-------------------:|:------------------------:|
 | ![](https://github.com/fidelram/deepTools/wiki/images/start_howWeUse.png) | ![](https://github.com/fidelram/deepTools/wiki/images/start_tools.png) | ![](https://github.com/fidelram/deepTools/wiki/images/start_examples.png) | ![](https://github.com/fidelram/deepTools/wiki/images/start_technicalDocu.png) | ![](https://github.com/fidelram/deepTools/wiki/images/start_help.png) |
 | [Why][] we built the tools suite | Tools for [quality control][] | Step-by-step [protocols][] of typical deepTools applications |  [Installing][] deepTools  | Introduction into the [Galaxy framework][] |
@@ -16,7 +16,7 @@ This wiki accompanies the code of deepTools that is continuously being developed
 | [What][] deepTools can do | Tools for [visualization][] ||| [Glossary][] |
 
 ## How to get started?
-If you are starting out with data analysis of data obtained through high-throughput sequencing (= massive parallel short read sequencing = deep sequencing = Next-Generation-Sequencing = NGS), we recommend to get familiar with deepTools and the concepts of NGS data analysis that we are incorporating (→ [[About deepTools|About-deepTools]], [[Tools Overview|Tools-details]]). Our [[Glossary | Glossary]] might also be helpful in case you get lost in NGS between BAMs, inputs, bins, and bigWigs.
+If you are starting out with data analysis of data obtained through high-throughput sequencing (= massive parallel short read sequencing = deep sequencing = Next-Generation-Sequencing = NGS), we recommend to get familiar with deepTools and the concepts of NGS data analysis that we are incorporating (→ [[About deepTools|About-deepTools]], [[Tools Overview|Tools-details]]). Our [Glossary][] might also be helpful in case you get lost in NGS between BAMs, inputs, bins, and bigWigs.
 
 To get an idea of the analyses that can be performed using deepTools, please see the [[exemplary workflows|Example-workflows ]] and visit our public web server: [http://deeptools.ie-freiburg.mpg.de](http://deeptools.ie-freiburg.mpg.de). In our [Gallery](https://github.com/fidelram/deepTools/wiki/Gallery) we're collecting all kinds of plots that were generated using deepTools.
 
@@ -27,18 +27,14 @@ If you already know that deepTools is exactly what you have been looking for, th
 * check our [[FAQ|FAQ]]
 * get in touch: deeptools@googlegroups.com
 
-* [Why we built deepTools]
-* [How we use deepTools]
-* [What deepTools can do]
-
 [[/images/logo_mpi-ie.jpg]]
 
 ----------------------------
-[About deepTools]: https://github.com/fidelram/deepTools/wiki/About-deepTools
-[The Tools]: https://github.com/fidelram/deepTools/wiki/Tools-details
-[Example Usages]: https://github.com/fidelram/deepTools/wiki/Example-workflows
-[Help]: https://github.com/fidelram/deepTools/wiki/Help
-[Technical Documentation]: https://github.com/fidelram/deepTools/wiki/Technical-documentation
+[ABOUT deepTools]: https://github.com/fidelram/deepTools/wiki/About-deepTools
+[THE TOOLS]: https://github.com/fidelram/deepTools/wiki/Tools-details
+[EXAMPLE USAGES]: https://github.com/fidelram/deepTools/wiki/Example-workflows
+[HELP]: https://github.com/fidelram/deepTools/wiki/Help
+[TECHNICAL DOCUMENTATION]: https://github.com/fidelram/deepTools/wiki/Technical-documentation
 
 [Why]: https://github.com/fidelram/deepTools/wiki/About-deepTools#why
 [How]: https://github.com/fidelram/deepTools/wiki/About-deepTools#howWe
