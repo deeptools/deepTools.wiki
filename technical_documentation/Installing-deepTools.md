@@ -114,8 +114,7 @@ the installation of the required modules SciPy and NumPy might demand
 a bit of extra work.
 
 The easiest way to install them is together with the
-[Anaconda Scientific Python Distribution][]. After installation, open
-a terminal ("Applications" --> "Terminal") and type:
+[Anaconda Scientific Python Distribution](https://store.continuum.io/cshop/anaconda/). After installation, open a terminal ("Applications" --> "Terminal") and type:
 
      $ pip install deeptools
 
