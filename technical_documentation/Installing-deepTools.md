@@ -12,8 +12,8 @@ The following software is required for proper installation and usage of deepTool
 Installation
 ---------------
 * [Installing deepTools within a local _Galaxy instance_](#galaxy)
-* [Installing deepTools from source](#linux)
-* [Installation on a Mac](#mac)
+* [Installing deepTools from source (Linux)](#linux)
+* [Installating deepTools on a Mac](#mac)
 * [Troubleshooting](#trouble)
 
 -------------------------------------------------
