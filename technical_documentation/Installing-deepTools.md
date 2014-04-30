@@ -12,6 +12,7 @@ The following software is required for proper installation and usage of deepTool
 Installation
 ---------------
 * [Installing deepTools within a local _Galaxy instance_](#galaxy)
+* [Installing deepTools with a _Galaxy instance_ using _docker_](#dockergalaxy)
 * [Installing deepTools from source (Linux)](#linux)
 * [Installating deepTools on a Mac](#mac)
 * [Troubleshooting](#trouble)
@@ -44,6 +45,20 @@ You can watch the installation status within Galaxy: Top Panel → Admin → Man
 - Galaxy tool shed → Sequence Analysis → deeptools
 - install deeptools
 
+<a name="dockergalaxy"/></a>
+### Using deepTools and Galaxy from a docker Image
+
+At first you need to install [docker](http://docker.io/). Please follow the instruction on https://www.docker.io/gettingstarted/#h_installation
+
+After the successful installation, all what you need to do is:
+
+``docker run -d -p 8080:80 bgruening/galaxy-deeptools``
+
+I will shortly explain the meaning of all the parameters. For a more detailed describtion please consult the [docker manual](http://docs.docker.io/), it's really worth reading.
+
+Let's start: ``docker run`` will run the Image/Container for you. In case you do not have the Container stored locally, docker will download it for you. ``-p 8080:80`` will make the port 80 (inside of the container) available on port 8080 on your host. Inside the container a Apache Webserver is running on port 80 and that port can be bound to a local port on your host computer. With this parameter you can access your Galaxy instance via ``http://localhost:8080`` immediately after executing the command above. ``bgruening/galaxy-deeptools`` is the Image/Container name, that directs docker to the correct path in the [docker index](https://index.docker.io/u/bgruening/galaxy-stable/). ``-d`` will start the docker container in daemon mode.
+
+For more information please refer to the [project site](https://github.com/bgruening/docker-recipes/tree/master/galaxy-deeptools).
 
 <a name="linux"/></a>
 ### Installation from source (Linux, command line)
@@ -131,7 +146,7 @@ Install deepTools and dependencies with pip:
 <a name="trouble"/></a>
 ##### Troubleshooting
 The easy_install command is provided by the python package setuptools.
-You can download the package from [https://pypi.python.org/pypi/setuptools][https://pypi.python.org/pypi/setuptools]
+You can download the package from [https://pypi.python.org/pypi/setuptools](https://pypi.python.org/pypi/setuptools)
 
      $ wget https://bitbucket.org/pypa/setuptools/raw/bootstrap/ez_setup.py -O - | python
      
