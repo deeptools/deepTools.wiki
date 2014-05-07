@@ -113,9 +113,23 @@ ______________________________________________
 #### How do I calculate the effective genome size for an organism that's not in your list?
 We plan on including a module that will calculate the effective genome size for you, but it's not ready yet, so you will have to find a solution outside of deepTools for the time being.
 
-The "real" effective genome size is the part of the genome that is _uniquely mappable_. This means that the value will depend on the genome properties (how many repetitive elements, quality of the assembly etc.) and the length of the sequenced reads as 100 million 36-bp-reads might cover less than 100 million 100-bp-reads. There is a tool that promises to calculate the mappability for any genome given the read length (k-mer length): [GEM-Mappability Calculator](http://algorithms.cnag.cat/wiki/Man:gem-mappability#Mappability.2Falignability). According to this reply [here](https://groups.google.com/forum/#!topic/macs-announcement/-iIDkVwenn8), you can calculate the effective genome size after running this program by counting the numbers of "!" which stands for uniquely mappable regions. 
+The "real" effective genome size is the part of the genome that is _uniquely mappable_. This means that the value will depend on the genome properties (how many repetitive elements, quality of the assembly etc.) and the length of the sequenced reads as 100 million 36-bp-reads might cover less than 100 million 100-bp-reads.
 
-On the other hand,[bowtie2][] reports *multi*-read alignments (= including non-uniquely mapping reads) as a default setting. Using these reads, you can use **faCount from UCSC tools** to report the total number of bases as well as the number of bases that are missing from the genome assembly indicated by 'N'. The effective genome size would then be the total number of base pairs minus the total number of 'N'.
+We currently have 3 options for you:
+
+[1. Use an external tool](#GEM)
+
+[2. Use faCount (only if you let reads be aligned non-uniquely, too!)](#faCount)
+
+[3. Use bamCoverage](#mapp_bamCov)
+
+<a name="GEM"></a>
+**1. Use an external tool**
+There is a tool that promises to calculate the mappability for any genome given the read length (k-mer length): [**GEM-Mappability Calculator**](http://algorithms.cnag.cat/wiki/Man:gem-mappability#Mappability.2Falignability). According to this reply [here](https://groups.google.com/forum/#!topic/macs-announcement/-iIDkVwenn8), you can calculate the effective genome size after running this program by counting the numbers of "!" which stands for uniquely mappable regions. 
+
+<a name="faCount"></a>
+**2. Use faCount**
+[bowtie2][] reports *multi*-read alignments (= including *non-uniquely* mapping reads) as a default setting. Using these reads, you can use **faCount from UCSC tools** to report the total number of bases as well as the number of bases that are missing from the genome assembly indicated by 'N'. The effective genome size would then be the total number of base pairs minus the total number of 'N'.
 Here's an example output of faCount on *D. melanogaster* genome version dm3:
 ```
 $ UCSCtools/faCount dm3.fa
@@ -143,6 +157,9 @@ Total no. 'N' = 6,368,725
 
 *NOTE*: this method only works if multi-reads are mapped randomly to their possible locations, in other words if repetitive regions are covered by reads in which case the effective genome size is the size of the genome discarding stretches of 'N's.
 
+<a name="mapp_bamCov"></a>
+**3. Use bamCoverage**
+If you have a sample where you expect the genome to be covered completely, e.g. from genome sequencing, a very trivial solution is to use bamCoverage with a bin size of 1 bp and the --outFileFormat option set to 'bedgraph'. You can then count the number of non-Zero bins (= bp) which will indicate the mappable genome size for this specific sample.
 
 ______________________________________________
 <a name="2bit"></a>
