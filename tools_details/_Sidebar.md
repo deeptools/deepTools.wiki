@@ -9,7 +9,7 @@
 [**Tools for BAM file normalization and bigWig generation**](Normalizations)
 
 * [correctGCbias](Normalizations#wiki-correctGCbias)
-* [bamCoverage](Normalizations#wiki-computeGCbias)
+* [bamCoverage](Normalizations#wiki-bamCoverage)
 * [bamCompare](Normalizations#wiki-bamCompare)
 
 [**Tools for visualization**](Visualizations)
