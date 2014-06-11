@@ -53,15 +53,15 @@ Here, we just want to give very brief key descriptions of the file, for elaborat
 
 
 Follow the links for more information on the different tool collections mentioned in the figure:
-[deepTools](Home) | [samtools](http://samtools.sourceforge.net/http://samtools.sourceforge.net/) | [UCSCtools](http://hgdownload.cse.ucsc.edu/admin/exe/) | [BEDtools](http://bedtools.readthedocs.org/en/latest/) 
+[deepTools](Home) | [samtools](http://samtools.sourceforge.net/http://samtools.sourceforge.net/ "samtools documentation") | [UCSCtools](http://hgdownload.cse.ucsc.edu/admin/exe/) | [BEDtools](http://bedtools.readthedocs.org/en/latest/ "BEDtools documentation") 
 
 ------------------------------------
 <a name="2bit"></a>
 ###### 2bit
 * compressed, binary version of genome sequences that are often stored in [FASTA][] 
-* most genomes in 2bit format can be found [at UCSC](http://hgdownload.cse.ucsc.edu/gbdb/)]
-* [FASTA][] files can be converted to 2bit using the UCSC programm **faToTwoBit** available for different platforms at [UCSC](http://hgdownload.cse.ucsc.edu/admin/exe/)
-* more information can be found [here](http://jcomeau.freeshell.org/www/genome/2bitformat.html) or from [UCSC](http://genome.ucsc.edu/FAQ/FAQformat.html#format7)
+* most genomes in 2bit format can be found [at UCSC](http://hgdownload.cse.ucsc.edu/gbdb/ "go to the UCSC directory")
+* [FASTA][] files can be converted to 2bit using the UCSC programm **faToTwoBit** available for different platforms at [UCSC](http://hgdownload.cse.ucsc.edu/admin/exe/ "go to the UCSC tools download page")
+* more information can be found [here](http://jcomeau.freeshell.org/www/genome/2bitformat.html "a blog with more explanations about 2bit files") or from [UCSC](http://genome.ucsc.edu/FAQ/FAQformat.html#format7 "info from UCSC about 2bit format")
 
 <a name="bam"></a>
 ###### BAM
@@ -127,7 +127,7 @@ chr1 40 50 1.8
 * text file, often gzipped (--> .fasta.gz)
 * very simple format for **DNA/RNA** or **protein** sequences, this can be anything from small pieces of DNA or proteins to entire genome information (most likely, you will get the genome sequence of your organism of interest in fasta format)
 * see the 2bit file format entry for a compressed alternative of the fasta format
-* example from [wikipedia](http://en.wikipedia.org/wiki/FASTA_format) showing exactly one sequence:
+* example from [wikipedia](http://en.wikipedia.org/wiki/FASTA_format "wikipedia entry on FASTA files") showing exactly one sequence:
 ```
 >gi|5524211|gb|AAD44166.1| cytochrome b [Elephas maximus maximus]
 LCLYTHIGRNIYYGSYLYSETWNTGIMLLLITMATAFMGYVLPWGQMSFWGATVITNLFSAIPYIGTNLV
