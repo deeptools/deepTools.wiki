@@ -165,6 +165,7 @@ Total no. 'N' = 6,368,725
 **3. Use bamCoverage**
 If you have a sample where you expect the genome to be covered completely, e.g. from genome sequencing, a very trivial solution is to use bamCoverage with a bin size of 1 bp and the --outFileFormat option set to 'bedgraph'. You can then count the number of non-Zero bins (= bp) which will indicate the mappable genome size for this specific sample.
 
+<a name="mapp_genomeCov"></a>
 **4. Use genomeCoverageBed**
 The BEDtool genomeCoverageBed can be used to calculate the number of bp in the genome for which 0 reads can be found overlapping. As described on the [BEDtools website](http://bedtools.readthedocs.org/en/latest/content/tools/genomecov.html "go to genomeCov description"), you need:
 
