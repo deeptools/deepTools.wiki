@@ -97,9 +97,11 @@ ______________________________________________
 ______________________________________________
 <a name="hmlabels"></a>
 #### How can I change the automatic labels of the clusters in a k-means clustered heatmap?
-Each cluster will get its own box, exactly the same way as different groups of regions. Therefore, you can use the same option to define the labels of the final heatmap: Heatmapper &rarr; "Advanced output options" &rarr; "Labels for the regions plotted in the heatmap".
+Each cluster will get its own box, exactly the same way as different groups of regions. Therefore, you can use the same option to define the labels of the final heatmap: In Galaxy: Heatmapper &rarr; "Advanced output options" &rarr; "Labels for the regions plotted in the heatmap".
 
 If you indicated 3 clusters for k-means clustering, enter here: C1, C2, C3 &rarr; instead of the full default label ("cluster 1"), the heatmap will be labeled with the abbreviations.
+
+In the command line, use the --label option.
 ______________________________________________
 <a name="draftGenome"></a>
 #### What do I have to pay attention to when working with a draft version of a genome?
@@ -115,7 +117,7 @@ We plan on including a module that will calculate the effective genome size for 
 
 The "real" effective genome size is the part of the genome that is _uniquely mappable_. This means that the value will depend on the genome properties (how many repetitive elements, quality of the assembly etc.) and the length of the sequenced reads as 100 million 36-bp-reads might cover less than 100 million 100-bp-reads.
 
-We currently have 3 options for you:
+We currently have these options for you:
 
 [1. Use an external tool](#GEM)
 
@@ -123,13 +125,15 @@ We currently have 3 options for you:
 
 [3. Use bamCoverage](#mapp_bamCov)
 
+[4. Use genomeCoverageBed](#mapp_genomeCov)
+
 <a name="GEM"></a>
 **1. Use an external tool**
 There is a tool that promises to calculate the mappability for any genome given the read length (k-mer length): [**GEM-Mappability Calculator**](http://algorithms.cnag.cat/wiki/Man:gem-mappability#Mappability.2Falignability). According to this reply [here](https://groups.google.com/forum/#!topic/macs-announcement/-iIDkVwenn8), you can calculate the effective genome size after running this program by counting the numbers of "!" which stands for uniquely mappable regions. 
 
 <a name="faCount"></a>
 **2. Use faCount**
-[bowtie2][] reports *multi*-read alignments (= including *non-uniquely* mapping reads) as a default setting. Using these reads, you can use **faCount from UCSC tools** to report the total number of bases as well as the number of bases that are missing from the genome assembly indicated by 'N'. The effective genome size would then be the total number of base pairs minus the total number of 'N'.
+If you are using [bowtie2][] which reports *multi*-read alignments (= including *non-uniquely* mapping reads) as a default setting, you can use **faCount from UCSC tools** to report the total number of bases as well as the number of bases that are missing from the genome assembly indicated by 'N'. The effective genome size would then be the total number of base pairs minus the total number of 'N'.
 Here's an example output of faCount on *D. melanogaster* genome version dm3:
 ```
 $ UCSCtools/faCount dm3.fa
@@ -160,6 +164,16 @@ Total no. 'N' = 6,368,725
 <a name="mapp_bamCov"></a>
 **3. Use bamCoverage**
 If you have a sample where you expect the genome to be covered completely, e.g. from genome sequencing, a very trivial solution is to use bamCoverage with a bin size of 1 bp and the --outFileFormat option set to 'bedgraph'. You can then count the number of non-Zero bins (= bp) which will indicate the mappable genome size for this specific sample.
+
+**4. Use genomeCoverageBed**
+The BEDtool genomeCoverageBed can be used to calculate the number of bp in the genome for which 0 reads can be found overlapping. As described on the [BEDtools website](http://bedtools.readthedocs.org/en/latest/content/tools/genomecov.html "go to genomeCov description"), you need:
+
+* a file with the choromosome sizes of your sample's organism
+* a position-sorted BAM file
+
+```
+bedtools genomecov -ibam sortedBAMfile.bam -g genome.size
+```
 
 ______________________________________________
 <a name="2bit"></a>
