@@ -101,7 +101,7 @@ Each cluster will get its own box, exactly the same way as different groups of r
 
 If you indicated 3 clusters for k-means clustering, enter here: C1, C2, C3 &rarr; instead of the full default label ("cluster 1"), the heatmap will be labeled with the abbreviations.
 
-In the command line, use the --label option.
+In the command line, use the --regionsLabel option to define your customized names.
 ______________________________________________
 <a name="draftGenome"></a>
 #### What do I have to pay attention to when working with a draft version of a genome?
