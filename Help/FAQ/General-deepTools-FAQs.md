@@ -2,6 +2,7 @@
 * [How does deepTools handle data from paired-end sequencing?](#PE)
 * [I just want to try out a tool, how can I optimize the computation time?](#compTime)
 * [Does it speed up the computation if I limit bamCorrelate to one chromosome, but keep the same numbers and sizes of sampling bins?](#bamCorrelateLimit)
+* [Can I specify more than one chromosome in the --regions Option?](#regionsLimit)
 * [When should I exclude regions from computeGCbias?](#excludeGC)
 * [When should I use bamCoverage, when bamCompare?](#bamCompare_vs_bamCoverage)
 
@@ -22,24 +23,52 @@ Generally, all the modules working with [BAM] files (_bamCorrelate, bamCoverage,
 ______________________________________________
 <a name="compTime"></a>
 #### How can I test a tool with little computation time? 
-When you're playing around with the tools to see what kinds of results they will produce: limit the operation to one chromosome only to __save computation time__! ("advanced output options" &rarr; "Region of the genome to limit the operation to")
+When you're playing around with the tools to see what kinds of results they will produce: limit the operation to one chromosome only to __save computation time__! ("advanced output options" &rarr; "Region of the genome to limit the operation to"). The following tools currently have this option:
+* [bamCorrelate][]
+* [bamFingerprint][]
+* [computeGCbias][], [correctGCbias]
+* [bamCoverage][], [bamCompare][]
+
+Be aware that you can limit the operation to only _one_ chromosome (or _one_ specific locus on a chromosome), if you would like to limit the operation to more than one region, see the [answer below](#regionsLimit).
 
 ______________________________________________
 <a name="bamCorrelateLimit"></a>
 #### Does it speed up the computation if I limit bamCorrelate to one chromosome, but keep the same numbers and sizes of sampling bins?
-Yes. However, the way [bamCorrelate][] (and all the other deepTools handle the option "limit the computation to a specific region" is as follows: first, the _entire_ genome represented in the BAM file will be regarded and sampled, _then_ all the regions or sampled bins that do not overlap with the region indicated by the user will be discarded. This means that if you wanted 10,000 bins to be sampled and you focus on, let's say, chromosome 2, the final computation will not be performed on the whole set of 10,000 bins, but only on those bins that overlap with chromosome 2.
+Yes. However, the way [bamCorrelate][] (and all the other deepTools handle the option "limit the computation to a specific region" (or --region) is as follows: first, the _entire_ genome represented in the [BAM][] file will be regarded and sampled, _then_ all the regions or sampled bins that do not overlap with the region indicated by the user will be discarded. This means that if you wanted 10,000 bins to be sampled and you focus on, let's say, chromosome 2, the final computation will not be performed on the whole set of 10,000 bins, but only on those bins that overlap with chromosome 2.
+
+______________________________________________
+<a name="regionsLimit"></a>
+#### Can I specify more than one chromosome in the --regions Option?
+Several programs have the option to limit the operation to a specific region (i.e. to reduce computation time). The input must be given in the format of chr:start:end, for example "chr10" or "chr10:456700:891000". It is not possible to indicate more than one region, e.g. chr10, chr11 - __this will not work__!
+
+Here are some ideas for workarounds if you do find yourself in a situation where you would in fact like to limit the operation to more than one region:
+
+* __general workaround__: since all the tools that have the --region option work on BAM files, you could _filter your reads_ prior to running the program, e.g. using intersectBed with --abam or samtools view. Use the resulting (smaller) BAM file for the deepTools program of your choice.
+
+```
+samtools view -b -L regionsOfInterest.bed Reads.bam > ReadsOverlappingWithRegionsOfInterest.bam
+````
+```
+intersectBed -abam Reads.bam -b regionsOfInterest.bed > ReadsOverlappingWithRegionsOfInterest.bam
+```
+
+[computeGCbias][] and [bamCorrelate][] offer in-build solutions:
+ 
+* __bamCorrelate__: bamCorrelate has two modes, bins and BED. If you make use of the BED mode (for details, see [here](https://github.com/fidelram/deepTools/wiki/QC#important-parameters)), you can supply a BED file of regions that you would like to limit the operation to. This will do the same thing as in the general workaround mentioned above.
+* __computeGCbias__: You can make use of the --filterOut option of [computeGCbias](https://github.com/fidelram/deepTools/wiki/All-command-line-options#computegcbias-optional-arguments "go to the list of optional computeGCbias arguments"). You will first need to create a BED file that contains all the regions you are _not_ interested in. Then supply this file of RegionsOf__Non__Interest.bed to computeGCbias.
+
 ______________________________________________
  <a name="excludeGC"></a>
 #### When should I exclude regions from computeGCbias?
-In general, we recommend that you should only correct for GC bias (using [computeGCbias] followed by [correctGCbias]) if you observe that the majority of the genome (the region between 30-60%) is continuously GC-biased __and__ you want to compare this sample with another sample that is not GC-biased.
+In general, we recommend that you should only correct for GC bias (using [computeGCbias][] followed by [correctGCbias][]) if you observe that the majority of the genome (the region between 30-60%) is continuously GC-biased __and__ you want to compare this sample with another sample that is not GC-biased.
 
-Sometimes, a certain GC bias is expected, for example for ChIP samples of H3K4me3 in mammalian samples where GC-rich promoters are expected to be enriched. To not confound the GC bias caused by the library preparation with the inherent, expected GC bias, we incorporated the possibility to supply a file of regions to [computeGCbias] that will be excluded from the GC bias calculation. This file should typically contain those regions that one expects to be significantly enriched per se. This way, the [computeGCbias] will focus on background regions.
+Sometimes, a certain GC bias is expected, for example for ChIP samples of H3K4me3 in mammalian samples where GC-rich promoters are expected to be enriched. To not confound the GC bias caused by the library preparation with the inherent, expected GC bias, we incorporated the possibility to supply a file of regions to [computeGCbias][] that will be excluded from the GC bias calculation. This file should typically contain those regions that one expects to be significantly enriched per se. This way, the [computeGCbias][] will focus on background regions.
 
 _____________________________
 <a name="bamCompare_vs_bamCoverage"></a>
 #### When should I use bamCoverage, when bamCompare?
 
-Both tools produce bigWig files, i.e. they translate the read-centered information from a [BAM][] file into scores for genomic regions of a fixed size. The only difference is the _number of BAM files_ that the tools use as input: while bamCoverage will only take one BAM file and produce a coverage file that is mostly normalized for sequencing depth, [bamCompare] will take _two_ [BAM][] files that can be compared with each other using several mathematical operations. [bamCompare] will always normalize for sequencing depth like bamCoverage, but then it will perform additional calculations depending on what the user chose, for example:
+Both tools produce bigWig files, i.e. they translate the read-centered information from a [BAM][] file into scores for genomic regions of a fixed size. The only difference is the _number of BAM files_ that the tools use as input: while bamCoverage will only take one BAM file and produce a coverage file that is mostly normalized for sequencing depth, [bamCompare][] will take _two_ [BAM][] files that can be compared with each other using several mathematical operations. [bamCompare][] will always normalize for sequencing depth like bamCoverage, but then it will perform additional calculations depending on what the user chose, for example:
 
 * __bamCompare__:
    * ChIP vs. [input][] → obtain a bigWig file of log2ratios(ChIP/input)
@@ -49,7 +78,7 @@ Both tools produce bigWig files, i.e. they translate the read-centered informati
 ______________________________________________
 <a name="compMatrix_overlap"></a>
 #### How does computeMatrix handle overlapping genome regions?
-If the [BED][] file supplied to computeMatrix contains regions that overlap, computeMatrix will report those regions and issue warnings, but they will just be taken as is. If you would like to avoid that overlapping regions are taken into account, you will need to clean the [BED][] file prior to using computeMatrix. There are several possibilities for modifying your [BED][] file.
+If the [BED][] file supplied to [computeMatrix][] contains regions that overlap, computeMatrix will report those regions and issue warnings, but they will just be taken as is. If you would like to avoid that overlapping regions are taken into account, you will need to clean the [BED][] file prior to using computeMatrix. There are several possibilities for modifying your [BED][] file.
 Let's say your file looks like this:
 
 ```
@@ -90,7 +119,7 @@ chr1	35	40	region4	1
 ______________________________________________
 <a name="hmresolution"></a>
 #### The heatmap I generated looks very "coarse", I would like a much more fine-grained image. 
-* decrease the __[bin][] size__ when generating the matrix using computeMatrix
+* decrease the __[bin][] size__ when generating the matrix using [computeMatrix][]
   * go to "advanced options" &rarr; "Length, in base pairs, of the non-overlapping [bin][] for averaging the score over the regions length" &rarr; define a smaller value, e.g. 50 or 25 bp
 * make sure, however, that you used a sufficiently small [bin][] size when calculating the bigWig file, though (if generated with deepTools, you can check the option "[bin][] size")
 
@@ -107,8 +136,8 @@ ______________________________________________
 #### What do I have to pay attention to when working with a draft version of a genome?
 If you are working with sequences from a genome that is not included in our standard descriptions, you need to pay attention to two sets of data that you might need using deepTools:
 
-1. __Effective genome size__ - this is mostly needed for bamCoverage and bamCompare, see [below](#effGenomeSize) for details
-2. __Reference genome sequence in 2bit format__ - this is needed for computeGCbias, see [below](#2bit) for details
+1. __Effective genome size__ - this is mostly needed for [bamCoverage][] and [bamCompare][], see [below](#effGenomeSize) for details
+2. __Reference genome sequence in 2bit format__ - this is needed for [computeGCbias][], see [below](#2bit) for details
 
 ______________________________________________
 <a name="effGenomeSize"></a>
