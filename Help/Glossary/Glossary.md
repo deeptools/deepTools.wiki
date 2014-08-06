@@ -17,7 +17,7 @@ for a more thorough list of available reference genomes and their abbreviations,
 | Acronym 	| full phrase         			| Synonyms/Explanation	|
 |---------	|----------------------------	|-----------|
 | <ANYTHING>-seq| -sequencing  |indicates that an experiment was completed by DNA sequencing using NGS	|
-| ChIP-seq	| chromatin immunoprecipitation sequencing | NGS technique for detecting transcription factor binding sites and histone modifications (see entry "Input" for more information) |
+| ChIP-seq	| chromatin immunoprecipitation sequencing | NGS technique for detecting transcription factor binding sites and histone modifications (see entry ["Input"](https://github.com/fidelram/deepTools/wiki/Glossary#terminology) for more information) |
 | DNase		| deoxyribonuclease	I			| DNase I digestion is used to determine active ("open") chromatin regions|
 | HTS		| high-throughput sequencing	|next-generation sequencing, massive parallel short read sequencing, deep sequencing	|
 | MNase		| micrococcal nuclease			| MNase digestion is used to determine sites with nucleosomes	|
