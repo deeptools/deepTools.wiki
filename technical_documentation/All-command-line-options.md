@@ -166,7 +166,7 @@ For details on bamCorrelate, see the [tool details](https://github.com/fidelram/
 | Command | Expected Input | Explanation |
 |:----:|:----:|:----|
 | --labels | NAMES | List of labels to use in the image. If no labels are given, the file names will be used instead. Separate the labels by space, e.g. --labels sample1 sample2 sample3 (default: None) |
-| --zMin | NUMBER	| Minimum value for the heatmap intensities. If not specified the value is set automatically (default: None) |
+| --zMin | NUMBER	| Minimum value for the heatmap intensities. If not specified the value is set automatically (default: None) See [this FAQ here](https://github.com/fidelram/deepTools/wiki/General-deepTools-FAQs#hm_scaling) for details. |
 | --zMax | NUMBER| Maximum value for the heatmap intensities. If not specified the value is set automatically (default: None) |
 | --colorMap	 | {Spectral, summer, coolwarm, Set1, Set2, Set3, Dark2, hot, RdPu, YlGnBu, RdYlBu, gist_stern, cool, gray, GnBu, gist_ncar, gist_rainbow, CMRmap, bone, RdYlGn, spring, terrain, PuBu, spectral, gist_yarg, BuGn, bwr, cubehelix, YlOrRd, Greens, PRGn, gist_heat, Paired, hsv, Pastel2, Pastel1, BuPu, copper, OrRd, brg, gnuplot2, jet, gist_earth, Oranges, PiYG, YlGn, Accent, gist_gray, flag, BrBG, Reds, RdGy, PuRd, Blues, Greys, autumn, pink, binary, winter, gnuplot, RdBu, prism, YlOrBr, rainbow, seismic, Purples, ocean, PuOr, PuBuGn, afmhot} | Color map to use for the heatmap. For exemplary plots for all the color schemes, click [here](http://www.astro.lsa.umich.edu/~msshin/science/code/matplotlib_cm/) (default: Reds) |
 
