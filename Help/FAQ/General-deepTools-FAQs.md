@@ -117,8 +117,8 @@ $ sort -k1,1 -k2,2n testBed.bed | mergeBed -i stdin -n -nms | awk '$NF < 2 {prin
 chr1	35	40	region4	1
 ```
 ______________________________________________
-
-* [Why does the maximum value in the heatmap not equal the maximum value in the matrix?] (https://github.com/fidelram/deepTools/wiki/General-deepTools-FAQs#hm_scaling)
+<a name="hm_scaling"></a>
+#### Why does the maximum value in the heatmap not equal the maximum value in the matrix?
 
 The entire question went like this:
 
