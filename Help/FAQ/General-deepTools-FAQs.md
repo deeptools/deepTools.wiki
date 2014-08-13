@@ -8,6 +8,7 @@
 
 ###### computeMatrix/heatmapper
 * [How does computeMatrix handle overlapping genome regions?](#compMatrix_overlap)
+* [Why does the maximum value in the heatmap not equal the maximum value in the matrix?](#hm_scaling)
 * [How can I increase the resolution of the heatmap?](#hmresolution)
 * [How can I change the automatic labels of the clusters in a k-means clustered heatmap?](#hmlabels)
 
@@ -115,6 +116,39 @@ chr1	35	40	region4	1
 $ sort -k1,1 -k2,2n testBed.bed | mergeBed -i stdin -n -nms | awk '$NF < 2 {print $0}'
 chr1	35	40	region4	1
 ```
+______________________________________________
+
+* [Why does the maximum value in the heatmap not equal the maximum value in the matrix?] (https://github.com/fidelram/deepTools/wiki/General-deepTools-FAQs#hm_scaling)
+
+The entire question went like this:
+
+_The max scale in the heatmap does not correspond to the max. values in the matrix. This suggests that some scaling/normalization is done prior to heatmap plot. (ex: I have values in the matrix going up to 50 and the scales on the matrix goes from 0 to ~13)_
+
+Indeed, if you do not indicate --zMax and/or --zMin together with the heatmapper command, the default of heatmapper is to remove outliers. We have found that this is beneficial in most cases as outliers tend to screw up the color schemes. In the code, this looks like this:
+
+```
+if zMin is None:
+    matrixFlatten = flattenMatrix(hm.matrixDict)
+    # try to avoid outliers by using np.percentile
+    zMin = np.percentile(matrixFlatten, 1.0)
+    
+    if np.isnan(zMin):
+      zMin = None
+
+...
+
+if zMax is None:
+    if matrixFlatten is None:
+      matrixFlatten = flattenMatrix(hm.matrixDict)
+
+# try to avoid outliers by using np.percentile
+   zMax = np.percentile(matrixFlatten, 98.0)
+
+   if np.isnan(zMax):
+      zMax = None
+```
+
+If you would like to include the entire range, you can set --zMax and --zMin to the min and max values you find in your matrix.
 
 ______________________________________________
 <a name="hmresolution"></a>
