@@ -9,6 +9,7 @@ Here, we are collecting issues we have encountered over the time. Feel free to c
 
 ###### Heatmapper
 * [How does computeMatrix handle overlapping genome regions?](https://github.com/fidelram/deepTools/wiki/General-deepTools-FAQs#compMatrix_overlap)
+* [Why does the maximum value in the heatmap not equal the maximum value in the matrix?] (https://github.com/fidelram/deepTools/wiki/General-deepTools-FAQs#hm_scaling)
 * [How can I increase the resolution of the heatmap?](https://github.com/fidelram/deepTools/wiki/General-deepTools-FAQs#hmresolution)
 * [How can I change the automatic labels of the clusters in a kmeans clustered heatmap?](https://github.com/fidelram/deepTools/wiki/General-deepTools-FAQs#hmlabels)
 
