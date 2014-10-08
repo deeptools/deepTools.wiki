@@ -1,4 +1,10 @@
- *deepTools version: 1.5.9 (September 2014)
+ **deepTools version: 1.5.9 (September 2014)**
+
+------------------------------------
+
+*Oct 2014: bamCoverage now has two new options: --centerReads and --missingDataAsZero*
+
+------------------------------------
 
 Here, you will find all the options available for the command line (almost all of them are also available in Galaxy, perhaps named slightly different).
 
@@ -27,6 +33,11 @@ A typical deepTools command could look like this:
 #### filtering BAMs while processing
   + ignoreDuplicates
   + minMappingQuality
+
+-------------------
+**If you use [bamCoverage][] or [bamCompare][] on samples that have many duplicates or many reads of low quality, it might be better to filter the BAM files *beforehand* as the filtering by deepTools is done *after* the scaling factors are calculated. If you know that your files will be strongly affected by the filtering, this might lead to non-optimal scaling factors!**
+
+--------------- 
 
 To tell a program to use a certain option (e.g. to ignore duplicate reads), you will have to give the option name preceded by two hyphens (e.g. --ignoreDuplicates). In the tables on this page, we try to list:
 
@@ -128,7 +139,7 @@ For details on bamCorrelate, see the [tool details](https://github.com/fidelram/
 >| Command | Expected Input | Explanation |
 |:----:|:----:|:----|
 | --binSize | INTEGER	| Length in base pairs for a window used to sample the genome.  (default: 10000) |
-|--distanceBetweenBins | INTEGER | By default, bamCorrelate considers consecutive bins of the specified --binSize. However, to reduce the computation time, a larger distance between bins can by given. Larger distances result in less bins being considered. (default: 0)|
+|--distanceBetweenBins | INTEGER | By default, bamCorrelate considers **consecutive** bins of the specified bin size (--binSize option). This means that the sampling is not random! However, to reduce the computation time, a larger distance between bins can by given. Larger distances result in less bins being considered. (default: 0)|
 |--doNotRemoveOutliers | |By default, bins with very large counts are removed. By setting this option outliers will not be removed. Bins with abnormally high reads counts artificially increase pearson correlation; that's why, by default, bamCorrelate tries to remove outliers using the median absolute deviation ([MAD][]) method applying a threshold of 200 to only consider extremely large deviations from the median. [ENCODE blacklist][] page contains useful information about regions with unusually high counts.
 
 | Command | Expected Input | Explanation |
@@ -312,6 +323,8 @@ For details on bamCorrelate, see the [tool details](https://github.com/fidelram/
 | --normalizeTo1x |  NUMBER	| Report read coverage normalized to 1x sequencing depth (also known as **R**eads **P**er **G**enomic Content (RPGC)). Sequencing depth is defined as: (total number of mapped reads * fragment length) / effective genome size. To use this option, the effective genome size has to be indicated after the command**. The effective genome size is the portion of the genome that is mappable. Large fractions of the genome are stretches of NNNN that should be discarded. Also, if repetitive regions were not included in the mapping of reads, the effective genome size needs to be adjusted accordingly. Common values are: mouse/mm9: 2150570000, human/hg19:2451960000, _D.melanogaster_/dm3:121400000 and _C.elegans_/ce10:93260000. See Table 2 of [this article](http://www.plosone.org/article/info:doi/10.1371/journal.pone.0030377) or [here](http://www.nature.com/nbt/journal/v27/n1/fig_tab/nbt.1518_T1.html) for several effective genome sizes. (default: None) |
 | --normalizeUsingRPKM | 	| Use Reads Per Kilobase per Million reads to normalize the number of reads per bin. The formula is: **RPKM (per bin) = number of reads per [bin][] / ( number of mapped reads ( in millions) * [bin][] length (kb) )** (default: False) |
 | --ignoreForNormalization | LIST	| A list of chromosome names separated by comma and limited by quotes, containing those chromosomes that want to be excluded for computing the normalization. For example, --ignoreForNormalization "chrX, chrM" (default: None) |
+| --centerReads  |   | By adding this option reads are centered with respect to the fragment length. For paired-end data the read is centered at the fragment length defined by the two fragment ends. For single-end data, the given fragment length is used. This option is useful to get a sharper signal around enriched regions. (default: False) |
+| --missingDataAsZero | {yes,no} | This parameter determines if missing data should be treated as zeros. If set to "no", missing data will be ignored and not included in the output file. Missing data is defined as those bins for which no overlapping reads are found. (default: yes) |
 | --binSize | INTEGER	| Size of the bins in bp for the output of the [bigWig][]/[bedGraph][] file. (default: 50) |
 | --region | CHR:START:END	| Region of the genome to limit the operation to - this is useful when testing parameters to reduce the computing time. The format is chr:start:end, for example --region chr10 or --region chr10:456700:891000. (default: None) |
 | --numberOfProcessors | INTEGER 	| Number of processors to use. Type "max/2" to use half the maximum number of processors or "max" to use all available processors. (default: max/2) |
