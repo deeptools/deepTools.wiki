@@ -1,6 +1,4 @@
- *deepTools version: 1.5.7 (February 2014)* (this is _not_ the latest release! but only few options have changed and will soon be included here)
-
-### *WORK IN PROGRESS*
+ *deepTools version: 1.5.9 (September 2014)
 
 Here, you will find all the options available for the command line (almost all of them are also available in Galaxy, perhaps named slightly different).
 
