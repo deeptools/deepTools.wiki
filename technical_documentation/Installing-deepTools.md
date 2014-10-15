@@ -14,7 +14,7 @@ Installation
 * [Installing deepTools within a local _Galaxy instance_](#galaxy)
 * [Installing deepTools with a _Galaxy instance_ using _docker_](#dockergalaxy)
 * [Installing deepTools from source (Linux)](#linux)
-* [Installaing deepTools on a Mac](#mac)
+* [Installing deepTools on a Mac](#mac)
 * [Troubleshooting](#trouble)
 
 -------------------------------------------------
