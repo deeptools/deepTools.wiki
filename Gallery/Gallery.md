@@ -177,12 +177,12 @@ $ deepTools-1.5.7/bin/heatmapper \
 ```
 [go to top][]
 
-<a name="hmCpG"></a>
+<a name="hmGomez"></a>
 ## Histone marks for genes of the mosquito _Anopheles gambiae_
 
 This figure was taken from [Gómez-Díaz et al. (2014): Insights into the epigenomic landscape of the human malaria vector _Anopheles gambiae_. Fron Genet Aug15;5:277](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC4133732/). It shows the distribution of H3K27me3 (left) and H3K27ac (right) with respect to gene features in _A. gambiae_ midguts. The enrichment or depletion is shown relative to chromatin input. The regions in the map comprise gene bodies flanked by a segment of 200 bp at the 5′ end of TSSs and TTSs. Average profiles across gene regions ±200 bp for each histone modification are shown on top.
 
-<a href="https://raw.github.com/fidelram/deepTools/master/gallery/hm_histonesGomez.png"><img src="https://raw.github.com/fidelram/deepTools/master/gallery/hm_Gomez.png"/ Title="Histones marks for genes of Anopheles gambiae"  width="400"></a> 
+<a href="https://raw.github.com/fidelram/deepTools/master/gallery/hm_histonesGomez.png"><img src="https://raw.github.com/fidelram/deepTools/master/gallery/hm_histonesGomez.png" Title="Histones marks for genes of Anopheles gambiae"  width="400"></a> 
 
 [go to top][]
 
