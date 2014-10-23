@@ -22,6 +22,8 @@ To get an idea of the analyses that can be performed using deepTools, please see
 
 If you already know that deepTools is exactly what you have been looking for, the information about the [[Installation|Technical-documentation]] is probably for you.
 
+Note that the [publication of deepTools](http://nar.oxfordjournals.org/content/42/W1/W187.long) also contains a [deepTools manual in pdf format](http://nar.oxfordjournals.org/content/suppl/2014/05/05/gku365.DC1/nar-00319-web-b-2014-File007.pdf).
+
 ## Need help with troubleshooting?
 
 * check our [[FAQ|FAQ]]
