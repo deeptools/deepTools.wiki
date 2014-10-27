@@ -146,7 +146,7 @@ $ deepTools-1.5.7/bin/heatmapper \
 
 In addition to the methylation of histone tails, the cytosine of DNA itself can also be methylated (for more information on CpG methylation, read [here](http://www.nature.com/scitable/topicpage/the-role-of-methylation-in-gene-expression-1070)). In mammalian genomes, most CpGs are methylated except when they occur at gene promoters that need to be kept unmethylated to show full transcriptional activity. In the following heatmaps, we used genes that were determined to be expressed primarily in ES cells and checked the percentages of methylated cytosines around their transcription start sites. The blue signal indicates that very few methylated cytosines are found. When you compare the CpG methylation signal between ES cells and NP cells, you can see that the majority of genes remains unmethylated, but the general amount of CpG methylation around the TSSs increases as indicated by the stronger red signal and the slight elevation of the CpG methylation signal in the summary plot. This supports the notion that the genes stored in the BED file indeed tend to be more expressed in ES cells than in NP cells.
 
-These image was taken from [Chelmicki & Dündar et al. (2014), eLife](http://elifesciences.org/content/3/e02024).
+This image was taken from [Chelmicki & Dündar et al. (2014), eLife](http://elifesciences.org/content/3/e02024).
 
 <a href="https://raw.github.com/fidelram/deepTools/master/gallery/hm_CpG.png"><img src="https://raw.github.com/fidelram/deepTools/master/gallery/hm_CpG.png"/ Title="Heatmaps CpG methylation percentages around the TSS of ESC-active genes"  width="400"></a> 
 
