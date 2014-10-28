@@ -10,6 +10,10 @@
 
 <a href="https://github.com/fidelram/deepTools/wiki/Gallery#hmGomez"><img src="https://raw.github.com/fidelram/deepTools/master/gallery/hm_histonesGomez_thumb.png"/ Title="Histones marks in Anopheles gambiae"></a>
 
+<a href="https://github.com/fidelram/deepTools/wiki/Gallery#hmBulut"><img src="https://raw.github.com/fidelram/deepTools/master/gallery/hm_Bulut_thumb.png"/ Title="Repeat conservation scores and histone marks"></a>
+
+<a href="https://github.com/fidelram/deepTools/wiki/Gallery#covIbrahim"><img src="https://raw.github.com/fidelram/deepTools/master/gallery/coverage_Ibrahim_thumb.png"/ Title="ChIP-seq read coverages and peak calling results"></a>
+
 </div>
 
 ----------------------------------------------
@@ -188,6 +192,23 @@ This figure was taken from [Gómez-Díaz et al. (2014): Insights into the epigen
 
 [go to top][]
 
+<a name="hmBulut"></a>
+## Signals of repressive chromatin marks, their enzymes and repeat element conservation scores
+
+This image is from [Bulut-Karsliogu and De La Rosa-Velázquez et al. (2014), Mol Cell.](http://www.sciencedirect.com/science/article/pii/S1097276514004535) The heatmaps depict various signal types for unscaled peak regions of proteins and histone marks associated with repressed chromatin. The peaks were separated into those containing long interspersed elements (LINEs) on the forward and reverse strand. The signals include normalized ChIP-seq signals for H3K9me3, Suv39h1, Suv39h2, Eset, and HP1alpha-EGFP, followed by LINE and ERV content and repeat conservation scores.
+
+<a href="https://raw.github.com/fidelram/deepTools/master/gallery/hm_Bulut.png"><img src="https://raw.github.com/fidelram/deepTools/master/gallery/hm_Bulut.png" Title="Repeat conservation scores and histone marks"  width="400"></a>
+
+[go to top][]
+
+<a name="covIbrahim"></a>
+## Normalized ChIP-seq signals and peak regions
+
+This image was published by [Ibrahim et al., 2014 (NAR)](http://bioinformatics.oxfordjournals.org/content/early/2014/09/26/bioinformatics.btu568). They used deepTools to generate extended reads per kilobase per million reads at 10 bp resolution and visualized the resulting coverage files in [IGV browser](dx.doi.org/10.1093/bib/bbs017)
+
+<a href="https://raw.github.com/fidelram/deepTools/master/gallery/coverage_Ibrahim.png"><img src="https://raw.github.com/fidelram/deepTools/master/gallery/coverage_Ibrahim.png" Title="ChIP-seq read coverages and peak calling results"  width="400"></a>
+
+[go to top][]
 ------------------------------------
 [Whyte et al., 2013]: http://dx.doi.org/10.1016/j.cell.2013.03.035 "Master Transcription Factors and Mediator Establish Super-Enhancers at Key Cell Identity Genes"
 [DNase signal from UCSC]: http://hgdownload.cse.ucsc.edu/goldenPath/mm9/encodeDCC/wgEncodeUwDnase/wgEncodeUwDnaseEscj7S129ME0SigRep1.bigWig "download DNase sample from UCSC"
