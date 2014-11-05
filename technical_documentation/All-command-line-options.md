@@ -409,7 +409,7 @@ For details on the differences between the two modes, please check the tool deta
 
 | Command | Expected Input | Explanation |
 |:----:|:----:|:----|
-| --regionsFileName | FILENAME	| File should and contain the regions to plot in [BED][] or GFF format. (default: None) |
+| --regionsFileName | FILENAME	| File should and contain the regions to plot in [BED][] format. (default: None) |
 | --scoreFileName | FILENAME	| [bigWig][] file with the scores to be visualized. BigWig files can be obtained by using the [bamCoverage][] or [bamCompare][] tools. |
 
 <a name="computeMatrix_opt"/></a>
