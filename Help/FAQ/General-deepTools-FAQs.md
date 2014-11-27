@@ -23,13 +23,15 @@ Generally, all the modules working with [BAM] files (_bamCorrelate, bamCoverage,
 ______________________________________________
 <a name="compTime"></a>
 #### How can I test a tool with little computation time? 
-When you're playing around with the tools to see what kinds of results they will produce: limit the operation to one chromosome only to __save computation time__! ("advanced output options" &rarr; "Region of the genome to limit the operation to"). The following tools currently have this option:
+When you're playing around with the tools to see what kinds of results they will produce, you can limit the operation to one chromosome or a specific region save computation time. In Galaxy, you will find this under "advanced output options" &rarr; "Region of the genome to limit the operation to"; the command line option is called "--region" (CHR:START:END).
+
+The following tools currently have this option:
 * [bamCorrelate][]
 * [bamFingerprint][]
 * [computeGCbias][], [correctGCbias]
 * [bamCoverage][], [bamCompare][]
 
-The option works as follows: first, the _entire_ genome represented in the [BAM][] file will be regarded and sampled, _then_ all the regions or sampled bins that do not overlap with the region indicated by the user will be discarded.
+It works as follows: first, the _entire_ genome represented in the [BAM][] file will be regarded and sampled, _then_ all the regions or sampled bins that do not overlap with the region indicated by the user will be discarded.
 
 Be aware that you can limit the operation to only _one_ chromosome (or _one_ specific locus on a chromosome), if you would like to limit the operation to more than one region, see the [answer below](#regionsLimit).
 ______________________________________________
