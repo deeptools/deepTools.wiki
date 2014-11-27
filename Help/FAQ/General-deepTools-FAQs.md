@@ -1,7 +1,6 @@
 #### [General deepTools-related questions](#general)
 * [How does deepTools handle data from paired-end sequencing?](#PE)
 * [I just want to try out a tool, how can I optimize the computation time?](#compTime)
-* [Does it speed up the computation if I limit bamCorrelate to one chromosome, but keep the same numbers and sizes of sampling bins?](#bamCorrelateLimit)
 * [Can I specify more than one chromosome in the --regions Option?](#regionsLimit)
 * [When should I exclude regions from computeGCbias?](#excludeGC)
 * [When should I use bamCoverage, when bamCompare?](#bamCompare_vs_bamCoverage)
@@ -30,13 +29,9 @@ When you're playing around with the tools to see what kinds of results they will
 * [computeGCbias][], [correctGCbias]
 * [bamCoverage][], [bamCompare][]
 
+The option works as follows: first, the _entire_ genome represented in the [BAM][] file will be regarded and sampled, _then_ all the regions or sampled bins that do not overlap with the region indicated by the user will be discarded.
+
 Be aware that you can limit the operation to only _one_ chromosome (or _one_ specific locus on a chromosome), if you would like to limit the operation to more than one region, see the [answer below](#regionsLimit).
-
-______________________________________________
-<a name="bamCorrelateLimit"></a>
-#### Does it speed up the computation if I limit bamCorrelate to one chromosome, but keep the same numbers and sizes of sampling bins?
-Yes. However, the way [bamCorrelate][] (and all the other deepTools handle the option "limit the computation to a specific region" (or --region) is as follows: first, the _entire_ genome represented in the [BAM][] file will be regarded and sampled, _then_ all the regions or sampled bins that do not overlap with the region indicated by the user will be discarded. This means that if you wanted 10,000 bins to be sampled and you focus on, let's say, chromosome 2, the final computation will not be performed on the whole set of 10,000 bins, but only on those bins that overlap with chromosome 2.
-
 ______________________________________________
 <a name="regionsLimit"></a>
 #### Can I specify more than one chromosome in the --regions Option?
