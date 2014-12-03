@@ -6,6 +6,7 @@ The following software is required for proper installation and usage of deepTool
 * Python 2.7
 * numpy
 * scipy
+* pysam (>= 0.7.7)
 
 
 <a name="installation"/>
