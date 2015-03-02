@@ -79,7 +79,7 @@ This is what you would have to select to achieve the same result within Galaxy (
 
 Note that we supplied just _one_ BED-file via the command line whereas in Galaxy we indicated three different files (one per chromosome).
 
-On the command line, the program expects a BED file where different groups of genomic regions are concatenated into one file, where the beginning of each group should be indicated by "#group name".
+On the command line, the program expects a BED file where different groups of genomic regions are concatenated into one file, where each group should be indicated by "#group name" _following the last region_ of a particular group.
 The BED-file that was used here, contained 3 such lines and could be prepared as follows:
 
      $ grep ^chr2 AllGenes.bed > Dm.genes.indChromLabeled.bed
