@@ -12,6 +12,7 @@ Here, we are collecting issues we have encountered over the time. Feel free to c
 * [Why does the maximum value in the heatmap not equal the maximum value in the matrix?] (https://github.com/fidelram/deepTools/wiki/General-deepTools-FAQs#hm_scaling)
 * [How can I increase the resolution of the heatmap?](https://github.com/fidelram/deepTools/wiki/General-deepTools-FAQs#hmresolution)
 * [How can I change the automatic labels of the clusters in a kmeans clustered heatmap?](https://github.com/fidelram/deepTools/wiki/General-deepTools-FAQs#hmlabels)
+* [How can I manually specify several groups of regions (instead of clustering)?](https://github.com/fidelram/deepTools/wiki/General-deepTools-FAQs#hmgroups)
 
 ###### External data
 * [What do I have to pay attention to when working with a draft version of a genome?](https://github.com/fidelram/deepTools/wiki/General-deepTools-FAQs#draftGenome)
