@@ -10,6 +10,7 @@
 * [Why does the maximum value in the heatmap not equal the maximum value in the matrix?](#hm_scaling)
 * [How can I increase the resolution of the heatmap?](#hmresolution)
 * [How can I change the automatic labels of the clusters in a k-means clustered heatmap?](#hmlabels)
+* [How can I manually specify several groups of regions (instead of clustering)?](#hmgroups)
 
 ###### External data
 * [What do I have to pay attention to when working with a draft version of a genome?](#draftGenome)
@@ -162,6 +163,12 @@ Each cluster will get its own box, exactly the same way as different groups of r
 If you indicated 3 clusters for k-means clustering, enter here: C1, C2, C3 &rarr; instead of the full default label ("cluster 1"), the heatmap will be labeled with the abbreviations.
 
 In the command line, use the --regionsLabel option to define your customized names.
+
+______________________________________________
+<a name="hmgroups"></a>
+#### How can I manually specify several groups of regions (instead of clustering)?
+If you would like to compare the profiles and heatmaps for different groups of regions that you specified yourself, you need to tell computeMatrix to assess the BED file of regions accordingly. In Galaxy, you should add one BED file per group (i.e. genes.bed, exons.bed, introns.bed) while on the command line you should have just one BED file total with hashed lines indicating the end of a group. For more details, see the step-by-step-description [here](https://github.com/fidelram/deepTools/wiki/Visualizations#1st-example-heatmap-with-all-genes-scaled-to-the-one-size-and-user-specified-groups-of-genes).
+
 ______________________________________________
 <a name="draftGenome"></a>
 #### What do I have to pay attention to when working with a draft version of a genome?
