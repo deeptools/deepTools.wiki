@@ -93,9 +93,10 @@ Data import into Galaxy
 
 There are three main ways to populate your Galaxy history with data files:
 
-**1. [Data upload from your computer](#dataup)**
-**2. [Import a shared data set from the Galaxy data library](#dataim)**
-**3. [Download annotation data from public servers](#downloadann)**
+1. [Data upload from your computer](#dataup)
+2. [Import a shared data set from the Galaxy data library](#dataim)
+3. [Download annotation data from public servers](#downloadann)
+
 additional option: [Copy data sets between histories](#copy)
 
 
