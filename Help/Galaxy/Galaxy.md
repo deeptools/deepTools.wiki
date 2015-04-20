@@ -211,7 +211,7 @@ In contrast to deepTools that were developed for handling and generating _contin
      <img src="https://raw.github.com/fidelram/deepTools/master/examples/Gal_peaksVsBigWigs.png" Title="Screenshot of IGV browser displaying bigWig and BED files" />
 </a>
 
-We have included the peak callers [MACS][], [SICER][] and [CCAT][] within our Galaxy instance with [MACS][] being the most popular peak calling algorithm for the identification of localized transcription factor binding sites while [SICER][] was developed for diffuse ChIP-seq signals.
+We have included the peak callers [MACS][] and [SICER][] within our Galaxy instance with [MACS][] being the most popular peak calling algorithm for the identification of localized transcription factor binding sites while [SICER][] was developed for diffuse ChIP-seq signals. Note that MACS version 1.14 is quite different from MACS version 2 (which has still not been released officially).
 
 
 <a name="BED"></a>
