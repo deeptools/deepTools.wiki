@@ -113,7 +113,7 @@ For files >2GB there's the option to upload via an FTP server. If your data is a
 If you do not have access to an FTP server, you can directly upload to our Galaxy's FTP.
 * first register with deeptools.ie-freiburg.mpg.de (via “User” ⟶ “register”; registration requires an email address and is free of charge)
 * You will also need an FTP client, e.g. [filezilla](https://filezilla-project.org/ "Filezilla web site").
-* Then login to the __FTP client__ using your __deepTools Galaxy user name and password__ (host: deeptools.ie-freiburg.mpg.de). Down below you see a screenshot of how that looks like with filezilla.
+* Then login to the __FTP client__ using your __deepTools Galaxy user name and password__ (host: deeptools.ie-freiburg.mpg.de). Down below you see a screenshot of what that looks like with filezilla.
 * Copy the file you wish to upload to the remote site (in filezilla, you can simply drag the file to the window on the right hand side)
 * Go back to [deepTools Galaxy][]
 * Click on the tool "Upload file" (⟶ "Files uploaded via FTP") - here, the files you just copied over via filezilla should appear. Select the files you want and hit “execute”. They will be moved from the FTP server to your history (i.e. they will be deleted from the FTP once the upload was successful).
