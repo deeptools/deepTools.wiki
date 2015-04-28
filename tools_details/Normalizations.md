@@ -106,7 +106,7 @@ between the two BAM files. The --verbose option shows the common chromosomes use
 
 Here's an example command that generated the log2(ChIP/Input) values via the command line.
 
-    $ /deepTools-1.5/bin/bamCompare --bamfile1 ChIP.bam -bamfile2 Input.bam \
+    $ /deepTools-1.5/bin/bamCompare --bamfile1 ChIP.bam --bamfile2 Input.bam \
     --binSize 25 --fragmentLength 200 --missingDataAsZero no \
     --ratio log2 --scaleFactorsMethod SES -o log2ratio_ChIP_vs_Input.bw
     
