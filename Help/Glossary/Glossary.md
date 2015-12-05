@@ -76,7 +76,7 @@ Follow the links for more information on the different tool collections mentione
     *  its location in the genome
     *  etc.
 * highly recommended format for storing data
-* to make a BAM file human-readable, one can, for example, use the program samtools view (from UCSC tools) 
+* to make a BAM file human-readable, one can, for example, use the program *samtools view* 
 * for more information, see below for the definition of [SAM][] files
 
 <a name="bed"></a>
