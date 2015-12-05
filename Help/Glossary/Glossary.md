@@ -12,7 +12,7 @@ Reference genomes are usually referred to by their abbreviations, such as:
 * dm3 = _Drosophila melanogaster_, version 3
 * ce10 = _Caenorhabditis elegans_, version 10
 
-for a more thorough list of available reference genomes and their abbreviations, see the [UCSC data base](http://hgdownload.soe.ucsc.edu/downloads.html "go to the UCSC storage place of downloadable genome and annotation files").
+for a more comprehensive list of available reference genomes and their abbreviations, see the [UCSC data base](http://hgdownload.soe.ucsc.edu/downloads.html "go to the UCSC storage place of downloadable genome and annotation files").
 
 | Acronym 	| full phrase         			| Synonyms/Explanation	|
 |---------	|----------------------------	|-----------|
