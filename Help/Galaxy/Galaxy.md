@@ -104,8 +104,8 @@ additional option: [Copy data sets between histories](#copy)
 #### Upload files from your computer
 The data upload of files <2 GB that lie on your computer is fairly straight-forward: click on the category "Get data" and choose the tool "Upload file". Then select the file via the "Browse" button.
         
-<a href="https://raw.github.com/fidelram/deepTools/master/examples/Gal_DataUpload.png" target="_blank">
-     <img src="https://raw.github.com/fidelram/deepTools/master/examples/Gal_DataUpload.png" Title="Screenshot of the data upload tool" />
+<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/Gal_DataUpload.png" target="_blank">
+     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/Gal_DataUpload.png" Title="Screenshot of the data upload tool" />
 </a>
 
 For files >2GB there's the option to upload via an FTP server. If your data is available via an URL that links to an FTP server, you can simply paste the URL in the empty text box. 
@@ -118,8 +118,8 @@ If you do not have access to an FTP server, you can directly upload to our Galax
 * Go back to [deepTools Galaxy][]
 * Click on the tool "Upload file" (⟶ "Files uploaded via FTP") - here, the files you just copied over via filezilla should appear. Select the files you want and hit “execute”. They will be moved from the FTP server to your history (i.e. they will be deleted from the FTP once the upload was successful).
 
-<a href="https://raw.github.com/fidelram/deepTools/master/examples/Gal_filezilla.png" target="_blank">
-     <img src="https://raw.github.com/fidelram/deepTools/master/examples/Gal_filezilla.png" Title="Screenshot of filezilla" />
+<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/Gal_filezilla.png" target="_blank">
+     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/Gal_filezilla.png" Title="Screenshot of filezilla" />
 </a>
 
 <a name="dataim"></a>
@@ -131,8 +131,8 @@ You can reach the data library via "Shared Data" in the top menu, then select "D
 
 Within the Data Library you will find a folder called "Sample Data" that contains data that we downloaded from the [Roadmap project][] and [UCSC][]. More precisely, we donwloaded the [FASTQ][] files and mapped the reads to the human reference genome (version hg19) to obtain the [BAM] files you see. In addition, you will find signal tracks of DNase-seq data from UCSC, bigWig files with GC content for flies and mice and some annotation files.
 
-<a href="https://raw.github.com/fidelram/deepTools/master/examples/Gal_DataLib.png" target="_blank">
-     <img src="https://raw.github.com/fidelram/deepTools/master/examples/Gal_DataLib.png" Title="Screenshot of how to get to the Data Library" />
+<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/Gal_DataLib.png" target="_blank">
+     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/Gal_DataLib.png" Title="Screenshot of how to get to the Data Library" />
 </a>
 
 <a name="downloadann"></a>
@@ -145,13 +145,13 @@ You can access the data stored at UCSC or BioMart conveniently through our Galax
 The majority of annotation files will probably be in BED format, however, you can also find other data sets. UCSC, for example, offers a wide range of data that you can browse via the "group" and "track" menus (for example, you could download the GC content of the genome as a signal file from UCSC via the "group" menu ("Mapping and Sequencing Tracks"). Note, however, that the download through this interface is limited to 100,000 lines per file which might not be sufficient for some mammalian data sets). 
 
 Here's a screenshot from downloading a BED-file of all RefSeq genes defined for the human genome (version hg19):
-<a href="https://raw.github.com/fidelram/deepTools/master/examples/Gal_UCSC.png" target="_blank">
-     <img src="https://raw.github.com/fidelram/deepTools/master/examples/Gal_UCSC.png" Title="Screenshot of the UCSC main table browser (not Genome Browser)" />
+<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/Gal_UCSC.png" target="_blank">
+     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/Gal_UCSC.png" Title="Screenshot of the UCSC main table browser (not Genome Browser)" />
 </a>
 
 And here's how you would do it for the BioMart approach:
-<a href="https://raw.github.com/fidelram/deepTools/master/examples/Gal_biomart.png" target="_blank">
-     <img src="https://raw.github.com/fidelram/deepTools/master/examples/Gal_biomart.png" Title="Screenshot of the BioMart main table browser" />
+<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/Gal_biomart.png" target="_blank">
+     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/Gal_biomart.png" Title="Screenshot of the BioMart main table browser" />
 </a>
 
 Per default, __BioMart will not output a BED file__ like UCSC does. It is therefore important that you make sure you get all the information you need (most likely: chromosome, gene start, gene end, ID, strand) via the "Attributes" section. You can click on the "Results" button at any time to check the format of the table that will be sent to Galaxy (Note that the strand information will be decoded as 1 for "forward" or "plus" strand and -1 for "reverse" or "minus" strand.)
@@ -207,8 +207,8 @@ In ChIP-seq analysis, peak calling algorithms are essential downstream analysis 
 
 In contrast to deepTools that were developed for handling and generating _continuous_ genome-wide profiles, peak calling will result in a _list of genomic regions_. Have a look at the screenshot to understand the difference.
 
-<a href="https://raw.github.com/fidelram/deepTools/master/examples/Gal_peaksVsBigWigs.png" target="_blank">
-     <img src="https://raw.github.com/fidelram/deepTools/master/examples/Gal_peaksVsBigWigs.png" Title="Screenshot of IGV browser displaying bigWig and BED files" />
+<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/Gal_peaksVsBigWigs.png" target="_blank">
+     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/Gal_peaksVsBigWigs.png" Title="Screenshot of IGV browser displaying bigWig and BED files" />
 </a>
 
 We have included the peak callers [MACS][] and [SICER][] within our Galaxy instance with [MACS][] being the most popular peak calling algorithm for the identification of localized transcription factor binding sites while [SICER][] was developed for diffuse ChIP-seq signals. Note that MACS version 1.14 is quite different from MACS version 2 (which has still not been released officially).
@@ -261,8 +261,8 @@ Workflows
 --------------------
 Workflows are Galaxy's equivalent of protocols. This is a very useful feature as it allows users to _share their protocols and bioinformatic analyses_ in a very easy and transparent way.
 This is the graphical representation of a Galaxy workflow that can easily be modified via drag'n'drop within the workflows manual (you must be registered with deepTools Galaxy to be able to generate your own workflows or edit published ones).
-<a href="https://raw.github.com/fidelram/deepTools/master/examples/Gal_workflow.png" target="_blank">
-     <img src="https://raw.github.com/fidelram/deepTools/master/examples/Gal_workflow.png" Title="Example Galaxy workflow" />
+<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/Gal_workflow.png" target="_blank">
+     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/Gal_workflow.png" Title="Example Galaxy workflow" />
 </a>
 
 <a name="help"></a>
