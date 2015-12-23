@@ -42,8 +42,8 @@ The Galaxy team develops the platform, but since it is impossible to meet all bi
 
 Here is a screenshot of what you should see at [deeptools.ie-freiburg.mpg.de](http://deeptools.ie-freiburg.mpg.de):
 
-<a href="https://raw.github.com/fidelram/deepTools/master/examples/Gal_startsite.png" target="_blank">
-     <img src="https://raw.github.com/fidelram/deepTools/master/examples/Gal_startsite.png" Title="Screenshot of deepTools Galaxy" />
+<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/Gal_startsite.png" target="_blank">
+     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/Gal_startsite.png" Title="Screenshot of deepTools Galaxy" />
 </a>
 
 The start site contains 4 main features:
@@ -58,8 +58,8 @@ The start site contains 4 main features:
 
 For those visual learners, here's an annotated screenshot:
         
-<a href="https://raw.github.com/fidelram/deepTools/master/examples/Gal_startsite_with_comments.png" target="_blank">
-     <img src="https://raw.github.com/fidelram/deepTools/master/examples/Gal_startsite_with_comments.png" Title="Screenshot of deepTools Galaxy" />
+<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/Gal_startsite_with_comments.png" target="_blank">
+     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/Gal_startsite_with_comments.png" Title="Screenshot of deepTools Galaxy" />
 </a>
 
 In the default state of the tool panel you see the __tool categories__, e.g. "Get Data". If you click on them, you will see the __individual tools__ belonging to each category, e.g. "Upload File from your computer", "UCSC Main table browser" and "Biomart central server" in case you clicked on "Get Data". To use a tool such as "Upload File from your computer", just click on it.
@@ -70,13 +70,13 @@ Once you've uploaded any kind of data, you will find the history on the right ha
 
 Have a look at the following screenshot to get a feeling for how many information Galaxy keeps for you (which makes it very feasible to reproduce any analysis):
 
-<a href="https://raw.github.com/fidelram/deepTools/master/examples/Gal_screenshot_dataSet.png" target="_blank">
-     <img src="https://raw.github.com/fidelram/deepTools/master/examples/Gal_screenshot_dataSet.png" Title="a Galaxy data set" />
+<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/Gal_screenshot_dataSet.png" target="_blank">
+     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/Gal_screenshot_dataSet.png" Title="a Galaxy data set" />
 </a>
 
 Each data set can have 4 different states that are intuitively color-coded:
-<a href="https://raw.github.com/fidelram/deepTools/master/examples/Gal_screenshot_dataSetStates.png" target="_blank">
-     <img src="https://raw.github.com/fidelram/deepTools/master/examples/Gal_screenshot_dataSetStates.png" Title="different possible states of a Galaxy data set" />
+<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/Gal_screenshot_dataSetStates.png" target="_blank">
+     <img src="raw.githubusercontent.com/fidelram/deepTools/release-1.6/Gal_screenshot_dataSetStates.png" Title="different possible states of a Galaxy data set" />
 </a>
 
 If you encounter a failure after you've run a tool, please follow those steps (in this order):
