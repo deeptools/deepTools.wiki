@@ -18,7 +18,7 @@ The main reason why deepTools was started is the simple fact that in 2011 we cou
 
 
 The flow chart below depicts the different tool modules that are currently available within deepTools (deepTools modules are written in bold red and black font). For more information on a typical analysis pipeline, read the text below and [What deepTools can do](#overview).
-![flowChartI](https://raw.github.com/fidelram/deepTools/master/examples/flowChart_BAMtoBIGWIG.png "Average analysis and QC workflow"). If you the file names in the figure mean nothing to you, please make sure to check our [Glossary](https://github.com/fidelram/deepTools/wiki/Glossary).
+![flowChartI](https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/flowChart_BAMtoBIGWIG.png "Average analysis and QC workflow"). If you the file names in the figure mean nothing to you, please make sure to check our [Glossary](https://github.com/fidelram/deepTools/wiki/Glossary).
 
 How we use deepTools <a name="howWe"></a>
 --------------------------------

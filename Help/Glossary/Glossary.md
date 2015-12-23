@@ -47,8 +47,8 @@ Data obtained from next-generation sequencing data must be processed several tim
 Here, we just want to give very brief key descriptions of the file, for elaborate information we will link to external websites. Be aware, that the file name sorting here is purely alphabetically, not according to their usage within an analysis pipeline that is depicted here:
 
  
-<a href="https://raw.github.com/fidelram/deepTools/master/examples/flowChart_FileFormats.png" target="_blank">
-     <img src="https://raw.github.com/fidelram/deepTools/master/examples/flowChart_FileFormats.png" Title=""Relationships between the different file formats within NGS data analysis pipelines"" />
+<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/flowChart_FileFormats.png" target="_blank">
+     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/flowChart_FileFormats.png" Title=""Relationships between the different file formats within NGS data analysis pipelines"" />
 </a>
 
 

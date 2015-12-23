@@ -7,8 +7,8 @@ deepTools contains 3 tools for the normalization of [BAM][] files:
 
 [Here](https://docs.google.com/file/d/0B8DPnFM4SLr2UjdYNkQ0dElEMm8/edit?usp=sharing "How to get from aligned reads to coverage profiles using deepTools") you can download slides that we used for teaching. They contain additional details about how the coverage files are generated and normalized.
 
-<a href="https://raw.github.com/fidelram/deepTools/master/examples/norm_IGVsnapshot_indFiles.png" target="_blank">
-     <img src="https://raw.github.com/fidelram/deepTools/master/examples/norm_IGVsnapshot_indFiles.png" Title="snapshots of bigWig files loaded in IGV" />
+<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/norm_IGVsnapshot_indFiles.png" target="_blank">
+     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/norm_IGVsnapshot_indFiles.png" Title="snapshots of bigWig files loaded in IGV" />
 </a>
 
 ------------------------------------------------------------------
@@ -72,8 +72,8 @@ Here's an exemplary command to generate a single [bigWig][] file out of a single
 
 Using [deepTools Galaxy][], this is what you would have done (pay attention to the hints on the command line as well!):
 
-<a href="https://raw.github.com/fidelram/deepTools/master/examples/norm_bamCoverage.png" target="_blank">
-     <img src="https://raw.github.com/fidelram/deepTools/master/examples/norm_bamCoverage.png" Title="deepTools Galaxy screenshot for bamCoverage of GC corrected reads" />
+<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/norm_bamCoverage.png" target="_blank">
+     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/norm_bamCoverage.png" Title="deepTools Galaxy screenshot for bamCoverage of GC corrected reads" />
 </a>
 
 
@@ -113,8 +113,8 @@ Here's an example command that generated the log2(ChIP/Input) values via the com
 
 The Galaxy equivalent:
 
-<a href="https://raw.github.com/fidelram/deepTools/master/examples/norm_bamCompare_Gal.png" target="_blank">
-     <img src="https://raw.github.com/fidelram/deepTools/master/examples/norm_bamCompare_Gal.png" Title="deepTools Galaxy screenshot of bamCompare" />
+<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/norm_bamCompare_Gal.png" target="_blank">
+     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/norm_bamCompare_Gal.png" Title="deepTools Galaxy screenshot of bamCompare" />
 </a>
 
 Note that the option "missing Data As Zero" can be found within the "advanced options" (default: no).
@@ -137,8 +137,8 @@ Here, you can choose how you would like to normalize to account for variation in
 Here, you get to choose how you want the two input files to be compared, e.g. by taking the ratio or by subtracting the second BAM file from the first BAM file etc. In case you do want to subtract one sample from the other, you will have to choose whether you want to normalize to 1x coverage (--normalizeTo1x) or to Reads Per Kilobase per Million reads (--normalizeUsingRPKM; similar to RNA-seq normalization schemes).
 
 
-<a href="https://raw.github.com/fidelram/deepTools/master/examples/norm_bamCompare.png" target="_blank">
-     <img src="https://raw.github.com/fidelram/deepTools/master/examples/norm_bamCompare.png" Title="Mathematical operations for comparing 2 BAM files implemented in bamCompare" />
+<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/norm_bamCompare.png" target="_blank">
+     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/norm_bamCompare.png" Title="Mathematical operations for comparing 2 BAM files implemented in bamCompare" />
 </a>
 
 
