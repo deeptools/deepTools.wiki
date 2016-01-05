@@ -27,7 +27,7 @@ Please see the [example figures](#examples) down below for explanations of param
 
 <a name="heatmapper"/></a>
 ## heatmapper
-The heatmapper depicts values extracted from the [bigWig][] file for each genomic region individually.
+The heatmapper (or, plotHeatmap as it will be called in deepTools2.0) depicts values extracted from the [bigWig][] file for each genomic region individually.
 It requires the output from computeMatrix and most of its options are related to tweaking the visualization only. The values calculated by computeMatrix are not changed.
 
 Definitely check the examples at the bottom of the page to get a feeling for how many things you can tune. In our [Gallery][] of images generated with deepTools, you might find additional insights into the possible use-cases of heatmapper and profiler.
@@ -42,7 +42,7 @@ This tool plots the average enrichments over all genomic regions supplied to com
 
 Here you see a typical, not too pretty example of a heatmap. We will use this example to explain several features of computeMatrix and heatmapper, so do take a closer look.
 
-### 1st example: Heatmap with all genes scaled to the one size and user-specified groups of genes
+### 1st example: Heatmap with all genes scaled to one size and user-specified groups of genes
 
 <a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/visual_hm_DmelPolII.png" target="_blank">
      <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/visual_hm_DmelPolII.png" Title="Heatmap of RNA Polymerase II ChIP-seq in D. melanogaster" />
@@ -107,7 +107,7 @@ In Galaxy, you can simply generate three different data sets starting from a who
     + __--missingDataColor__ this is in case you have very sparse data or were missing values make sense (e.g. when plotting methylated CpGs - half the genome should have no value). This option then allows you to pick out your favorite color for those regions. The default is black (was white when the above shown image was produced).
 
 
-### 2nd example: Summary plots with all genes scaled to the one size and user-specified groups of genes
+### 2nd example: Summary plots only
 
 Here's the __profiler__ plot corresponding to the heatmap above. There's one major difference though - do you spot it?
 
@@ -146,7 +146,7 @@ This is how you would have obtained this plot in Galaxy (only the part that's _d
 </a>
 
 
-### 3rd example: Heatmap with all genes scaled to the one size and kmeans clustering
+### 3rd example: Heatmap with kmeans clustering
 
 Instead of supplying groups of regions on your own, you can use the clustering function of heatmapper to get a first impression whether the signal of your experiment can be easily clustered into two or more groups of similar signal distribution.
 
