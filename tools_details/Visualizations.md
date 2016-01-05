@@ -18,9 +18,11 @@ Please see the [example figures](#examples) down below for explanations of param
 #### Output files
   + __obligatory__: zipped matrix of values to be used with _heatmapper_ and/or _profiler_
   + __optional__  (can also be generated with heatmapper or profiler in case you forgot to produce them in the beginning):
-    - BED-file of the regions sorted according to the calculated values
-    - list of average values per genomic bin
-    - matrix of values per genomic [bin][] per genomic interval
+    - BED-file of the regions sorted according to the calculated values (--outFileSortedRegions)
+    - list of average values per genomic bin (--outFileNameData)
+    - matrix of values per genomic [bin][] per genomic interval (--outFileNameMatrix)
+  + for more details, see [heatmapper's output options](https://github.com/fidelram/deepTools/wiki/All-command-line-options#heatmapper-output-parameters)
+
 
 
 <a name="heatmapper"/></a>
