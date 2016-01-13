@@ -1,3 +1,5 @@
+# For instructions on using deepTools 2.0 or newer, please [go here](http://deeptools.readthedocs.org/en/latest/). This page only applies to deepTools 1.5
+
 #### [General deepTools-related questions](#general)
 * [How does deepTools handle data from paired-end sequencing?](#PE)
 * [I just want to try out a tool, how can I optimize the computation time?](#compTime)

@@ -1,3 +1,5 @@
+# For instructions on using deepTools 2.0 or newer, please [go here](http://deeptools.readthedocs.org/en/latest/). This page only applies to deepTools 1.5
+
 <a name="pageTop"></a>
 <div style="text-align: center">
 <a href="https://github.com/fidelram/deepTools/wiki/Gallery#hmDNase"><img src="https://raw.github.com/fidelram/deepTools/master/gallery/hm_DNase_thumb.png"/ Title="DNase signal for mouse enhancers"></a>

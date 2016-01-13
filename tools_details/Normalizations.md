@@ -1,3 +1,5 @@
+# For instructions on using deepTools 2.0 or newer, please [go here](http://deeptools.readthedocs.org/en/latest/). This page only applies to deepTools 1.5
+
 deepTools contains 3 tools for the normalization of [BAM][] files:
 
 1. __correctGCbias__: if you would like to normalize your read distributions to fit the expected GC values, you can use the output from [computeGCbias](https://github.com/fidelram/deepTools/wiki/QC#wiki-computeGCbias "go to the chapter about data QC") and produce a GC-corrected [BAM][]-file.

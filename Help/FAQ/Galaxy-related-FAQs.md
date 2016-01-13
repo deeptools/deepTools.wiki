@@ -1,3 +1,5 @@
+# For instructions on using deepTools 2.0 or newer, please [go here](http://deeptools.readthedocs.org/en/latest/). This page only applies to deepTools 1.5
+
 Make sure to check the [[general FAQ section|General-deepTools-FAQs]], too.
 
 * [I've reached my quota - what can I do to save some space?](#quota)

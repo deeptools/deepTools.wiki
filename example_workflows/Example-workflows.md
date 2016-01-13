@@ -1,3 +1,5 @@
+# For instructions on using deepTools 2.0 or newer, please [go here](http://deeptools.readthedocs.org/en/latest/). This page only applies to deepTools 1.5
+
 #### [How can I do...? Some exemplary protocols](#HowTo)
 
 * [I have downloaded/received a BAM file - how do I generate a file I can look at in a Genome Browser?](#FASTQ2IGV)

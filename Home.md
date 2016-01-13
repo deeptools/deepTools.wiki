@@ -1,3 +1,5 @@
+# For instructions on using deepTools 2.0 or newer, please [go here](http://deeptools.readthedocs.org/en/latest/). This page only applies to deepTools 1.5
+
 --------------------------------------
 # Welcome to the **deepTools wiki**!
 deepTools is a suite of user-friendly tools for the visualization, quality control and normalization of data from **high-throughput DNA sequencing experiments**.

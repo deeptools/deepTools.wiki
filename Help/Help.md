@@ -1,3 +1,5 @@
+# For instructions on using deepTools 2.0 or newer, please [go here](http://deeptools.readthedocs.org/en/latest/). This page only applies to deepTools 1.5
+
 Please have a look at the side bar on the right hand side to an overview of the available help resources.
 
 If you would like to use the tools via our webserver at [deeptools.ie-freiburg.mpg.de](http://deeptools.ie-freiburg.mpg.de/), bear in mind that deepTools are part of a customized Galaxy instance. If you are new to the Galaxy framework, please have a look at our [**Galaxy Introduction**](https://github.com/fidelram/deepTools/wiki/Galaxy).

@@ -1,3 +1,5 @@
+# For instructions on using deepTools 2.0 or newer, please [go here](http://deeptools.readthedocs.org/en/latest/). This page only applies to deepTools 1.5
+
 The modules for visualizing scores contained in [bigWig][] files are separated into 1 tool that calculates the values (_computeMatrix_) and 2 tools that contain many, many options to fine-tune the plots (_heatmapper_ and _profiler_). In other words: computeMatrix generates the values that are the basis for heatmapper and profiler. 
 
 

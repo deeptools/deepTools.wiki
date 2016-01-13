@@ -1,3 +1,5 @@
+# For instructions on using deepTools 2.0 or newer, please [go here](http://deeptools.readthedocs.org/en/latest/). This page only applies to deepTools 1.5
+
 Here, we are collecting issues we have encountered over the time. Feel free to contribute your questions via deeptools@googlegroups.com
 
 #### [General deepTools-related questions](https://github.com/fidelram/deepTools/wiki/General-deepTools-FAQs)

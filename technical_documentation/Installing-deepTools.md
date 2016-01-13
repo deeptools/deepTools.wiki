@@ -1,3 +1,5 @@
+# For instructions on using deepTools 2.0 or newer, please [go here](http://deeptools.readthedocs.org/en/latest/). This page only applies to deepTools 1.5
+
 [**WIKI-START**](Home) > [**deepTools technical documentation**](Technical-documentation) > [deepTools installation](installing-deepTools)
 
 ## Dependencies
