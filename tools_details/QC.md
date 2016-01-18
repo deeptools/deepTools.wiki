@@ -1,4 +1,4 @@
-# For instructions on using deepTools 2.0 or newer, please [go here](http://deeptools.readthedocs.org/en/latest/). This page only applies to deepTools 1.5
+# For instructions on using the latest deepTools versions, please [go here](http://deeptools.readthedocs.org/en/latest/). This page only applies to deepTools 1.5
 
 ## Quality controls of aligned reads
 
