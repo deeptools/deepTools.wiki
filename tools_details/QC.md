@@ -17,8 +17,8 @@ bamCorrelate computes the overall similarity between **two or more** BAM files b
 
 The result of the correlation computation is a **table of correlation coefficients** that will be visualized as a heatmap. The correlation coefficient indicates how "strong" the relationship between the two samples is and it will consist of numbers between -1 and 1. (-1 indicates perfect anti-correlation, 1 perfect correlation.) 
 
-<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/QC_bamCorrelate_intro.png" target="_blank">
-     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/QC_bamCorrelate_intro.png" Title="bamCorrelate result for RNA-seq samples" />
+<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.5/examples/QC_bamCorrelate_intro.png" target="_blank">
+     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.5/examples/QC_bamCorrelate_intro.png" Title="bamCorrelate result for RNA-seq samples" />
 </a>
 
 We offer two different functions for the correlation computation: Pearson or Spearman.
@@ -48,8 +48,8 @@ Here is a result of running bamCorrelate: heatmaps where the pairwise correlatio
 
 For the two example plots below, we supplied [BAM][] files of RNA-seq data from different human cell lines that we had downloaded from the [ENCODE project](https://genome.ucsc.edu/ENCODE/dataMatrix/encodeDataMatrixHuman.html) and a list of genes from RefSeq (Note that you can supply any number of BAM files that you would like to compare. In Galaxy, you just click "Add BAM file", in the command line you simply list all files one after the other, giving meaningful names via the --label option). We then calculated the pair-wise correlations of read numbers for the different genes, once with Spearman correlation, once with Pearson correlation.
  
-<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/QC_bamCorrelate_RNAseq.png" target="_blank">
-     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/QC_bamCorrelate_RNAseq.png" Title="bamCorrelate result for RNA-seq samples" />
+<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.5/examples/QC_bamCorrelate_RNAseq.png" target="_blank">
+     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.5/examples/QC_bamCorrelate_RNAseq.png" Title="bamCorrelate result for RNA-seq samples" />
 </a>
 
 As you can see, both correlation calculations more or less agree on which samples are nearly identical (the replicates, indicated by 1 or 2 at the end of the label). The Spearman correlation, however, seems to be more robust and meets our expectations more closely as the two different cell types (HUVEC and IMR90) are clearly separated.
@@ -68,8 +68,8 @@ This is the command that was used to generate the plot on the left-hand side:
 Here is another example, this time for ChIP-seq samples of two different histone marks (the histone marks are abbreviated H3K27me3 and H3K27ac and have been shown to be indicative of inactive and active chromatin, respectively). For our example, H3K27ac was ChIPed by the same experimentator for different cell populations while H3K27me3 was performed with the same antibody, but at different times. You can see that the correlation between the H3K27ac replicates is much higher than for the H3K27me3 samples, however, for both histone marks, the ChIP-seq experiments are more similar to each other than to the other ChIP or to the control (the [input][] sample). In fact, the signals of H3K27ac and H3K27me3 are almost not correlated at all which supports the notion that their biological function is also quite opposing.
 
 
-<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/QC_bamCorrelate_RoadmapData.png" target="_blank">
-     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/QC_bamCorrelate_RoadmapData.png" Title="bamCorrelate result" />
+<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.5/examples/QC_bamCorrelate_RoadmapData.png" target="_blank">
+     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.5/examples/QC_bamCorrelate_RoadmapData.png" Title="bamCorrelate result" />
 </a>
 
 
@@ -93,8 +93,8 @@ In some cases, it will make sense to exclude certain regions from the calculatio
 
 * **repetitive regions**: if multi-reads (reads that map to more than one genomic position) were excluded from the [BAM][] file, it will help to exclude known repetitive regions. You can get BED files of known repetitive regions from [UCSC Table Browser](http://genome.ucsc.edu/cgi-bin/hgTables?command=start) (see the screenshot below for an example of human repetitive elements).
 
-<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/QC_GCregionexclusion_UCSCscreenshot.png" target="_blank">
-     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/QC_GCregionexclusion_UCSCscreenshot.png" Title="downloading BED file of repetitive regions from UCSC table browser" />
+<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.5/examples/QC_GCregionexclusion_UCSCscreenshot.png" target="_blank">
+     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.5/examples/QC_GCregionexclusion_UCSCscreenshot.png" Title="downloading BED file of repetitive regions from UCSC table browser" />
 </a>
 
 * **regions of low mappability**: these are regions where the mapping of the reads notoriously fails and we recommend to exclude known regions with mappability issues from the GC computation. You can download the mappability tracks for different read lengths from UCSC, e.g. for [mouse](http://hgdownload.cse.ucsc.edu/gbdb/mm9/bbi/) and [human](http://hgdownload.cse.ucsc.edu/gbdb/hg19/bbi). In the github deepTools folder "scripts", you can find a shell script called *mappabilityBigWig_to_unmappableBed.sh* which will turn the [bigWig][] mappability file from UCSC into a BED file.
@@ -123,8 +123,8 @@ Let's start with an ideal case. The following plots were generated with computeG
     --fragmentLength 200 --biasPlot dm3_simulatedReads.png \
     --GCbiasFrequenciesFile simulatedReads_frequencies.txt 
 
-<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/GC_bias_simulated_reads_2L.png" target="_blank">
-     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/GC_bias_simulated_reads_2L.png" Title="GC plot on simulated reads" />
+<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.5/examples/GC_bias_simulated_reads_2L.png" target="_blank">
+     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.5/examples/GC_bias_simulated_reads_2L.png" Title="GC plot on simulated reads" />
 </a>
 
 
@@ -132,8 +132,8 @@ As you can see, both plots based on **simulated reads** do not show enrichments 
 
 Now, let's have a look at **real-life data** from genomic DNA sequencing. Panels A and B can be clearly distinguished and the major change that took place between the experiments underlying the plots was that the samples in panel A were prepared with too many PCR cycles and a standard polymerase whereas the samples of panel B were subjected to very few rounds of amplification using a high fidelity DNA polymerase.
 
-<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/QC_GCplots_input.png" target="_blank">
-     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/QC_GCplots_input.png" Title="real-life examples of GC biases" />
+<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.5/examples/QC_GCplots_input.png" target="_blank">
+     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.5/examples/QC_GCplots_input.png" Title="real-life examples of GC biases" />
 </a>
 
 
@@ -160,8 +160,8 @@ An ideal [input][] with perfect uniform distribution of reads along the genome (
 Here you see 3 different fingerprint plots.
 We chose these examples to show you how the nature of the ChIP signal (narrow and high vs. wide and not extremely high) is reflected in the "fingerprint" plots. Please note that these plots go by the name of "fingerprints" in our facility because we feel that they help us tremendously in judging individual files, but the idea underlying these plots came from [Diaz et al.][]
 
-<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/QC_fingerprint.png" target="_blank">
-     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/QC_fingerprint.png" Title="bamFingerprint outputs" />
+<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.5/examples/QC_fingerprint.png" target="_blank">
+     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.5/examples/QC_fingerprint.png" Title="bamFingerprint outputs" />
 </a>
 
 -----------------------------------------------------------------------------------

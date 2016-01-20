@@ -3,8 +3,8 @@
 The modules for visualizing scores contained in [bigWig][] files are separated into 1 tool that calculates the values (_computeMatrix_) and 2 tools that contain many, many options to fine-tune the plots (_heatmapper_ and _profiler_). In other words: computeMatrix generates the values that are the basis for heatmapper and profiler. 
 
 
-<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/flowChart_computeMatrixetc.png" target="_blank">
-     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/flowChart_computeMatrixetc.png" Title="Relationship between computeMatrix, heatmapper and profiler" />
+<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.5/examples/flowChart_computeMatrixetc.png" target="_blank">
+     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.5/examples/flowChart_computeMatrixetc.png" Title="Relationship between computeMatrix, heatmapper and profiler" />
 </a>
 
 <a name="computeMatrix"/></a>
@@ -46,8 +46,8 @@ Here you see a typical, not too pretty example of a heatmap. We will use this ex
 
 ### 1st example: Heatmap with all genes scaled to one size and user-specified groups of genes
 
-<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/visual_hm_DmelPolII.png" target="_blank">
-     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/visual_hm_DmelPolII.png" Title="Heatmap of RNA Polymerase II ChIP-seq in D. melanogaster" />
+<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.5/examples/visual_hm_DmelPolII.png" target="_blank">
+     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.5/examples/visual_hm_DmelPolII.png" Title="Heatmap of RNA Polymerase II ChIP-seq in D. melanogaster" />
 </a>
 
 
@@ -68,14 +68,14 @@ This is what you would have to select to achieve the same result within Galaxy (
 
 ###### computeMatrix
 
-<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/visual_computeMatrix01.png" target="_blank">
-     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/visual_computeMatrix01.png" Title="deepTools Galaxy screenshot of computeMatrix" />
+<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.5/examples/visual_computeMatrix01.png" target="_blank">
+     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.5/examples/visual_computeMatrix01.png" Title="deepTools Galaxy screenshot of computeMatrix" />
 </a>
 
 ###### heatmapper
 
-<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/visual_heatmapper.png" target="_blank">
-     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/visual_heatmapper.png" Title="deepTools Galaxy screenshot of heatmapper" />
+<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.5/examples/visual_heatmapper.png" target="_blank">
+     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.5/examples/visual_heatmapper.png" Title="deepTools Galaxy screenshot of heatmapper" />
 </a>
 
 
@@ -113,8 +113,8 @@ In Galaxy, you can simply generate three different data sets starting from a who
 
 Here's the __profiler__ plot corresponding to the heatmap above. There's one major difference though - do you spot it?
 
-<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/visual_profiler_DmelPolII.png" target="_blank">
-     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/visual_profiler_DmelPolII.png" Title="Meta-gene profile of RNA Polymerase II" />
+<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.5/examples/visual_profiler_DmelPolII.png" target="_blank">
+     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.5/examples/visual_profiler_DmelPolII.png" Title="Meta-gene profile of RNA Polymerase II" />
 </a>
 
 We used the same [BED][] file(s) as for the heatmap, hence the 3 different groups (1 per chromosome). However, this time we used computeMatrix not with _scale-regions_ but with _reference-point_ mode.
@@ -138,13 +138,13 @@ This is how you would have obtained this plot in Galaxy (only the part that's _d
 
 ##### computeMatrix
 
-<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/visual_computeMatrix03.png" target="_blank">
-     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/visual_computeMatrix03.png" Title="deepTools Galaxy screenshot of computeMatrix for profiles in reference-point mode" />
+<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.5/examples/visual_computeMatrix03.png" target="_blank">
+     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.5/examples/visual_computeMatrix03.png" Title="deepTools Galaxy screenshot of computeMatrix for profiles in reference-point mode" />
 </a>
 
 ##### profiler
-<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/visual_profiler_Gal.png" target="_blank">
-     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/visual_profiler_Gal.png" Title="deepTools Galaxy screenshot of profiler in reference-point mode" />
+<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.5/examples/visual_profiler_Gal.png" target="_blank">
+     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.5/examples/visual_profiler_Gal.png" Title="deepTools Galaxy screenshot of profiler in reference-point mode" />
 </a>
 
 
@@ -154,8 +154,8 @@ Instead of supplying groups of regions on your own, you can use the clustering f
 
 Have  a look at this example with two clusters. The values correspond to log2ratios(ChIP/input) from a ChIP-seq experiment for RNA Polymerase II in _Drosophila melanogaster_:
 
-<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/heatmaps_kmeans_Pol_II.png" target="_blank">
-     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/heatmaps_kmeans_Pol_II.png" Title="Heatmap of RNA Polymerase II ChIP-seq divided into two clusters." />
+<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.5/examples/heatmaps_kmeans_Pol_II.png" target="_blank">
+     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.5/examples/heatmaps_kmeans_Pol_II.png" Title="Heatmap of RNA Polymerase II ChIP-seq divided into two clusters." />
 </a>
 
 The plot was produced with the following commands:
@@ -176,13 +176,13 @@ The plot was produced with the following commands:
 In Galaxy, these are the screenshots from the commands for computeMatrix and heatmapper:
 
 ###### computeMatrix
-<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/Gal_clustHM_computeMatrix.png" target="_blank">
-     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/Gal_clustHM_computeMatrix.png" Title="ComputeMatrix commands in Galaxy for clustered heatmap" />
+<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.5/examples/Gal_clustHM_computeMatrix.png" target="_blank">
+     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.5/examples/Gal_clustHM_computeMatrix.png" Title="ComputeMatrix commands in Galaxy for clustered heatmap" />
 </a>
 
 ###### heatmapper
-<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/Gal_clustHM_heatmapper.png" target="_blank">
-     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.6/examples/Gal_clustHM_heatmapper.png" Title="heatmapper commands in Galaxy for clustered heatmap" />
+<a href="https://raw.githubusercontent.com/fidelram/deepTools/release-1.5/examples/Gal_clustHM_heatmapper.png" target="_blank">
+     <img src="https://raw.githubusercontent.com/fidelram/deepTools/release-1.5/examples/Gal_clustHM_heatmapper.png" Title="heatmapper commands in Galaxy for clustered heatmap" />
 </a>
 
 When the `--kmeans` option is chosen and more than 0 clusters are specified, heatmapper will run the [k-means][] clustering algorithm. In this example, we wanted to divide _Drosophila melanogaster_ genes into two clusters. As you can see above, the algorithm nicely identified two groups - one with mostly those genes with lots of Pol II at the promoter region (top) from those genes without Poll II at the promoter (bottom).
