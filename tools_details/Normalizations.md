@@ -60,7 +60,7 @@ Given a BAM file, this tool generates a [bigWig][] or [bedGraph][] file of fragm
 
 #### Usage
 
-Here's an exemplary command to generate a single [bigWig][] file out of a single [BAM][] file via the command line:
+Here's an example command to generate a single [bigWig][] file out of a single [BAM][] file via the command line:
 
     $ /deepTools-1.5/bin/bamCoverage --bam corrected_counts.bam \
     --binSize 10 --normalizeTo1x 2150570000 --fragmentLength 200 \
